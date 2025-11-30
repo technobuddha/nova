@@ -1,0 +1,44 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+	<meta charset="utf-8" />
+	<link href="../../tsUnit/tsUnit.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+	<h1>For AppFramework Tests</h1>
+	<div id="results">
+		<h1>Awaiting results...</h1>
+		<span>If this section doesn't update, check your console for errors!</span>
+	</div>
+	<!-- common scripts -->
+	<script src="../../tsUnit/tsUnit_ES6_Custom.js"></script>
+	<script src="../../tsUnit/tsUnitExtensions.js"></script>
+
+	<script type="text/javascript">
+// Represents the StdPrompts container found in AppFramework.
+// Test code should attach their functions to it as if they were within AppFramework.
+		var StdPrompts = function () {};
+	</script>
+
+	<!-- Functions that will be imported into AppFramework -->
+	<script src="../../For AppFramework/resolveDateStringValue.js"></script>
+	<script src="../../For AppFramework/isDatesDifferenceMatch.js"></script>
+	<script src="../../For AppFramework/isDatesWithoutYearDifferenceMatch.js"></script>
+	<script src="../../For AppFramework/StdPrompts_MonthStatement.js"></script>
+	<script src="../../For AppFramework/StdPrompts_SpeakCustomPrompt.js"></script>
+
+
+	<!-- Tests -->
+	<script src="resolveValueTests.js"></script>
+	<script src="isDatesDifferenceMatchTests.js"></script>
+	<script src="isDatesWithoutYearDifferenceMatchTests.js"></script>
+	<script src="stdPrompts_MonthStatementTests.js"></script>
+	<script src="stdPrompts_SpeakCustomPrompt.js"></script>
+
+	<script src="Runner.js" ></script>
+	<script type="text/javascript">
+		AppFramework_RunAll();
+	</script>
+</body>
+</html>

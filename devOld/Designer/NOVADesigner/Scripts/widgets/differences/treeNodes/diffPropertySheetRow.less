@@ -1,0 +1,199 @@
+﻿@import (reference) "../../../theme.less";
+.versionDifferences
+{
+	&.propertySheetContainer
+	{
+		width: 100%;
+		max-height:600px;
+		overflow-y:auto;
+		border-left: 1px solid #c5dbec;
+		border-right: 1px solid #c5dbec;
+		border-bottom: 1px solid #c5dbec;
+	}
+
+	.propertySheet
+	{
+		border-collapse: collapse;
+		background-color: @widget-content-background;
+		width: 100%;
+
+		.propertySheetRow
+		{
+			max-height:500px;
+			overflow-y: auto;
+			&:nth-child(odd)
+			{
+				background-color: @stripe-background;
+			}
+
+			.header
+			{
+				.emptyCell
+				{
+					
+				}
+			}
+			td
+			{
+				border-bottom: 1px solid #c5dbec;
+			}
+
+			.propertyNameColumn
+			{
+				width: 15%;
+				min-width: 50px;
+				max-width:150px;
+				min-height:1em;
+				text-align: left;
+				vertical-align:top;
+				padding: 3px;
+				.text-overflow(ellipsis);
+				.propertyName
+				{
+					
+				}
+			}
+			.originalState
+			{
+				width: 4px;
+				vertical-align:bottom;
+				border-left: 1px solid #c5dbec;
+
+				.bar
+				{
+					
+				}
+				.gap
+				{
+					border:none;
+					height: 2px;
+				}
+			}
+			.original
+			{
+				padding: 3px 3px 3px 5px;
+				min-width:30%;
+				width:42%;
+				overflow: auto;
+				text-align: left;
+				vertical-align:top;
+				margin-right:10px;
+				&.centerInCell
+				{
+					text-align: center;
+					vertical-align:middle;
+					cursor: ns-resize;
+					a
+					{
+						text-decoration:none;
+						color: @widget-content-color;
+					}
+					.ui-icon
+					{
+						display:inline-block;
+						position: relative;
+						top:3px;
+					}
+				}
+
+			}
+			.divider
+			{
+				vertical-align:top;
+				width:4px;
+				background-color: #cccccc;	// preferred over @strip-background;
+				border-left: 2px solid @widget-content-background;
+				border-right: 2px solid @widget-content-background;
+			}
+			.revisionState
+			{
+				border-left: 1px solid #c5dbec;
+				vertical-align:bottom;
+				width: 4px;
+				.bar
+				{
+					
+				}
+				.gap
+				{
+//					background-color: @widget-content-background;
+					border:none;
+					height: 2px;
+				}
+			}
+			.revision
+			{
+				padding: 3px 3px 3px 5px;
+				min-width:30%;
+				width:42%;
+				overflow: auto;
+				text-align: left;
+				vertical-align:top;
+				&.centerInCell
+				{
+					text-align: center;
+					vertical-align:middle;
+					cursor: ns-resize;
+					a
+					{
+						text-decoration:none;
+						color: @widget-content-color;
+					}
+					.ui-icon
+					{
+						display:inline-block;
+						position: relative;
+						top:3px;
+					}
+				}
+
+			}
+			/* This is applied when a child element has changed */
+			&.entityChanged
+			{
+			
+				.originalState
+				{
+					background-color: @differences-entity-changed;
+				}
+
+
+				.revisionState
+				{
+					background-color: @differences-entity-changed;
+				}
+
+			}		
+
+			&.treeAddition
+			{
+				.originalState
+				{
+					background-color: @differences-tree-addition;
+				}
+				.revisionState
+				{
+					background-color: @differences-tree-addition;
+				}
+
+			}
+
+			&.treeDeletion
+			{
+				.originalState
+				{
+					background-color: @differences-tree-deletion;
+				}
+				.revisionState
+				{
+					background-color: @differences-tree-deletion;
+				}
+			}
+			&.hover
+			{
+				background-color:@state-hover-background;
+			}
+				
+		}
+	}
+}

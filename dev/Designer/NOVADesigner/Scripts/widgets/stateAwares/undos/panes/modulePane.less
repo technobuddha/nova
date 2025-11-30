@@ -1,0 +1,118 @@
+﻿@import (reference) "../../../../theme.less";
+
+.pane
+{
+	&.modulePane
+	{
+		.flex-container(column);
+
+		>.strip
+		{
+			.flex-item(@shrink: 0);
+			.flex-container(row);
+			height: 35px;
+
+			.left,
+			.right
+			{
+				.flex-item(@grow: 1, @basis: 50%);
+				.flex-container(row, @justify-content: space-between);
+			}
+
+			.left
+			{
+				> .selector
+				{
+					.flex-item(@grow: 0, @shrink: 0);
+				}
+
+			}
+
+			.right
+			{
+				> .language
+				{
+					.flex-item(@grow: 1, @shrink: 0);
+					.ui-buttonset
+					{
+						display:inline-block;
+					}
+				}
+
+				> .displayMode,
+				> .split
+				{
+					.flex-item(@grow: 0, @shrink: 0);
+
+					.ui-buttonset
+					{
+						display:inline-block;
+						.ui-button-text
+						{
+							padding: 4px;
+						}
+					}
+				}
+			}
+
+			.ui-buttonset
+			{
+				margin: 2px;
+				padding: 0 6px 3px 3px;
+				background-color: #D4E5E6; border-radius: 8px;
+
+				label
+				{
+					font: @font-toolButton;
+				}
+
+				.ui-button-text
+				{
+					padding: 6px;
+				}
+				.ui-state-active
+				{
+					border-color: @state-default-border;
+					&:hover
+					{
+						border-color: @state-active-border;
+					}
+				}
+			}
+		}
+
+		> .contents
+		{
+			.flex-item(@grow: 1);
+			.flex-container(row);
+		}
+
+		&[type=smsModule]
+		{
+			 .promptList
+			 {
+				margin-right: 26px;
+
+				&:after
+				{
+					display: block; position: absolute; top: 2px; right: -26px; width: 24px; height: 13px;
+					text-align: center; background-color: #34b6ba;
+					font: bold 10px airial,helvetica,sans-serif; color: #FFFFFF;
+					content: attr(characterCount);
+				}
+
+				&[characterLimit=exceeded]:after
+				{
+					background-color: #e74747;
+				}
+			}
+		}
+
+		&[type=emailModule]
+		{
+			overflow:hidden !important;
+		}
+	}
+}
+
+

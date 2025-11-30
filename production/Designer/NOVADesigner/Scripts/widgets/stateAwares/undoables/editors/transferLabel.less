@@ -1,0 +1,19 @@
+@import (reference) "../../../../theme.less";
+
+.transferLabel
+{
+	.understate(bold);
+	color: #0000ff;
+	text-transform: uppercase;
+	border: 1px solid transparent;
+
+	&:after
+	{
+		content: "@{label-after}";
+	}
+
+	&[errorID]
+	{
+		border-color: red;
+	}
+}

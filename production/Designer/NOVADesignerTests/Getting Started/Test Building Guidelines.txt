@@ -1,0 +1,68 @@
+﻿Key ideas:
+* Create your tests in TypeScript files. Feel free to write actual TypeScript in your tests.
+
+* You are using QUnit for the unit test framework.
+
+* Always establish references to each TypeScript file needed: the one with the actual
+  code and dependencies using the <reference> tag. 
+  For those in the \ThirdParty folder, add a reference to ThirdParty References.ts.
+  For more, see Understanding References.txt.
+
+  Both of these are valid:
+  /// <reference path="../../InteractionDesignerUI/Scripts/Access.ts" />
+  /// <reference path="C:\\Engineering\\CloudX\\InteractionDesignerUI\\InteractionDesignerUI\\Scripts\\Access.ts" />
+
+
+* Write a test that checks for types from the referenced files. 
+  It is no use running tests when references failed to load!
+   QUnit.test('[Class or file name]:Validate load', function (assert) {
+		assert.ok(window['jQuery'] !== undefined, 'Load jquery failed');
+        assert.ok(window['MyClass'] !== undefined, 'Load MyClass failed');
+   });
+
+
+* Use the QUnit.module function to create an object with test values
+  you intend to use in several tests. You can have several modules in a test file.
+  The object is available in the 'this' keyword throughout unit tests that follow, 
+  until the next QUnit module appears.
+  QUnit.module is not required. It just allows shared setup and disposal with
+  the beforeEach and afterEach functions.
+
+    QUnit.module('[Class or file name]:[module name]', 
+	{
+        beforeEach: function () 
+		  {
+            this.definitions = {
+                'price': '2.33',
+                'category' : '2'
+            };
+
+        },
+        afterEach: function () 
+		  {
+
+        }
+    });
+
+
+* Always give each module a unique name starting with the file or class being tested.
+  It makes working in the Test Explorer much easier because tests are grouped, and there
+  is never a duplicate name from different test files.
+
+
+* Use the QUnit.test function to create a test. 
+  For guidance on the assert object: https://api.qunitjs.com/category/assert/
+  If you don't use QUnit.module,
+  its name should start with the file or class being tested.
+
+  QUnit.test('[test name]', 
+		function (assert)
+		{
+			var c = new myClass();
+			var flag = c.DoSomething('with me');
+			assert.ok(flag, 'expected true');
+			assert.equal(c.Result, 'with me', 'No match');
+		}
+  );
+
+* Chutzpah has a log that is useful for weird errors. See Troubleshooting.txt for more.

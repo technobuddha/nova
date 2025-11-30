@@ -1,0 +1,82 @@
+﻿@import (reference) "../../../theme.less";
+@import (reference) "../../../ui.less";
+
+.display
+{
+	&.versionsDisplay
+	{
+		flex-grow: 1;
+		overflow: hidden;
+
+		> .button-bar
+		{
+			.flex-item(@shrink: 0);
+			.flex-container(row, @justify-content: flex-start);
+			height: 26px;
+			border: none;
+			border-bottom: 2px solid silver;
+			width: calc(~"100% - 2px");
+
+			> button
+			{
+				.flex-item();
+				width: 66px;
+				height: 22px;
+				margin: 2px;
+				padding: 0;
+				text-align: left;
+
+				> .ui-button-icon-primary
+				{
+					position: absolute;
+					top: 50%;
+					left: 2px;
+				}
+
+				> .ui-button-text
+				{
+					font: normal normal normal 10px @fontFamily-title;
+					padding: 0;
+					margin: 0 0 0 18px;
+				}
+			}
+		}
+
+		> .contents
+		{
+			.flex-item(@grow: 1);
+			overflow: hidden;
+			border: none;
+			> .ui-jqgrid
+			{
+				td
+				{
+					.user-select(none);
+					cursor: default;
+				}
+
+				tr[errorID]
+				{
+					> td
+					{
+						background-color: rgba(255, 0, 0, 0.2) !important;
+					}
+				}
+			}
+		}
+		.contents,.ui-jqgrid
+		{
+			background-image: url(/Images/Icons/64/DFEFFC/versions.png) !important;
+			background-repeat:no-repeat;
+			background-position:center;
+		}
+
+		/* sort arrows do not align vertically.*/
+		.ui-jqgrid .ui-icon-asc
+		{
+			margin-left: 1px;
+		}
+	}
+}
+
+

@@ -1,0 +1,75 @@
+@import (reference) "../../../../theme.less";
+
+.componentAssembly
+{
+	.moduleComponent[type=loopBlock]
+	{
+		> .border
+		{
+			> .content
+			{
+				min-height: 36px;
+
+				> .details
+				{
+					.flex-container(row);
+
+					> [name=loop],
+					> [name=for],
+					> [name=loopType],
+					> [name=of],
+					> [name=loopCount],
+					> [name=loopTime]
+					{
+						.flex-item();
+					}
+
+					> [name=loop]
+					{
+						margin: 1px 2px 0 0;
+					}
+
+					> [name=loopType]
+					{
+						.understate(uppercase);
+						margin: 0 2px 0 0;
+					}
+
+					> [name=loopCount],
+					> [name=loopTime]
+					{
+						.understate(bold);
+						margin: 0 2px 0 0;
+					}
+				}
+
+				> [name=loopContents]
+				{
+					.flex-container(row);
+
+					> .gutter
+					{
+						.flex-item(@shrink: 0);
+						width: 20px;
+					}
+
+					> .lane
+					{
+						.flex-item(@grow: 1);
+						.flex-container(column);
+					}
+				}
+			}
+		}
+
+		&.editor-open,
+		&.hover
+		{
+			[name=loopType]
+			{
+				 color: #880000;
+			}
+		}
+	}
+}
+

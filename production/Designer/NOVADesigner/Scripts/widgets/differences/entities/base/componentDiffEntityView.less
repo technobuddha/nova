@@ -1,0 +1,623 @@
+﻿@import (reference) "../../../../theme.less";
+.versionDifferences
+{
+	.tree
+	{
+
+
+		.diffResult.tags
+		{
+			.ui-icon
+			{
+				float: left; margin-right: 4px;
+			}
+
+			.tagDisplay
+			{
+
+			}
+		}
+
+		.moduleComponent
+		{
+
+			&.hover.diffResult.original,&.hover.diffResult.revision
+			{	/* overrides the hover used on the main page to form borders */
+				background-color:@widget-content-background;
+				.border>.content
+				{
+					background-color:transparent;
+				}
+			}
+
+			&.internal
+			{
+				> .border
+				{
+					> .content.changed
+					{
+
+						&:before
+						{
+							color: @differences-entity-changed;
+						}
+					}
+				}
+			}
+
+
+			// this group was copied from moduleAction.less to avoid its requirement of .modulePane as an ancestor
+			&[type=moduleAction]
+			{
+				> .border
+				{
+					> .content
+					{
+						> .details
+						{
+							> [name=actionType]
+							{
+								display:inline-block;
+							}
+						//	.flex-container();
+
+							> [name=time],
+							> [name=actionValue],
+							> [name=operator],
+							> [name=actionDefinition],
+							> [name=callResult],
+							> [name=language],
+							> [name=andExitModule],
+							> [name=target]
+							{
+						//		.flex-item();
+								display: none;
+							}
+
+							> [name=time],
+							> [name=actionValue],
+							> [name=actionDefinition],
+							> [name=operator],
+							> [name=language]
+							{
+								.understate();
+							}
+
+							> [name=operator]
+							{
+								margin: 2px 2px 0 0;
+							}
+
+							> [name=actionType],
+							> [name=callResult]
+							{
+								.understate(uppercase);
+							}
+
+							> [name=actionValue]
+							{
+								margin: 0.75px 2px 0 0;
+								height: 13px;
+							}
+
+							> [name=actionType],
+							> [name=time],
+							> [name=actionDefinition],
+							> [name=callResult],
+							> [name=language]
+							{
+								margin: 2px 2px 0 0;
+							}
+
+							> [name=operator],
+							> [name=andExitModule]
+							{
+								margin: 3px 2px 0 0;
+							}
+						}
+					}
+				}
+
+				&[actionType=Delay]
+				{
+					> .border
+					{
+						> .content
+						{
+							> .details
+							{
+								> [name=time]
+								{
+									display: inline-block;
+								}
+							}
+						}
+					}
+				}
+				&[actionType=EndCall],&[actionType=ExitModule],&[actionType=ExitLoop]
+				{
+					> .border
+					{
+						> .content
+						{
+							> .details
+							{
+								> [name=actionType]
+								{
+									>:not(.changed)
+									{
+										color: #DD8800;
+									}
+								}
+							}
+						}
+					}
+				}
+
+				&[actionType=GetUsersByMrn],
+				&[actionType=GetUsersByPhone]
+				{
+					> .border
+					{
+						> .content
+						{
+							> .details
+							{
+								> [name=actionDefinition]
+								{
+									display: inline-block;
+								}
+							}
+						}
+					}
+				}
+
+				&[actionType=SetCallResult]
+				{
+					> .border
+					{
+						> .content
+						{
+							> .details
+							{
+								> [name=callResult]
+								{
+									display: inline-block;
+								}
+							}
+						}
+					}
+				}
+
+				&[actionType=SetLanguage]
+				{
+					> .border
+					{
+						> .content
+						{
+							> .details
+							{
+								> [name=language]
+								{
+									display: inline-block;
+								}
+							}
+						}
+					}
+				}
+
+				&[actionType=SetDefinition]
+				{
+					> .border
+					{
+						> .content
+						{
+							> .details
+							{
+								> [name=actionDefinition],
+								> [name=operator],
+								> [name=actionValue]
+								{
+									display: inline-block;
+								}
+							}
+						}
+					}
+				}
+				&[actionType=StarTransfer]
+				{
+					> .border
+					{
+						> .content
+						{
+							> .details
+							{
+								> [name=target]
+								{
+									display: block;
+								}
+							}
+						}
+					}
+				}
+
+			}
+			.promptList .list
+			{
+				list-style: none outside;
+				margin: 0;
+				padding: 0;
+				position: relative;
+			}
+
+			&[type=statement]
+			{
+
+				.border
+				{
+					>.content
+					{
+						.flex-container(column);
+						min-height: 16px;
+
+						> [name=tags],
+						> [name=prompts]
+						{
+							.flex-item();
+							clear:left;
+
+							.list
+							{
+								list-style: none outside;
+								margin: 0;
+								padding: 0;
+								position: relative;
+							}
+						}
+					}
+				}
+			}
+			&[type=question]
+			{
+				>.indicators
+				{
+					padding-left:3px;
+					>.indicator
+					{
+						&.added
+						{
+							background-color: @differences-text-changed;
+							color: #808080;
+
+						}
+
+						&.removed
+						{
+							background-color: @differences-text-changed;
+							color: #808080;
+
+						}
+
+						&.changed
+						{
+							background-color: @differences-text-changed;
+							color: #808080;
+						}
+						&.false
+						{
+							color: #F0F0F0;
+						}
+					}
+				}
+
+				&[questiontype=Normal]&[questiontype=OpenEnded]
+				{
+
+					.border
+					{
+						>.content
+						{
+							[name=hold]
+							{
+								display:none;
+							}
+						}
+					}
+				}
+			}
+			&[type=loopBlock]
+			{
+				> .border
+				{
+					> .content
+					{
+						[name=loopType]
+						{
+							margin-top:1px;
+						}
+					}
+				}
+			}
+			&[type=moduleCase]
+				{
+					> .border
+					{
+						> .content
+						{
+							> .branches
+							{
+								> .lane
+								{
+									> .moduleComponent[type=conditionBlock]
+									{
+										> .border
+										{
+											> .content
+											{
+												> .condition
+												{
+													.conditionExpression
+													{
+														> [name=if]
+														{
+															&:before
+															{
+																content: "WHEN";
+															}
+														}
+													}
+
+													.conditionGroup
+													{
+														> .contents
+														{
+															> .conditionConjunction
+															{
+																> [name=if]
+																{
+																	&:before
+																	{
+																		content: "WHEN";
+																	}
+																}
+															}
+														}
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+
+			&[type=moduleSelect]
+			{
+				> .border
+				{
+					> .content
+					{
+						min-height: 16px;
+
+						.flex-container(row);
+
+						> [name=select],
+						> [name=on],
+						> [name=label],
+						> [name=definition],
+						> [name=initialSequenceNumber]
+						{
+							.flex-item();
+						}
+
+						> [name=select]
+						{
+							margin: 1px 2px 0 0;
+						}
+
+						> [name=label],
+						> [name=definition],
+						> [name=initialSequenceNumber]
+						{
+							font-size:smaller;
+							margin: 1px 2px 0 0;
+						}
+						> [name=on]
+						{
+							margin-right:2px;
+						}
+						> [name=initialSequenceNumber]
+						{
+							margin-left:2px;
+							margin-top:1px;
+						}
+						> .label
+						{
+							margin-top:1px;
+							margin-left:5px;
+							margin-right:2px;
+							font-size:smaller;
+						}
+
+					}
+
+				}
+
+			}
+		}
+		// end of .moduleComponent
+		
+		.hover
+		{
+			.action,
+			.description
+			{
+				display: inline;
+				color: #DD8800;
+			}
+
+			.originalState,.revisionState
+			{
+				background-color: @widget-content-background;
+			}
+			.tools
+			{
+				background-color: @widget-content-background;
+			}
+
+		}
+
+		.diffResult[type=conditionBlock]
+		{
+			.contents
+			{
+				width:100%;
+			}
+		}
+		// overrides
+		table[name=conditions]
+		{
+			.entityComparison
+			{
+				.original
+				{
+					width:auto;
+				}
+				.revision
+				{
+					width:auto;
+
+				}
+				table
+				{
+					border-collapse:collapse;	// removes extra height that causes scrollbars to appear unnecessarily.
+				}
+			}
+		}
+		.conditionExpression 
+		{
+			[name=conditionDefinition],[name=conditionOperator],[name=conditionDateElements]
+			{
+				margin-top:3px !important;
+			}
+			[name=conditionValues]
+			{
+				margin-left:2px;
+			}
+			[name=conditionDateElements]
+			{
+//				padding-left:2px;
+//				padding-right:2px;
+			}
+		}
+
+		.conditionGroup 
+		{
+			[name=conditionConjunction]
+			{
+				margin-top:3px !important;
+			}
+		}
+
+		.condition .conditionExpression .when[name=if]:before 
+		{
+			content: "WHEN";
+		}
+
+	}
+	// end of .tree
+// Copied from goto.less which requires .modulePane
+	.tree.script
+	{
+		.moduleComponent[type=goto].diffResult
+		{
+			> .border
+			{
+				> .content
+				{
+					background-color: @note-goto-background;
+					min-height: 36px;
+					padding-top: 10px;
+
+					> [name=reference]
+					{
+						margin: 10px 0 10px 24px;
+					}
+
+					&:before
+					{
+						position: absolute;
+						left: -4px;
+						top: 10px;
+						padding: 1px 0 5px 0;
+						border-radius: 3px;
+						width: 34px;
+						height: 11px;
+						font: normal normal bold 9px @fontFamily-note-tag;
+						transform: rotate(-90deg);
+						text-align: center;
+						color: #DD8800;
+//						color: @note-tag-color;
+						background-color: @note-tag-background;
+						content: "GOTO";
+					}
+				}
+			}
+
+			&.hover,
+			&.editor-open
+			{
+				> .border
+				{
+					> .content
+					{
+						&:before
+						{
+							background-color: @widget-content-background;
+//							color: #DD8800;
+						}
+					}
+				}
+			}
+		}		
+	}	
+	.tree.flowchart
+	{
+		.moduleComponent[type=goto].diffResult
+		{
+			> .border
+			{
+				> .content
+				{
+					> [name=reference]
+					{
+						.understate();
+					}
+
+					&:before
+					{
+						content: "GOTO";
+						margin: 1px 2px 0 4px;
+						font: normal normal bold 12px @fontFamily-editor;
+						.understate(uppercase);
+						color: #DD8800;
+					}
+
+				}
+			}
+		}
+	}
+
+}
+.componentAssembly
+{
+	.versionDifferences
+	{
+		.moduleComponent
+		{
+			background-color: transparent;
+		}
+	}
+}

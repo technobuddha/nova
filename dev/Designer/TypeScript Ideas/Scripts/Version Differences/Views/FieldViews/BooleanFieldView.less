@@ -1,0 +1,102 @@
+﻿/*
+BooleanFieldView expects style sheets to entirely control the presentation of three states: true, false, and other.
+Use this pattern to defined any appearances:
+.ClassName
+{
+	&.true
+	{
+	}
+	&.false
+	{
+	}
+	&.other
+	{
+	}
+}
+Assign ClassName to BooleanFieldView.options().WrapperElementClass.
+
+If there is text to show, use the 'content' style in the class.
+For example:
+.TrueFalse
+{
+	&.true
+	{
+		content: 'true'
+	}
+	&.false
+	{
+		content: 'false'
+	}
+	&.other
+	{
+		content: 'other'
+	}
+}
+*/
+.BooleanFieldView
+{
+	/* default class used by BooleanFieldView*/
+	.TrueFalse
+	{
+		&.true
+		{
+			content: 'True'
+		}
+		&.false
+		{
+			content: 'False'
+		}
+		&.other
+		{
+			content: 'Other'
+		}
+	}
+
+	.truefalse
+	{
+		&.true
+		{
+			content: 'true'
+		}
+		&.false
+		{
+			content: 'false'
+		}
+		&.other
+		{
+			content: 'other'
+		}
+	}
+	.YesNo
+	{
+		&.true
+		{
+			content: 'Yes'
+		}
+		&.false
+		{
+			content: 'No'
+		}
+		&.other
+		{
+			content: 'Other'
+		}
+	}
+
+	.yesno
+	{
+		&.true
+		{
+			content: 'yes'
+		}
+		&.false
+		{
+			content: 'no'
+		}
+		&.other
+		{
+			content: 'other'
+		}
+	}
+
+}

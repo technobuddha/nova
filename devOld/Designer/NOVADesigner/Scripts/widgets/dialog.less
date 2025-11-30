@@ -1,0 +1,15 @@
+﻿@import (reference) "../theme.less";
+
+.ui-dialog
+{
+	.ui-dialog-title
+	{
+		&.dirty:before
+		{
+			content: "★";
+			margin-right: 4px;
+			color: @dirty-color;
+			font-size:smaller;
+		}
+	}
+}

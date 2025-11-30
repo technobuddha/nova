@@ -1,0 +1,15 @@
+﻿@import (reference) "../../../../theme.less";
+
+.prompt
+{
+	&[type=lineBreak]
+	{
+		color: @definition-color-linebreak;
+
+		&:after
+		{
+			content: "\000A";
+			white-space: pre;
+		}
+	}
+}

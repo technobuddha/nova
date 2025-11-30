@@ -1,0 +1,62 @@
+﻿@import (reference) "../../../../theme.less";
+
+.componentAssembly
+{
+	.moduleComponent[type=moduleSelect]
+	{
+		> .border
+		{
+			> .content
+			{
+				min-height: 36px;
+
+				> .details
+				{
+					.flex-container(row);
+
+					> [name=select],
+					> [name=on],
+					> [name=label],
+					> [name=definition]
+					{
+						.flex-item();
+					}
+
+					> [name=select]
+					{
+						margin: 1px 2px 0 0;
+					}
+
+					> [name=label],
+					> [name=definition]
+					{
+						font-size:smaller;
+						margin: 0 2px 0 0;
+					}
+					>[name=on]
+					{
+						margin-right:2px;
+					}
+				}
+
+				> .branches
+				{
+					.flex-container(row);
+
+					> .gutter
+					{
+						.flex-item(@shrink: 0);
+						width: 20px;
+					}
+
+					> .lane
+					{
+						.flex-item(@grow: 1);
+					}
+				}
+			}
+		}
+
+	}
+}
+

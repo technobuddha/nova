@@ -1,0 +1,85 @@
+﻿@import (reference) "../theme.less";
+
+.popupMenu
+{
+	position: absolute;
+	list-style-type: none;
+	margin: 0;
+	padding: 0;
+	background-color: white;
+	z-index: 102;
+
+	&.scrollable
+	{
+		max-height: 241px;
+		overflow-y: scroll;
+		overflow-x: hidden;
+	}
+
+	li
+	{
+		position: relative;
+		height: 22px;
+		margin: 0;
+		padding: 0;
+		white-space: nowrap;
+		cursor: pointer;
+		font: @font-menu;
+		.user-select(none);
+
+		&.separator
+		{
+			width: 100%;
+			height: 2px;
+			padding: 0;
+			background-color: silver;
+		}
+
+		td
+		{
+			&.icon
+			{
+				width: 16px;
+				padding: 0 0 0 4px;
+			}
+
+			&.text
+			{
+				padding: 0;
+			}
+
+			&.menu
+			{
+				width: 16px;
+				padding: 0 4px 0 9px;
+			}
+		}
+
+		ul
+		{
+			position: absolute;
+			list-style-type: none;
+			margin: 0;
+			padding: 0;
+			background-color: white;
+			z-index: 103;
+			display: none;
+		}
+	}
+
+	.container
+	{
+		width: 100%;
+		margin: 0;
+		padding: 0;
+	}
+
+	&.large
+	{
+		li
+		{
+			height: 36px;
+			font-size: smaller;
+		}
+	}
+}

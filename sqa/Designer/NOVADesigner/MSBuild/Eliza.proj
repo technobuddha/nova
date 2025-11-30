@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/MsBuild/2003">
+	<UsingTask TaskName="JavaScriptCompressorTask"	AssemblyFile="../bin/Yahoo.Yui.Compressor.Build.MsBuild.dll" />
+
+	<!--
+		****************************************************************************************************************************************
+		******  Please refer to the official documentation for the full list of options: http://yuicompressor.codeplex.com/documentation  ******
+		****************************************************************************************************************************************
+	-->
+
+	<Target Name="Minify">
+		<ItemGroup>
+			<JavaScriptFiles Include="../ThirdParty/jquery-2.1.1/jquery-2.1.1.js" />
+			<JavaScriptFiles Include="../ThirdParty/jquery-ui-1.11.4.custom/jquery-ui.js" />
+			<JavaScriptFiles Include="../ThirdParty/Technobuddha/technobuddha.min.js" />
+			<JavaScriptFiles Include="../ThirdParty/timepicker-master/jquery.timepicker.js" />
+			<JavaScriptFiles Include="../ThirdParty/accursoft-caret-33718138da37/jquery.caret.js" />
+			<JavaScriptFiles Include="../ThirdParty/vakata-jstree-5bece58/dist/jstree.js" />
+			<JavaScriptFiles Include="../ThirdParty/jquery.ui.combify-master/jquery.ui.combify.js" />
+			<JavaScriptFiles Include="../ThirdParty/jquery-scrollintoview-master/jquery.scrollintoview.js" />
+			<JavaScriptFiles Include="../ThirdParty/FileSaver.js-master/FileSaver.js" />
+			<JavaScriptFiles Include="../ThirdParty/Guriddo_jqGrid_JS_4.8.2/js/jquery.jqGrid.src.js" />
+			<JavaScriptFiles Include="../ThirdParty/jquery-details-master/jquery.details.js" />
+			<JavaScriptFiles Include="../ThirdParty/ckeditor/ckeditor.js" />
+			<JavaScriptFiles Include="../ThirdParty/ckeditor/adapters/jquery.js" />
+			<JavaScriptFiles Include="../ThirdParty/extendext/jQuery.extendext.js" />
+			<JavaScriptFiles Include="../ThirdParty/JointJS/underscore-min.js" />
+			<JavaScriptFiles Include="../ThirdParty/JointJS/lodash.min.js" />
+			<JavaScriptFiles Include="../ThirdParty/JointJS_096/backbone-min.js" />
+			<JavaScriptFiles Include="../ThirdParty/JointJS_096/geometry.js" />
+			<JavaScriptFiles Include="../ThirdParty/JointJS_096/joint.core.js" />
+			<JavaScriptFiles Include="../ThirdParty/JointJS_096/joint.js" />
+
+			<JavaScriptFiles Include="../Scripts/**/*.js" />
+
+		</ItemGroup>
+
+		<JavaScriptCompressorTask
+			SourceFiles="@(JavaScriptFiles)"
+			OutputFile="..\Scripts\Eliza.js"
+		/>
+	</Target>
+</Project>

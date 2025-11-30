@@ -1,0 +1,147 @@
+﻿/*
+	Plugin	: ElizaDefinition
+*/
+
+.elizadefinition {
+    padding: 3px 1px 1px 1px;
+    margin: 0 1px 0 2px;	/* space on right is to allow the cursor to show itself */
+    border: 1px solid #ddd;
+}
+.elizadefinition[datatype="alternation"] { border: 1px solid #11ba11;}
+.elizadefinition[datatype="variable"]    { border: 1px solid green; }
+.elizadefinition[datatype="parameter"]   { border: 1px solid #1111ba; }
+.elizadefinition[datatype="definitionlist"]   { border: 1px solid #8700ff; }
+.elizadefinition[error=true]   { border: 2px solid red !important; }
+
+.elizadefinition:before
+{
+	width:16px;
+	height: 16px;
+	display:inline-block;
+	content: " ";
+	padding-right: 2px;
+	padding-top: 1px;
+   background-repeat: no-repeat;
+   vertical-align: text-bottom;
+}
+.elizadefinition[datatype=alternation]:before
+{
+	background-image: url(../icons/alternation.png);
+}
+.elizadefinition[datatype=alternation][error=true]:before
+{
+	background-image: url(../icons/alternation_error.png);
+}
+.elizadefinition[datatype=alternation][functions]:before
+{
+	background-image: url(../icons/function.png), url(../icons/alternation_error.png);
+   background-repeat: no-repeat, no-repeat;
+	background-size: 12px 12px, 16px 16px;
+	background-position: 1px 3px, 16px 0;
+	width: 32px;
+}
+.elizadefinition[datatype=alternation][error=true][functions]:before
+{
+	background-image: url(../icons/function.png), url(../icons/alternation_error.png);
+}
+.elizadefinition[retrievefrom=user]:before
+{
+	background-image: url(../icons/user.png);
+}
+.elizadefinition[retrievefrom=user][error=true]:before
+{
+	background-image: url(../icons/user_error.png);
+}
+.elizadefinition[retrievefrom=user][functions]:before
+{
+	background-image: url(../icons/function.png), url(../icons/user.png);
+   background-repeat: no-repeat, no-repeat;
+	background-size: 12px 12px, 16px 16px;
+	background-position: 1px 3px, 16px 0;
+	width: 32px;
+}
+.elizadefinition[retrievefrom=user][error=true][functions]:before
+{
+	background-image: url(../icons/function.png), url(../icons/user_error.png);
+}
+.elizadefinition[retrievefrom=system]:before
+{
+	background-image: url(../icons/system.png);
+}
+.elizadefinition[retrievefrom=system][error=true]:before
+{
+	background-image: url(../icons/system_error.png);
+}
+.elizadefinition[retrievefrom=system][functions]:before
+{
+	background-image: url(../icons/function.png), url(../icons/system.png);
+   background-repeat: no-repeat, no-repeat;
+	background-size: 12px 12px, 16px 16px;
+	background-position: 1px 3px, 16px 0;
+	width: 32px;
+}
+.elizadefinition[retrievefrom=system][error=true][functions]:before
+{
+	background-image: url(../icons/function.png), url(../icons/system_error.png);
+}
+.elizadefinition[retrievefrom=internal]:before
+{
+	background-image: url(../icons/internal.png);
+}
+.elizadefinition[retrievefrom=internal][error=true]:before
+{
+	background-image: url(../icons/internal_error.png);
+}
+.elizadefinition[retrievefrom=internal][functions]:before
+{
+	background-image: url(../icons/function.png), url(../icons/internal.png);
+   background-repeat: no-repeat, no-repeat;
+	background-size: 12px 12px, 16px 16px;
+	background-position: 1px 3px, 16px 0;
+	width: 32px;
+}
+.elizadefinition[retrievefrom=internal][error=true][functions]:before
+{
+	background-image: url(../icons/function.png), url(../icons/internal_error.png);
+}
+.elizadefinition[datatype=definitionlist]:before
+{
+	background-image: url(../icons/list.png);
+}
+.elizadefinition[datatype=definitionlist][error=true]:before
+{
+	background-image: url(../icons/list_error.png);
+}
+.elizadefinition[datatype=definitionlist][functions]:before
+{
+	background-image: url(../icons/function.png), url(../icons/list.png);
+   background-repeat: no-repeat, no-repeat;
+	background-size: 12px 12px, 16px 16px;
+	background-position: 1px 3px, 16px 0;
+	width: 32px;
+}
+.elizadefinition[datatype=definitionlist][error=true][functions]:before
+{
+	background-image: url(../icons/function.png), url(../icons/list_error.png);
+}
+
+/*.elizadefinition[error=true]:before
+{
+	background-image: url(../icons/error_animated_16x16.gif) !important;
+}*/
+
+/*
+.elizadefinition[functions]:after
+{
+	content: ' ';
+	position: relative;
+	display: inline-block;
+	background: transparent url(/Images/Icons/16/469BDD/function.png) no-repeat;
+	background-size: 12px 12px;
+	background-position: 1px 3px;
+	width: 14px;
+	height: 14px;
+	text-align: right;
+	color: #469BDD;
+}
+*/

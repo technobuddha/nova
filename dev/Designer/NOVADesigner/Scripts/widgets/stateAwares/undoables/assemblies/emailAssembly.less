@@ -1,0 +1,435 @@
+@import (reference) "../../../../theme.less";
+/* The outermost div for the dialog. Replacement for cke_reset_all which was removed 
+	due to its overreach.
+*/
+.elizaDialogContent_outerframe
+{
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	text-decoration: none;
+	width: auto;
+	height: auto;
+	vertical-align: baseline;
+	box-sizing: content-box;
+	position: static;
+	transition: none;
+	border-collapse: collapse;
+	font: normal normal normal 12px Arial,Helvetica,Tahoma,Verdana,Sans-Serif;
+	color: #000;
+	text-align: left;
+	white-space: nowrap;
+	cursor: auto;
+	float: none;
+
+	// hardcoded structure from ckeeditor's dialog. 
+	// This is a table tag
+	.cke_dialog_contents
+	{
+		// tab A tag
+		.cke_dialog_tab
+		{
+			text-decoration:none;
+		}
+		// This is the immediate child TD tag 
+		.cke_dialog_contents_body
+		{
+			vertical-align:top;
+			padding: 0 20px 5px 20px;
+		}
+	}
+}
+
+.elizaDefinitionDlg, .elizaConditionDlg, .elizaLinkDlg
+{
+	.errorMessage
+	{
+		color:red;
+		margin-top:5px;
+		padding-left:5px;
+		img
+		{
+			width: 16px;
+			height: 16px;
+			padding-right:10px;
+			position:relative;
+			top: 3px;
+			display:inline-block;
+			vertical-align:top;
+		}
+		ul
+		{
+			display:inline-block;
+			list-style-type:none;
+			padding-left:0;
+			margin:0;
+			font-size:smaller;
+			font-weight:normal;
+			&>li
+			{
+				margin-bottom:3px;
+				padding-left:0px;
+			}
+		}
+	}
+	.functionContainerMenu
+	{
+		border:none;
+		background-color: @widget-content-background;
+		border-radius:0;
+		.definitionInfo
+		{
+			border:none;
+			margin-top:0;
+		}
+	}
+}
+.elizaConditionDlg
+{
+	input[type=radio]
+	{
+		display:inline-block;
+	}
+	.componentAssembly
+	{
+		display:inline-block;
+		.moduleComponent>.moduleComponentMenu
+		{
+	//		left:0px;	
+		}
+	}
+	.action
+	{
+		color: #e17009;
+	}
+	.condition
+	{
+		[name=if]
+		{
+			&:before
+			{
+				content: "WHEN";
+			}
+		}
+
+	}
+
+	label
+	{
+		font-size:smaller;
+		.elseinfo
+		{
+			margin-left:10px;
+			font-style:italic;
+			font-size:smaller;
+		}
+		.action
+		{
+			font-weight:bold;
+		}
+	}
+	.title
+	{
+		font-size:smaller;
+		font-weight:normal;
+	}
+	.logicGroupContainer
+	{
+		margin-top:5px;
+	}
+	.elizaConditionDlgColors
+	{
+		[name=logicGroup]
+		{
+			display:inline-block;
+			width:100px;
+		}
+		.memberstitle
+		{
+			font-weight:bold;
+			font-size: smaller;
+			margin-bottom:3px;
+			margin-top:10px;
+		}
+		span
+		{
+			font-size: smaller;
+		}
+	}
+	.dateIntervalContainer
+	{
+		font-size:smaller;	//this probably belongs in condition.less...
+		padding-top:2px;
+	}
+	[name=allInGroup]
+	{
+		display:inline-block;
+		width:440px;
+		white-space:nowrap;
+		text-overflow:ellipsis;
+		ul
+		{
+			list-style-type:none;
+			padding-left:0;
+			margin:0;
+			font-size:smaller;
+			font-weight:normal;
+			&>li
+			{
+				margin-bottom:3px;
+				padding:3px;
+			}
+			&>li:nth-child(odd)
+			{
+				background-color:#5c9ccc;
+				color:#ffffff;
+			}
+			&>li:nth-child(even)
+			{
+				background-color:#dfeffc;
+				color: #2e6e9e;
+			}
+		}
+	}
+}
+
+.elizaConditionDlg[type=case]
+{
+	.condition
+	{
+		[name=if]
+		{
+			&:before
+			{
+				content: "WHEN";
+			}
+		}
+
+	}
+}
+.elizaConditionDlg[type=if]
+{
+	.condition
+	{
+		[name=if]
+		{
+			&:before
+			{
+				content: "IF";
+			}
+		}
+
+	}
+}
+
+/* These colors must match the names and appearance of those applied to the logicGroup element.
+	See elizaconditionstyle.css.
+*/
+.elizaConditionDlgColors
+{
+	width: 100px;
+	margin-right:10px;
+	vertical-align:top;
+	.group1
+	{
+		background-color: brown !important;
+	}
+	.group2
+	{
+		background-color: orange !important;
+	}
+	.group3
+	{
+		background-color: red !important;
+	}
+	.group4
+	{
+		background-color: blue !important;
+	}
+	.group5
+	{
+		background-color: green !important;
+	}
+	.group6
+	{
+		background-color: yellow !important;
+	}
+	.group7
+	{
+		background-color: violet !important;
+	}
+	.group8
+	{
+		background-color: turquoise !important;
+	}
+	.group9
+	{
+		background-color: limegreen !important;
+	}
+	.group10
+	{
+		background-color: antiquewhite !important;
+	}
+	.group11
+	{
+		background-color: deeppink !important;
+	}
+	.group12
+	{
+		background-color: cyan !important;
+	}
+}
+
+.elizaLinkDlg
+{
+	padding-top:4px;
+}
+
+.cke_dialog
+{
+	.libraryImagePreviewBox
+	{
+		border: 4px ridge #78C1DD;
+		overflow: auto;
+		height: 300px;
+		width: 1000px;
+		max-width: 100%;
+		padding: 2px;
+		background-color: white;
+		td
+		{
+			height:280px;
+			vertical-align:middle;
+		}
+	}
+}
+/* toolbar buttons show icon and label using style sheets in this pattern
+.cke_button__nameofbutton_icon
+    {
+        display: none !important; 
+    }
+
+.cke_button__nameofbutton_label
+    {
+        display : inline !important; 
+    }
+
+*/
+.cke_button__elizacondition_icon
+{
+    background-position: left center !important;
+}
+
+.cke_button__elizacondition_label
+{
+    display : inline !important; 
+	.cke_button_disabled &
+	{
+		opacity: 0.3;
+	}
+}
+.cke_button__elizaif_icon
+{
+    background-position: left center !important;
+}
+ 
+.cke_button__elizaif_label
+{
+    display : inline !important; 
+	.cke_button_disabled &
+	{
+		opacity: 0.3;
+	}
+}
+
+.cke_button__elizadefinition_icon
+{
+    background-position: left center !important;
+}
+
+.cke_button__elizadefinition_label
+{
+    display : inline !important; 
+	.cke_button_disabled &
+	{
+		opacity: 0.3;
+	}
+}
+
+.cke_button__elizatageditor_label
+{
+    display : inline !important; 
+	.cke_button_disabled &
+	{
+		opacity: 0.3;
+	}
+}
+
+.cke_combo.cke_combo__format>a.cke_combo_button
+{
+	width: 120px;
+	&>.cke_combo_text
+	{
+		width: 90px;
+	}
+}
+
+.cke_combo.cke_combo__elizachangetag>a.cke_combo_button
+{
+	width: 60px;
+	&>.cke_combo_text
+	{
+		width: 30px;
+	}
+}
+
+// for elizaelementspath plugin
+.cke_elementHtmlTag
+{
+/* Items are marked !important to override the .cke_reset_all style  */
+	font-family: Consolas,'Courier New' !important;
+	font-size:12px !important;
+	font-weight:normal !important;
+	text-decoration:none !important;
+	color: @widget-content-color !important;
+	display: inline-block;
+	padding-top: 1px !important;
+    background-color: #dfe1df !important;
+    border: 1px solid #AAAAAA !important;
+
+	.html-attribute-name
+	{
+		font-family: Consolas,'Courier New' !important;
+		font-size:12px !important;
+		font-weight:normal !important;
+		text-decoration:none !important;
+		color: #cc4f26;
+	}
+	.html-attribute-value
+	{
+		font-family: Consolas,'Courier New' !important;
+		font-size:12px !important;
+		font-weight:normal !important;
+		text-decoration:none !important;
+		color: #3166df;
+
+		.html-style-name
+		{
+			font-family: Consolas,'Courier New' !important;
+			font-size:12px !important;
+			font-weight:normal !important;
+			text-decoration:none !important;
+			color: #cc4f26;
+		}
+		.html-style-value
+		{
+			font-family: Consolas,'Courier New' !important;
+			font-size:12px !important;
+			font-weight:normal !important;
+			text-decoration:none !important;
+			color:#2c8d2c;
+		}
+
+	}
+}

@@ -1,0 +1,330 @@
+﻿@import (reference) "../theme.less";
+
+.page
+{
+	.flex-container(column);
+	position: absolute;
+	border: 1px solid silver;
+	background: white;
+
+	> .header
+	{
+		.flex-item(@shrink: 0);
+		.flex-container(row);
+		height: 20px;
+		font: normal normal bold 14px @fontFamily-title;
+		.user-select(none);
+
+		> .icon
+		{
+			.flex-item();
+			width: 20px;
+			height: 20px;
+			padding: 2px;
+
+			> img
+			{
+				width: 16px;
+				height: 16px;
+			}
+		}
+
+		> .title
+		{
+			.flex-item();
+			padding: 2px 0 0 4px;
+
+			&.dirty:before
+			{
+				content: "★";
+				color: @dirty-color;
+				margin-right: 4px;
+				font-size:smaller;
+			}
+		}
+
+		> .controls
+		{
+			.flex-item(@grow: 1);
+			.flex-container(row; @justify-content: flex-end);
+
+			.ui-icon
+			{
+				margin: 3px 2px;
+			}
+		}
+	}
+
+	&.inactive
+	{
+		> .header
+		{
+			background: #b6b5b5 url("../../Images/Background/titlebar_inactive_500x100.png") 50% 50% repeat-x !important;
+			border-color: #b6b5b5;
+			color: #F0F0F0;
+		}
+	}
+
+	> .menu
+	{
+		.flex-item(@shrink: 0);
+		.flex-container(row);
+		height: 24px;
+
+		> .ui-button
+		{
+			.flex-item();
+			font: @font-button;
+			width: 120px;
+			height: 20px;
+			margin: 2px 2px;
+
+			> .ui-button-text
+			{
+				margin: -12px 0;
+				max-height:1em;
+				white-space:nowrap;
+				text-overflow:clip;
+				overflow-x: hidden;
+				overflow-y: hidden;
+			}
+		}
+	}
+
+	> .contents
+	{
+		.flex-item(@grow: 1);
+		.flex-container(row);
+		position: relative;
+
+		> .tabs
+		{
+			.flex-item(@grow: 1);
+			.flex-container(column);
+			background: none;
+			padding: 0;
+			border: 0;
+
+
+			> .ui-tabs-nav
+			{
+				.flex-item(@shrink: 0);
+				min-height: 22px;
+				padding: 0;
+
+				> li
+				{
+					.flex-container(row);
+					margin: 0 0 -2px 1px;
+					padding: 0;
+					border-top-left-radius: 10px;
+					border-top-right-radius: 10px;
+					.user-select(none);
+					height: 22px;
+					width: 150px;
+					cursor: default;
+
+					> .ui-tabs-anchor
+					{
+						.flex-item(@shrink: 0);
+						font: @font-tabs;
+						cursor: pointer;
+						padding: 4px 0 0 2px;
+						width: 135px;
+						overflow: hidden;
+						.text-overflow(ellipsis);
+
+						&.dirty:before
+						{
+							content: "★";
+							color: @dirty-color;
+							margin-right: 4px;
+							font-size:smaller;
+						}
+						&.dirty
+						{
+							padding-top:2px;
+						}
+					}
+
+					> .ui-icon.ui-icon-close
+					{
+						.flex-item();
+						margin: 2px 2px 2px -4px;
+						padding: 0;
+						cursor: pointer;
+					}
+				}
+			}
+
+			> .ui-tabs-panel
+			{
+				.flex-item(@grow: 1);
+				overflow: auto;
+				padding: 0;
+				margin: 0;
+			}
+		}
+
+		> .divider
+		{
+			display: none;
+		}
+
+		> .split
+		{
+			display: none;
+		}
+	}
+
+	&.testing
+	{
+		> .contents
+		{
+			> .divider
+			{
+				.flex-item(@grow: 0, @shrink: 0);
+				display: block;
+				width: 7px;
+				background: #ccc url(/Images/Borders/resizable-ew.png) repeat-y;
+				cursor: ew-resize;
+			}
+
+			> .split
+			{
+				.flex-item(@grow: 0, @shrink:0);
+				.flex-container(column);
+				width: 40%;
+
+				> .ui-widget-header
+				{
+					.flex-item(@shrink: 0);
+					height: 22px;
+
+					> .title
+					{
+						font-family: @fontFamily-title;
+						font-size: smaller;
+						margin: 3px 0 0 3px;
+					}
+				}
+
+				> .splitPane
+				{
+					.flex-item(@grow: 1);
+					.flex-container(column);
+
+					> .pane
+					{
+						.flex-item(@grow: 1);
+						padding: 0;
+						border: none;
+					}
+				}
+			}
+		}
+	}
+
+	&.minimized
+	{
+		height: 20px !important;
+		width: 120px !important;
+		border: 1px solid transparent;
+		border-radius: 2px;
+		z-index: 2;
+		background: transparent;
+
+		&:hover
+		{
+			border: 1px solid @state-active-color;
+		}
+
+		> :not(.header)
+		{
+			display: none;
+		}
+
+		> .header
+		{
+			width: 120px;
+			height: 20px;
+			cursor: pointer;
+			border-radius: 2px;
+
+			> .icon
+			{
+				position: absolute;
+				top: 2px;
+				left: 2px;
+				width: 16px;
+				height: 16px;
+				padding: 0;
+			}
+
+			> .title
+			{
+				position: absolute;
+				width: 100px !important;
+				height: 10px !important;
+				top: 6px !important;
+				left: 20px !important;
+				font-size: 10px;
+				font-weight: normal;
+				overflow: hidden;
+				.text-overflow(ellipsis);
+				padding: 0;
+				white-space: nowrap;
+			}
+
+			> .controls
+			{
+				display: none;
+			}
+		}
+	}
+
+	&.maximized
+	{
+		.controls
+		{
+			> .maximize
+			{
+				display: none;
+			}
+		}
+	}
+
+	> .protection
+	{
+		position: absolute;
+		top: 0;
+		left: 0;
+		background: #000000 url(/Images/Icons/64/DFEFFC/upload.png) center center no-repeat;
+		opacity: .1;
+		width: 100%;
+		height: 100%;
+		z-index: 10;
+	}
+}
+			.ui-button.ui-state-hover,
+			.ui-button.ui-state-focus
+			{
+				> .ui-button-text
+				{
+/* here's what jquery-ui-theme.css adds for hover and focus. We don't want them in buttons
+border: 1px solid #79b7e7;
+background: #d0e5f5 url("images/ui-bg_glass_75_d0e5f5_1x400.png") 50% 50% repeat-x;
+font-weight: bold;
+color: #1d5987;
+*/
+					border:none !important;
+					background: transparent !important;
+					font-weight: normal;
+					color: @state-default-color;
+				}
+				&:focus
+				{
+					outline:none;
+				}
+			}
+

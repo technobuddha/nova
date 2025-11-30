@@ -1,0 +1,158 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+	<meta charset="utf-8" />
+	<link href="../../tsUnit/tsUnit.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+	<h1>VersionDifferences Tests</h1>
+	<div id="results">
+		<h1>Awaiting results...</h1>
+		<span>If this section doesn't update, check your console for errors!</span>
+	</div>
+	<!-- common scripts -->
+	<script src="../../../ThirdParty/lodash-4.14.2/lodash.js"></script>
+	<script src="../../../ThirdParty/jquery-2.1.1/jquery-2.1.1.js"></script>
+	<script src="../../../ThirdParty/jquery-ui-1.11.4.custom/jquery-ui.js"></script>
+	<script src="../../../ThirdParty/Technobuddha/technobuddha.js"></script>
+	<script src="../../tsUnit/tsUnit_ES6_Custom.js"></script>
+	<script src="../../tsUnit/tsUnitExtensions.js"></script>
+
+
+	<script src="../../Mocks/MimicEntities.js"></script>
+
+	<!-- Used by the tests -->
+	<script src="../../../Scripts/Version Differences/Base DifferenceResult Classes.js"></script>
+	<script src="../../../Scripts/Version Differences/DiffResultsFactory.js"></script>
+	<script src="../../../Scripts/Version Differences/DiffResults/PropertyDifferenceResult.js"></script>
+	<script src="../../../Scripts/Version Differences/DiffResults/ListOfDifferenceResults.js"></script>
+	<script src="../../../Scripts/Version Differences/DiffResults/Entity/EntityDifferenceResult.js"></script>
+	<script src="../../../Scripts/Version Differences/DiffResults/Entity/NullEntitiesDifferenceResult.js"></script>
+	<script src="../../../Scripts/Version Differences/DiffResults/Entity/TypeMismatchDifferenceResult.js"></script>
+	<script src="../../../Scripts/Version Differences/DiffResults/BaseTreeDifferenceResult.js"></script>
+	<script src="../../../Scripts/Version Differences/DiffResults/Tree/NoChangeTreeDifferenceResult.js"></script>
+	<script src="../../../Scripts/Version Differences/DiffResults/Tree/AdditionTreeDifferenceResult.js"></script>
+	<script src="../../../Scripts/Version Differences/DiffResults/Tree/DeletionTreeDifferenceResult.js"></script>
+	<script src="../../../Scripts/Version Differences/DiffResults/Tree/Move/MoveFromTreeDifferenceResult.js"></script>
+	<script src="../../../Scripts/Version Differences/DiffResults/Tree/Move/MoveToTreeDifferenceResult.js"></script>
+	<script src="../../../Scripts/Version Differences/DiffResults/Value/BooleanDifferenceResult.js"></script>
+	<script src="../../../Scripts/Version Differences/DiffResults/Value/DateTimeDifferenceResult.js"></script>
+	<script src="../../../Scripts/Version Differences/DiffResults/Value/DoubleDifferenceResult.js"></script>
+	<script src="../../../Scripts/Version Differences/DiffResults/Value/EnumeratedStringDifferenceResult.js"></script>
+	<script src="../../../Scripts/Version Differences/DiffResults/Value/EnumeratedTypeDifferenceResult.js"></script>
+	<script src="../../../Scripts/Version Differences/DiffResults/Value/FreeFormStringDifferenceResult.js"></script>
+	<script src="../../../Scripts/Version Differences/DiffResults/Value/IntegerDifferenceResult.js"></script>
+	<script src="../../../Scripts/Version Differences/DiffResults/Value/ListOfStringsDifferenceResult.js"></script>
+	<script src="../../../Scripts/Version Differences/DiffResults/Value/DefinitionNameDifferenceResult.js"></script>
+
+	<script src="../../../Scripts/Declarations.js"></script>
+	<script src="../../../Scripts/UI/WidgetFactory.js"></script>
+	<script src="../../../Scripts/widgets/baseWidget.js"></script>
+	<script src="../../../Scripts/widgets/factoryLookup.js"></script>
+
+	<script src="../../../Scripts/EntityPresentationFactory.js"></script>
+	<script src="../../../Scripts/EnumTypeMapsFactory.js"></script>
+	<script src="../../../Scripts/Version Differences/EntityPresentations.js"></script>
+	<script src="../../../Scripts/Version Differences/EnumeratedTypes.js"></script>
+
+	<script src="../../../Scripts/widgets/differences/baseDiffResult.js"></script>
+	<script src="../../../Scripts/widgets/differences/view.js"></script>
+	<script src="../../../Scripts/widgets/differences/differenceType/diffField.js"></script>
+	<script src="../../../Scripts/widgets/differences/differenceType/diffProperty.js"></script>
+	<script src="../../../Scripts/widgets/differences/differenceType/fields/valueHoldingDiffField.js"></script>
+	<script src="../../../Scripts/widgets/differences/differenceType/fields/valueHolding/booleanDiffField.js"></script>
+	<script src="../../../Scripts/widgets/differences/differenceType/fields/valueHolding/enumeratedTypeDiffField.js"></script>
+	<script src="../../../Scripts/widgets/differences/differenceType/fields/valueHolding/freeFormStringDiffField.js"></script>
+	<script src="../../../Scripts/widgets/differences/differenceType/fields/valueHolding/integerDiffField.js"></script>
+	<script src="../../../Scripts/widgets/differences/differenceType/fields/valueHolding/listOfStringsDiffField.js"></script>
+	<script src="../../../Scripts/widgets/differences/differenceType/fields/valueHolding/stringDiffField.js"></script>
+	<script src="../../../Scripts/widgets/differences/differenceType/fields/valueHolding/styles/promptListDiffField.js"></script>
+	<script src="../../../Scripts/widgets/differences/differenceType/fields/valueHolding/styles/dropdownDiffField.js"></script>
+	<script src="../../../Scripts/widgets/differences/differenceType/fields/valueHolding/styles/languageDiffField.js"></script>
+	<script src="../../../Scripts/widgets/differences/differenceType/fields/valueHolding/styles/limitedBooleanDiffField.js"></script>
+	<script src="../../../Scripts/widgets/differences/differenceType/fields/valueHolding/styles/indicatorDiffField.js"></script>
+	<script src="../../../Scripts/widgets/differences/differenceType/fields/valueHolding/styles/inputEditorDiffField.js"></script>
+	<script src="../../../Scripts/widgets/differences/differenceType/fields/valueHolding/styles/definitionDiffField.js"></script>
+	<script src="../../../Scripts/widgets/differences/differenceType/fields/valueHolding/styles/questionLabelDiffField.js"></script>
+	<script src="../../../Scripts/widgets/differences/differenceType/fields/valueHolding/styles/semanticsDiffField.js"></script>
+	<script src="../../../Scripts/widgets/differences/differenceType/fields/valueHolding/styles/tagsDiffField.js"></script>
+	<script src="../../../Scripts/widgets/differences/differenceType/fields/valueHolding/styles/timeDiffField.js"></script>
+	<script src="../../../Scripts/widgets/differences/differenceType/fields/valueHolding/styles/paragraphDiffField.js"></script>
+	<script src="../../../Scripts/widgets/differences/differenceType/fields/valueHolding/styles/transferLabelDiffField.js"></script>
+	<script src="../../../Scripts/widgets/differences/differenceType/fields/valueHolding/styles/conditionValuesDiffField.js"></script>
+	<script src="../../../Scripts/widgets/differences/differenceType/fields/valueHolding/styles/dropdownEnumeratedTypeDiffField.js"></script>
+	<script src="../../../Scripts/widgets/differences/differenceType/other/valueHolding/nullEntities.js"></script>
+	<script src="../../../Scripts/widgets/differences/differenceType/other/valueHolding/typeMismatch.js"></script>
+	<script src="../../../Scripts/widgets/differences/entities/diffEntity.js"></script>
+	<script src="../../../Scripts/widgets/differences/entities/diffEntityView.js"></script>
+	<script src="../../../Scripts/widgets/differences/entities/base/componentDiffEntityView.js"></script>
+	<script src="../../../Scripts/widgets/differences/entities/base/components/conditionExpressionDiffEntity.js"></script>
+	<script src="../../../Scripts/widgets/differences/entities/base/components/conditionExpressionDiffEntityView.js"></script>
+	<script src="../../../Scripts/widgets/differences/entities/base/components/conditionGroupDiffEntity.js"></script>
+	<script src="../../../Scripts/widgets/differences/entities/base/components/conditionGroupDiffEntityView.js"></script>
+	<script src="../../../Scripts/widgets/differences/entities/base/components/conditionBlockDiffEntity.js"></script>
+	<script src="../../../Scripts/widgets/differences/entities/base/components/conditionBlockDiffEntityView.js"></script>
+	<script src="../../../Scripts/widgets/differences/entities/base/components/gotoDiffEntity.js"></script>
+	<script src="../../../Scripts/widgets/differences/entities/base/components/gotoDiffEntityView.js"></script>
+	<script src="../../../Scripts/widgets/differences/entities/base/components/loopBlockDiffEntity.js"></script>
+	<script src="../../../Scripts/widgets/differences/entities/base/components/loopBlockDiffEntityView.js"></script>
+	<script src="../../../Scripts/widgets/differences/entities/base/components/moduleActionDiffEntity.js"></script>
+	<script src="../../../Scripts/widgets/differences/entities/base/components/moduleActionDiffEntityView.js"></script>
+	<script src="../../../Scripts/widgets/differences/entities/base/components/moduleCaseDiffEntity.js"></script>
+	<script src="../../../Scripts/widgets/differences/entities/base/components/moduleCaseDiffEntityView.js"></script>
+	<script src="../../../Scripts/widgets/differences/entities/base/components/noteDiffEntity.js"></script>
+	<script src="../../../Scripts/widgets/differences/entities/base/components/noteDiffEntityView.js"></script>
+	<script src="../../../Scripts/widgets/differences/entities/base/components/otherwiseDiffEntity.js"></script>
+	<script src="../../../Scripts/widgets/differences/entities/base/components/otherwiseDiffEntityView.js"></script>
+	<script src="../../../Scripts/widgets/differences/entities/base/components/questionDiffEntity.js"></script>
+	<script src="../../../Scripts/widgets/differences/entities/base/components/questionDiffEntityView.js"></script>
+	<script src="../../../Scripts/widgets/differences/entities/base/components/scriptSnippetDiffEntity.js"></script>
+	<script src="../../../Scripts/widgets/differences/entities/base/components/scriptSnippetDiffEntityView.js"></script>
+	<script src="../../../Scripts/widgets/differences/entities/base/components/statementDiffEntity.js"></script>
+	<script src="../../../Scripts/widgets/differences/entities/base/components/statementDiffEntityView.js"></script>
+	<script src="../../../Scripts/widgets/differences/entities/base/components/transferDiffEntity.js"></script>
+	<script src="../../../Scripts/widgets/differences/entities/base/components/transferDiffEntityView.js"></script>
+	<script src="../../../Scripts/widgets/differences/treeNodes/baseDiffItem.js"></script>
+	<script src="../../../Scripts/widgets/differences/treeNodes/diffTree.js"></script>
+	<script src="../../../Scripts/widgets/differences/treeNodes/diffPropertySheetRow.js"></script>
+	<script src="../../../Scripts/widgets/differences/treeNodes/primary/additionDiffTree.js"></script>
+	<script src="../../../Scripts/widgets/differences/treeNodes/primary/deletionDiffTree.js"></script>
+	<script src="../../../Scripts/widgets/differences/treeNodes/primary/noChangeDiffTree.js"></script>
+	<script src="../../../Scripts/widgets/differences/treeNodes/primary/moves/moveFromDiffTree.js"></script>
+	<script src="../../../Scripts/widgets/differences/treeNodes/primary/moves/moveToDiffTree.js"></script>
+
+	<!-- Mocks -->
+	<script src="../../Mocks/TestWidget.js"></script>
+	<script src="../../Mocks/TestDiffEntityWidget.js"></script>
+	<script src="../../Mocks/CompatibleEntities.js"></script>
+	<script src="../../Mocks/TestValueHoldingDiffEntityWidget.js"></script>
+
+	<!-- Tests -->
+	<script src="DiffResults/DiffResultsFactoryTests.js"></script>
+	<script src="DiffResults/AllTypesTests.js"></script>
+	<script src="Widgets/WidgetFactoryTests.js"></script>
+	<script src="Widgets/DiffFieldTests.js"></script>
+	<script src="Widgets/ConditionExpressionWidgetTests.js"></script>
+	<script src="Widgets/ConditionGroupWidgetTests.js"></script>
+	<script src="Widgets/ConditionBlockComponentWidgetTests.js"></script>
+	<script src="Widgets/GoToComponentWidgetTests.js"></script>
+	<script src="Widgets/NoteComponentWidgetTests.js"></script>
+	<script src="Widgets/LoopBlockComponentWidgetTests.js"></script>
+	<script src="Widgets/ModuleActionComponentWidgetTests.js"></script>
+	<script src="Widgets/ModuleCaseComponentWidgetTests.js"></script>
+	<script src="Widgets/OtherwiseComponentWidgetTests.js"></script>
+	<script src="Widgets/QuestionComponentWidgetTests.js"></script>
+	<script src="Widgets/ScriptSnippetComponentWidgetTests.js"></script>
+	<script src="Widgets/StatementComponentWidgetTests.js"></script>
+	<script src="Widgets/TransferComponentWidgetTests.js"></script>
+	<script src="Widgets/EntityDiffResultFactoryResolverTests.js"></script>
+	<script src="Widgets/TreeNodeWidgetTests.js"></script>
+
+
+	<script src="Runner.js" ></script>
+	<script type="text/javascript">
+		VersionDifferences_RunAll();
+	</script>
+</body>
+</html>

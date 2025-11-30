@@ -1,0 +1,18 @@
+﻿@import (reference) "../../../theme.less";
+
+.assembly
+{
+	background-color: @widget-content-background;
+	width: calc(~"100% - 2px");
+
+	&.left
+	{
+		order: 1;
+	}
+
+	&.right
+	{
+		order: 2;
+		border-left: 4px solid @strip-background;
+	}
+}

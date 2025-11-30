@@ -1,0 +1,167 @@
+﻿@import (reference) "../../../../theme.less";
+
+.pane
+{
+	&.recordingListPane
+	{
+		.flex-container(column);
+		font: @font-editor;
+
+		> .section-header
+		{
+			.flex-item(@shrink: 0);
+			font: @font-title;
+			margin: 2px 0;
+			padding: 2px 4px;
+		}
+		> p
+		{
+			margin-left:4px;
+			margin-right:4px;
+		}
+
+		> .error-message
+		{
+			margin: 4px 8px;
+
+			> p
+			{
+				margin: 0;
+				font-weight: bold;
+			}
+		}
+
+		> .error-summary
+		{
+			.flex-item(@grow: 1);
+			overflow-y: auto;
+
+			table
+			{
+				width: 100%;
+
+				> tbody
+				{
+					> tr
+					{
+						> td
+						{
+							> p
+							{
+								margin: 0;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		> .resolution
+		{
+			.flex-item(@shrink: 0);
+			.flex-container(row, @justify-content: center);
+
+			> .ui-button
+			{
+				.flex-item();
+				margin: 4px 4px;
+				width: 250px;
+			}
+		}
+
+		> .summary
+		{
+			.flex-item(@grow: 1);
+			overflow-y: auto;
+
+			table
+			{
+				width: 100%;
+
+				> tbody
+				{
+					> tr
+					{
+						> td:nth-child(2),
+						> td:nth-child(3)
+						{
+							text-align: center;
+							width: 80px;
+						}
+
+						> td
+						{
+							> p
+							{
+								margin: 0 !important;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		>.strip
+		{
+			.flex-item(@shrink: 0);
+			.flex-container(row);
+			height: 31px;
+
+            .left,
+			.right
+			{
+				.flex-item(@grow: 1, @basis: 50%);
+				.flex-container(row, @justify-content: space-between);
+			}
+
+			.ui-buttonset
+			{
+				margin: 2px 2px 3px 2px;
+				padding: 0 6px 3px 3px;
+				background-color: #D4E5E6; border-radius: 8px;
+				label, a
+				{
+					margin-top:3px;
+					font: @font-toolButton;
+				}
+				.ui-state-active
+				{
+					border-color: @state-default-border;
+					&:hover
+					{
+						border-color: @state-active-border;
+					}
+				}
+			}
+		}
+
+		> .report
+		{
+			.flex-item(@grow: 1);
+			overflow-y: auto;
+			margin: 0;
+
+			&.active
+			{
+				display: block;
+			}
+
+			&.inactive
+			{
+				display: none;
+			}
+
+			.path
+			{
+				font-weight: bold;
+
+				&:empty:before
+				{
+					content: "You must supply a value for 'Path to save recordings'";
+					color: @state-error-color;
+				}
+			}
+		}
+		
+	}
+}

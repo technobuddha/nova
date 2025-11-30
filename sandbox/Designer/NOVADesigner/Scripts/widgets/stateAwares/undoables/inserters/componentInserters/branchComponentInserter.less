@@ -1,0 +1,121 @@
+﻿@import (reference) "../../../../../theme.less";
+
+.componentAssembly
+{
+	.branchComponentInserter
+	{
+		.moduleComponent[type=conditionBlock]
+		{
+			[name=if]
+			{
+				&:before
+				{
+					content: "WHEN";
+				}
+			}
+		}
+	}
+
+	&:not(.flowchart)
+	{
+		.branchComponentInserter
+		{
+			background: transparent url("/Images/Inserter/branch-text-middle.png") top left no-repeat;
+
+			&.hover
+			{
+				background: transparent url("/Images/Inserter/branch-text-middle-hover.png") top left no-repeat;
+			}
+
+			&.readonly
+			{
+				visibility: hidden;
+			}
+		}
+	}
+
+	&.flowchart
+	{
+		.branchComponentInserter
+		{
+			min-width: 24px;
+			margin-top: 42px;
+			background: transparent url("/Images/Inserter/branch-flow-middle.png") left top no-repeat;
+
+			&:first-child
+			{
+				background-image: url("/Images/Inserter/branch-flow-first.png");
+			}
+
+			&:last-child
+			{
+				background-image: url("/Images/Inserter/branch-flow-last.png");
+			}
+
+			&.hover
+			{
+				background-image: url("/Images/Inserter/branch-flow-middle-hover.png");
+
+				&:first-child
+				{
+					background-image: url("/Images/Inserter/branch-flow-first-hover.png");
+				}
+
+				&:last-child
+				{
+					background-image: url("/Images/Inserter/branch-flow-last-hover.png");
+				}
+			}
+
+			&.open
+			{
+				margin: 0;
+				padding: 0;
+
+				> .content
+				{
+					> .viewing
+					{
+						.flex-container(row);
+
+						> .branchComponentInserter
+						{
+							display: none;
+						}
+					}
+				}
+			}
+
+			&.readonly
+			{
+				background-image: url("/Images/Inserter/branch-flow-middle-readonly.png");
+
+				&:first-child,
+				&:last-child
+				{
+					visibility: hidden;
+				}
+			}
+		}
+	}
+
+	.moduleComponent[type=moduleCase].readonly,.moduleComponent[type=moduleSelect].readonly
+	{
+		> .border
+		{
+			> .content
+			{
+				> .branches
+				{
+					> .lane
+					{
+						>.branchComponentInserter
+						{
+							visibility: hidden;
+						}
+					}
+				}
+			}
+		}
+	}
+}

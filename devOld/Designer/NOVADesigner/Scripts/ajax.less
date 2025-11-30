@@ -1,0 +1,109 @@
+﻿@import (reference) "theme.less";
+
+.ajax-error
+{
+	font: @font-editor;
+
+	.error
+	{
+		border: 1px solid @state-default-border;
+
+		>.message
+		{
+			.flex-container(row);
+
+			>div:nth-child(1)
+			{
+				.flex-item(@grow: 1);
+
+				font-weight: bold;
+				margin: 8px 2px 8px 2px;
+
+				>table
+				{
+					width: 100%;
+
+					th,
+					td
+					{
+						text-align: left;
+					}
+
+					th
+					{
+						font-weight: bold;
+						width: 10%;
+					}
+
+					td
+					{
+						font-weight: normal;
+						width: 90%;
+					}
+				}
+			}
+
+			>div:nth-child(2)
+			{
+				.flex-item(@grow: 0, @shrink: 0);
+
+				>textarea
+				{
+					display: none;
+				}
+
+				>.ui-button
+				{
+					height: 20px;
+					width: 24px;
+					margin: 4px 2px 2px 2px;
+				}
+			}
+		}
+
+		.scrollable
+		{
+			max-height:500px;
+			overflow-y:auto;
+		}
+
+		>table
+		{
+			margin: 4px 0 0 0;
+			width: 100%;
+
+			&,th,td
+			{
+				border: 1px solid black;
+				border-collapse: collapse;
+			}
+
+			th,td
+			{
+				padding: 4px;
+				text-align: left;
+			}
+
+			th:nth-child(1),
+			td:nth-child(1)
+			{
+				width: 80%;
+			}
+
+			th:nth-child(2),
+			td:nth-child(2)
+			{
+				width: 16%;
+			}
+
+			td:nth-child(3),
+			th:nth-child(3)
+			{
+				width: 4%;
+				text-align: right;
+			}
+
+
+		}
+	}
+}

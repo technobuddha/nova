@@ -1,0 +1,47 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+	<meta charset="utf-8" />
+	<link href="../../tsUnit/tsUnit.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+	<!-- 
+		Using this file:
+		1. Create a new folder within \UnitTests\Tests that defines the area of concern.
+		2. Copy AreaOfConcernTests.ts, Runner.html, and Runner.ts into that folder.
+		3. Rename AreaOfConcernTests.ts to reflect the name of your area of concern. Always end in 'Tests.ts'.
+		4. In the file, replace all instances of "AreaOfConcern" with your area of concern.
+		5. In the "source of classes" section below, add script tags to any files that are required by your tests
+		   within NovaDesigner.
+		6. Visit all 3 files to ensure all have renamed AreaOfConcern and TestGroupTester.
+	-->
+	<h1>For AreaOfConcern Tests</h1>
+	<div id="results">
+		<h1>Awaiting results...</h1>
+		<span>If this section doesn't update, check your console for errors!</span>
+	</div>
+	<!-- common scripts -->
+	<script src="../../tsUnit/tsUnit_ES6_Custom.js"></script>
+	<script src="../../tsUnit/tsUnitExtensions.js"></script>
+	<script src="../../../ThirdParty/lodash-4.14.2/lodash.js"></script>
+	<script src="../../../ThirdParty/jquery-2.1.1/jquery-2.1.1.js"></script>
+	<script src="../../../ThirdParty/jquery-ui-1.11.4.custom/jquery-ui.js"></script>
+	<script src="../../../ThirdParty/Technobuddha/technobuddha.js"></script>
+	<script src="../../../ThirdParty/diff_match_patch_20121119/javascript/diff_match_patch.js"></script>
+
+	<!-- source of classes -->
+	<!-- THESE ARE EXAMPLES
+		<script src="../../../Scripts/Applications.js"></script>
+		<script src="../../../Scripts/Conditions.js"></script>
+		<script src="../../../Scripts/Definitions.js"></script>
+	-->
+	<!-- Tests -->
+	<script src="AreaOfConcernTests.js"></script>
+
+	<script src="Runner.js"></script>
+	<script type="text/javascript">
+		AreaOfConcern_RunAll();
+	</script>
+</body>
+</html>

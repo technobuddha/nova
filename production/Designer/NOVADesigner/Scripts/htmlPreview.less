@@ -1,0 +1,200 @@
+﻿@import (reference) "theme.less";
+.HTMLPreview
+{
+	.container
+	{
+		background-color: #F4F4F4;
+		height: 100%; 
+		.flex-container(row);
+
+		.contentToShow
+		{
+			.flex-item(@grow: 2, @shrink: 0);
+
+			/* overflow: scroll; */
+			border-left: 1px solid gray;
+			padding-left: 5px;
+			padding-right:5px;
+			padding-top:5px;
+			padding-bottom:5px;
+			background-color: @widget-content-background;
+		/*	height: calc(~"100% - 20px"); */
+			min-width: 400px;
+			max-width: calc(~"100% - 300px - 150px - 18px - 18px - 18px");	// subtract definitionValues, views, and two scrollbars
+
+			.waitingwheel
+			{
+				text-align: center;
+
+				img
+				{
+					margin-top: 20px;
+					width: 100px;
+					height: 100px;
+				}
+			}
+			.definitionError
+			{
+				border: 1px solid red;
+				padding:2px;
+				color: red;
+			}
+			.elizadefinition.error
+			{
+				display:inline-block;
+				padding: 2px;
+				border: 1px solid red;
+
+				&:before
+				{
+					width:16px;
+					height: 16px;
+					display:inline-block;
+					content: " ";
+					padding-right: 2px;
+					padding-top: 1px;
+					background-repeat: no-repeat;
+					vertical-align: text-bottom;
+					background-image: url(../Images/Icons/16/CD0A0A/definitions.png);
+				}
+			}
+			.elizacondition.error
+			{
+				display:inline-block;
+				padding: 2px;
+				border: 1px solid red;
+
+				&:before
+				{
+					height: 16px;
+					display:inline-block;
+					content: "CONDITION";
+					padding-right: 2px;
+					padding-top: 1px;
+					color: #e17009;
+				}
+				.errorMessage
+				{
+					color: red;
+				}
+				.conditionRule
+				{
+					color: #666666;
+				}
+			}
+			a.error
+			{
+				display:inline-block;
+				padding: 2px;
+				border: 1px solid red;
+
+				&:before
+				{
+					height: 16px;
+					display:inline-block;
+					content: "LINK";
+					padding-right: 2px;
+					padding-top: 1px;
+					color: #e17009;
+				}
+				.errorMessage
+				{
+					color: red;
+				}
+				.urlFound
+				{
+					color: #666666;
+				}
+			}
+			.previewError
+			{
+				text-align:center;
+				vertical-align:middle;
+				color: red;
+			}
+
+			.plaintext
+			{
+				overflow: scroll;
+				height:100%;
+				font-family: Consolas,monospace;
+				font-size:10pt;
+				white-space:pre-wrap;
+				padding: 0 10px;
+			}
+			.litmusimage
+			{
+				width:100%;
+			}
+		}
+		.definitionValues
+		{
+			.flex-item(@grow: 0, @shrink: 0);
+			padding-left:2px;
+			padding-right:3px;
+			padding-top: 0;
+			padding-bottom:2px;
+
+			.button-bar
+			{
+				.flex-item(@shrink: 0);
+				.flex-container(row, @justify-content: flex-end);
+				height: 26px;
+				border: none;
+				border-bottom: 2px solid silver;
+				width: calc(~"100% - 2px");
+
+				> button
+				{
+					.flex-item();
+					width: 66px;
+					height: 22px;
+					margin: 2px;
+					padding: 0;
+					text-align: left;
+
+					> .ui-button-icon-primary
+					{
+						position: absolute;
+						top: 50%;
+						left: 2px;
+					}
+
+					> .ui-button-text
+					{
+						font: normal normal normal 10px @fontFamily-title;
+						padding: 0;
+						margin: 0 0 0 18px;
+					}
+				}
+			}
+			[name=emailDefinitions]
+			{
+				.form
+				{
+					.row
+					{
+						.cell:nth-child(2)
+						{
+							padding-right:5px;
+							padding-top:6px;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	.ui-dialog-content
+	{
+		overflow:hidden;
+		padding: 0;
+	}
+	.cell
+	{
+		padding-top:4px;
+		padding-bottom:4px;
+	}
+
+}
+

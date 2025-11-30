@@ -1,0 +1,85 @@
+@import (reference) "../../../../theme.less";
+
+.pane
+{
+	&.modulesSearch
+	{
+		.flex-container(column);
+		font: @font-editor;
+		height: 100%;
+		overflow: hidden;
+
+		> .section-header
+		{
+			.flex-item();
+			font: @font-title;
+			margin: 2px 0;
+			padding: 2px 4px;
+		}
+
+		> .search-criteria
+		{
+			.flex-item();
+		}
+
+		> .search-results
+		{
+			.flex-item(@grow: 1);
+			overflow-y: auto;
+
+			>table
+			{
+				width: 100%;
+				border: 1px solid black;
+				border-collapse: collapse;
+
+				>thead,
+				>tbody
+				{
+					>tr
+					{
+						>th,
+						>td
+						{
+							height: 16px;
+							padding: 0 2px;
+							text-align: left;
+							overflow: hidden;
+							.text-overflow(ellipsis);
+							white-space: nowrap;
+							border: 1px solid black;
+							border-collapse: collapse;
+
+							.ui-icon
+							{
+								float: left;
+								margin: 0 2px 0 0;
+							}
+
+							span:not(.ui-icon)
+							{
+								display: inline-block;
+								margin-top: 2px;
+								.user-select(none);
+								cursor: default;
+							}
+						}
+					}
+				}
+			}
+
+			.waitingwheel
+			{
+				text-align: center;
+
+				img
+				{
+					margin-top: 20px;
+					width: 100px;
+					height: 100px;
+				}
+			}
+		}
+	}
+}
+

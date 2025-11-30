@@ -1,0 +1,45 @@
+@import (reference) "theme.less";
+
+.autoSave-dialog
+{
+	ul
+	{
+		li
+		{
+			margin: 4px 0;
+		}
+	}
+
+	table
+	{
+		margin: 4px 0 0 0;
+
+		&,th,td
+		{
+			border: 1px solid black;
+			border-collapse: collapse;
+		}
+
+		th,td
+		{
+			padding: 4px;
+			text-align: left;
+		}
+
+		tr
+		{
+			td:nth-child(1),
+			th:nth-child(1)
+			{
+				width: 24px;
+			}
+
+			td:nth-child(2),
+			th:nth-child(2)
+			{
+				width:240px;
+			}
+		}
+	}
+}
+

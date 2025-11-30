@@ -1,0 +1,74 @@
+﻿[destination] {
+	padding: 0 12px;
+}
+
+[destination=html] {
+	border: 2px dotted #fff6e7;
+	border-radius: 3px;
+}
+[destination=html]::before {
+	position: absolute;	/* required for transform */
+	padding: 1px 2px 0 2px;
+/*	margin: 10px 0 0 -21px; */	/* cheats the transformed item back */
+	border-top-left-radius: 3px;
+	border-top-right-radius: 3px;
+	min-width: 24px;
+	height: 9px;
+	font: normal normal bold 7px Arial;
+	-webkit-transform: tran rotate(-90deg);
+	transform: translate(-20px, 10px) rotate(-90deg);
+	text-align: center;
+	color: white;
+	background-color: #DD8800;
+	content: "HTML";
+}
+[destination=html]::after {
+	position: absolute;	/* required for transform */
+/*	margin: 10px 0 0 -8px;	*//* cheats the transformed item back */
+	padding: 1px 2px 0 2px;
+	border-top-left-radius: 3px;
+	border-top-right-radius: 3px;
+	min-width: 24px;
+	height: 9px;
+	font: normal normal bold 7px Arial;
+	transform: translate(-7px, 10px) rotate(90deg);
+	text-align: center;
+	color: white;
+	background-color: #DD8800;
+	content: "HTML";
+}
+[destination=text] {
+	border: 2px dotted #fbf1ff;
+	border-radius: 3px;
+}
+[destination=text]::before {
+	position: absolute;	/* required for transform */
+/*	margin: 10px 0 0 -21px; */	/* cheats the transformed item back */
+	padding: 1px 2px 0 2px;
+	border-top-left-radius: 3px;
+	border-top-right-radius: 3px;
+	min-width: 24px;
+	height: 9px;
+	font: normal normal bold 7px Arial;
+	transform: translate(-20px, 10px) rotate(-90deg);
+	text-align: center;
+	color: white;
+	background-color: #9900dd;
+	content: "TEXT";
+}
+[destination=text]::after {
+	position: absolute;	/* required for transform */
+/*	margin: 10px 0 0 -8px; */	/* cheats the transformed item back */
+	padding: 1px 2px 0 2px;
+	border-top-left-radius: 3px;
+	border-top-right-radius: 3px;
+	min-width: 24px;
+	height: 9px;
+	font: normal normal bold 7px Arial;
+	transform: translate(-7px, 10px) rotate(90deg);
+	text-align: center;
+	color: white;
+	background-color: #9900dd;
+	content: "TEXT";
+}
+

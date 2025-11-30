@@ -1,0 +1,28 @@
+@import (reference) "../../theme.less";
+
+.ui-dialog
+{
+	.paneDialog
+	{
+		.flex-container(column);
+		padding: 0;
+
+		> .toolbar
+		{
+			.flex-item(@shrink: 0);
+		}
+
+		> .ui-widget-header
+		{
+			.flex-item(@shrink: 0);
+
+			height: 2px;
+			margin: 2px 0;
+		}
+
+		> .pane
+		{
+			.flex-item(@grow: 1);
+		}
+	}
+}

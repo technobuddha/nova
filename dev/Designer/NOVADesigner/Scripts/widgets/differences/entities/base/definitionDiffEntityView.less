@@ -1,0 +1,101 @@
+﻿@import (reference) "../../../../theme.less";
+.versionDifferences
+{
+	.definitions
+	{
+		.tools
+		{
+			padding-top:4px;
+		}
+
+	}
+	.definitionItem
+	{
+		&.original, &.revision
+		{
+			padding:0;
+			border-left: 1px solid @state-default-border;
+		}
+		&.revisionState,&.originalState
+		{
+			.gap
+			{
+				border-bottom: 1px solid @state-default-border !important;
+			}
+		}
+		.border
+		{
+			font: @font-editor;
+			.content
+			{
+				.flex-container(row);
+				>div
+				{
+//					border-bottom: 1px solid @state-default-border;
+					border-right: 1px solid @state-default-border;
+					padding: 2px 2px 2px 5px;
+				}
+
+				>div:nth-child(1)
+				{
+			//		border-left: 1px solid @state-default-border;
+				}
+
+				[name=definitionicon]
+				{
+					.flex-item(@shrink: 0);
+					width: 15px;
+				}
+				[name=definitionname]
+				{
+					.flex-item(@grow: 1, @shrink: 1);
+					min-width:50%;
+				}
+				[name=definitiontype]
+				{
+					.flex-item(@shrink: 0);
+					width:100px;
+					min-width:100px;
+					text-align:left;
+				}
+			}
+		}
+		&[type=alternation]
+		{
+			color: @definition-color-alternation;
+		}
+		&[type=variable]
+		{
+			color: @definition-color-variable;
+		}
+		&[type=constant]
+		{
+			color: @definition-color-constant;
+		}
+		&[type=parameter]
+		{
+			color: @definition-color-parameter;
+		}
+		&[type=schedule]
+		{
+			color: @definition-color-schedule;
+		}
+		&[type=synthesized]
+		{
+			color: @definition-color-synthesized;
+		}
+		&[type=linebreak]
+		{
+			color: @definition-color-linebreak;
+		}
+		&[type=promptBuilder]
+		{
+			color: @definition-color-promptBuilder;
+		}
+		&[type=definitionList]
+		{
+			color: @definition-color-definitionList;
+		}
+
+	}
+}

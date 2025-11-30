@@ -1,0 +1,140 @@
+@import (reference) "../theme.less";
+
+.onoffSwitch
+{
+	position: relative;
+	width: 48px;
+	height: 20px;
+	.user-select(none);
+	margin: 2px 4px;
+	font: @font-editor;
+
+	> input
+	{
+		display: none;
+
+		&:checked + label
+		{
+			> .inner
+			{
+				margin-left: 0;
+			}
+
+			> .switch
+			{
+				right: 0;
+				background-color: @state-active-border;
+			}
+		}
+	}
+
+	> label
+	{
+		display: block;
+		overflow: hidden;
+		cursor: pointer;
+		border: 2px solid #999999;
+		border-radius: 20px;
+		height: calc(~"100% - 4px");
+		width: calc(~"100% - 4px");
+
+		> .inner
+		{
+			display: block;
+			width: 200%;
+			margin-left: -100%;
+			.transition(all 0.3s ease-in 0s);
+
+			&:before,
+			&:after
+			{
+				display: block;
+				float: left;
+				width: 50%;
+				height: 20px;
+				padding: 4px 0 0 0;
+				line-height: 10px;
+				font-size: 10px;
+				color: white;
+				text-align: left;
+				font-family: 'Trebuchet MS',Trebuchet,Arial,sans-serif;
+				font-weight: bold;
+				.box-sizing(border-box);
+			}
+
+			&:before
+			{
+				content: "ON";
+				white-space: pre;
+				padding-left: 4px;
+				background-color: @state-active-background;
+				color: @state-active-color;
+			}
+
+			&:after
+			{
+				content: "OFF";
+				white-space: pre;
+				padding-right: 6px;
+				background-color: @state-default-background;
+				color: @state-default-color;
+				text-align: right;
+			}
+		}
+
+		> .switch
+		{
+			position: absolute;
+			top: 0;
+			right: 26px;
+			display: block;
+			width: 8px;
+			height: 8px;
+			margin: 4px;
+			background: @state-default-border;
+			border: 2px solid #999999;
+			border-radius: 8px;
+			.transition(all 0.3s ease-in 0s);
+		}
+	}
+
+	&.yesno
+	{
+		> label
+		{
+			> .inner
+			{
+				&:before
+				{
+					content: "YES";
+				}
+
+				&:after
+				{
+					content: "NO";
+				}
+			}
+		}
+	}
+
+	&.inout
+	{
+		> label
+		{
+			> .inner
+			{
+				&:before
+				{
+					content: "OUT";
+				}
+
+				&:after
+				{
+					content: "IN";
+				}
+			}
+		}
+	}
+
+}
+

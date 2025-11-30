@@ -1,0 +1,200 @@
+﻿@import (reference) "theme.less";
+@HTMLViewImageWidth:150px;
+@HTMLViewImageHeight:104px;
+@HTMLPreviewViewColumnWidth: @HTMLViewImageWidth + 6px;	// adds padding and margins
+@HTMLPreviewViewCellHeight: @HTMLViewImageHeight + 6px;
+
+@HTMLPreviewViewLabelHeight: 16px;
+@HTMLPreviewScrollbarWidth: 18px;
+
+/* original
+@HTMLPreviewBorder: @eliza-widget-strip-border;
+@HTMLPreviewLabelBackgroundColor: @eliza-strip-background;
+@HTMLPreviewColor: @eliza-strip-color;
+@HTMLPreviewBorderSelected: @state-highlight-border;
+@HTMLPreviewBackgroundColorHover: @state-highlight-background;
+@HTMLPreviewColorHover: @widget-content-color;
+
+@HTMLPreviewCommandViewBorder: @eliza-menu-border;
+@HTMLPreviewCommandViewColor: @eliza-menu-color;
+@HTMLPreviewCommandViewBackgroundColor: @eliza-menu-background;
+@HTMLPreviewCommandViewBackgroundColorHover: @eliza-menu-border;
+*/
+
+@HTMLPreviewBorder: 2px solid @state-default-border;
+@HTMLPreviewBackgroundColor: @state-default-background;
+@HTMLPreviewColor: @state-default-color;
+@HTMLPreviewBorderSelected: 2px solid #217bc0;
+@HTMLPreviewBackgroundColorSelected: @state-focus-background;
+@HTMLPreviewBackgroundColorHover: @state-hover-background;
+@HTMLPreviewColorHover: @state-hover-color;
+
+@HTMLPreviewCommandViewBorder: 2px solid @widget-header-border;
+@HTMLPreviewCommandViewColor: @widget-header-color;
+@HTMLPreviewCommandViewBackgroundColor: @widget-header-background;
+@HTMLPreviewCommandViewBackgroundColorHover: @state-hover-background;
+
+.HTMLPreview
+{
+	.views
+	{
+		.flex-item(@grow: 0, @shrink: 0);
+		width: @HTMLPreviewViewColumnWidth + @HTMLPreviewScrollbarWidth;
+		margin-left:2px;
+		margin-top:1px;
+		margin-bottom:1px;
+		overflow-y:scroll;
+
+		.view
+		{
+			cursor: default;
+			.label
+			{
+				border: @HTMLPreviewBorder;
+				background-color: @HTMLPreviewBackgroundColor;
+				color: @HTMLPreviewColor;
+				padding:2px;
+				text-align:center;
+				line-height: @HTMLPreviewViewLabelHeight;
+			}
+			&.selected
+			{
+				border: @HTMLPreviewBorderSelected;
+				background-color: @HTMLPreviewBackgroundColorSelected;
+			}
+			&.contentNotAvailable
+			{
+				opacity: 0.3;
+			}
+
+			&:hover:not(.contentNotAvailable)
+			{
+				.label
+				{
+					color: @HTMLPreviewColorHover;
+					background-color: @HTMLPreviewBackgroundColorHover;
+				}
+				.thumbnailimg
+				{
+					background-color: @HTMLPreviewBackgroundColorHover;
+				}
+			}
+
+			&.thumbnailcontainer
+			{
+				border-left: @HTMLPreviewBorder;
+				border-right: @HTMLPreviewBorder;
+				&.selected
+				{
+					border-left: @HTMLPreviewBorderSelected;
+					border-right: @HTMLPreviewBorderSelected;
+				}
+				&.contentNotAvailable
+				{
+					vertical-align:middle;
+					line-height:@HTMLPreviewViewCellHeight;	// ensures vertical align works. Sized to the height of thumbnails
+					.cannotLoadLabel
+					{
+						font-size:smaller;
+						text-align:center;
+					}
+				}
+
+				.thumbnails
+				{
+					min-height: @HTMLPreviewViewCellHeight;
+					text-align: center;
+					line-height:@HTMLPreviewViewCellHeight;
+					background-color:@HTMLPreviewBackgroundColor;
+					.waitingwheel
+					{
+					}
+					img.waitingwheel
+					{
+						width: 25px;
+						height: 25px;
+						vertical-align:middle;
+					}
+					.thumbnailimg
+					{
+						vertical-align: middle;
+						width: @HTMLViewImageWidth;
+						height: auto;	// @HTMLViewImageHeight;
+						padding: 2px;
+						&.invalid
+						{
+							width: 25px;
+							height: 25px;
+							margin-top:25px;
+						}
+					}
+
+				}
+			}
+			&.litmus
+			{
+				.label
+				{
+					.flex-container(row, @justify-content: space-between);
+
+					min-height: @HTMLPreviewViewLabelHeight;
+					max-height: @HTMLPreviewViewLabelHeight * 3;
+					span
+					{
+						.flex-item(@grow: 0);
+						word-break:break-word;
+						text-overflow:ellipsis;
+					}
+					.closebtn
+					{
+						.flex-item(@grow: 0);
+						width: 10px;
+//						height:10px;
+						padding-top:2px;
+						padding-right:5px;
+						position:relative;
+						top:-2px;
+					}
+
+				}
+			}
+
+			&.addlitmusclient
+			{
+				border: @HTMLPreviewCommandViewBorder;
+				background-color: @HTMLPreviewCommandViewBackgroundColor;
+				color: @HTMLPreviewCommandViewColor;
+				padding:2px 4px;
+				text-align:left;
+				line-height: @HTMLPreviewViewLabelHeight;
+				[name=addcontrol]
+				{
+					width:120px;
+					display:inline-block;
+				}
+			}
+			&.litmuslogin
+			{
+				border: @HTMLPreviewCommandViewBorder;
+				background-color: @HTMLPreviewCommandViewBackgroundColor;
+				color: @HTMLPreviewCommandViewColor;
+				padding:2px 4px;
+				text-align:center;
+				line-height: @HTMLPreviewViewLabelHeight;
+				&:hover
+				{
+					background-color: @HTMLPreviewCommandViewBackgroundColorHover;
+				}
+			}
+		}
+	}
+
+	.contentToShowIFrame
+	{
+		border:none;
+		outline:none;
+		width:100%;
+		height:100%;
+	}
+
+}

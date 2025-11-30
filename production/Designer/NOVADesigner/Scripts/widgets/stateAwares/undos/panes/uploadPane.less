@@ -1,0 +1,206 @@
+﻿@import (reference) "../../../../theme.less";
+
+.pane
+{
+	&.uploadPane
+	{
+		.flex-container(column);
+		font: @font-editor;
+		border: 4px solid @widget-content-background;
+		background: @widget-content-background;
+
+		&.drag
+		{
+			border: 4px solid @widget-content-border;
+		}
+
+		> form
+		{
+			.flex-item();
+			min-height: 34px;
+
+			> input[type=file]
+			{
+				display: none;
+			}
+
+			> .choose
+			{
+				position: relative;
+				width: 100%;
+				height: 28px;
+				margin-top:7px;
+
+				>.ui-button
+				{
+					font: @font-button;
+					width: 128px;
+					margin: 0 8px;
+
+					>.ui-button-text
+					{
+						margin-left: 8px;
+						padding: 4px 4px;
+					}
+				}
+
+				> p
+				{
+					font: @font-title;
+
+					position: absolute;
+					top: -10px;
+					left: 142px;
+					height: 28px;
+					background: none;
+					border: none;
+
+				}
+			}
+		}
+
+		> .status
+		{
+			.flex-item();
+			min-height: 54px;
+			.flex-container(row);
+
+			> .queue,
+			> .error,
+			> .ready,
+			> .cloud,
+			> .reject
+			{
+				position: relative;
+				width: 32px;
+				height: 32px;
+				margin: 0 4px 0 0;
+
+				&:before
+				{
+					content: attr(count);
+					position: absolute;
+					top: 34px;
+					left: 0px;
+					width: 32px;
+					height: 16px;
+					text-align: center;
+					background: @widget-header-background;
+					color: @widget-header-color;
+					font-weight: bold;
+					border-radius: 4px;
+				}
+			}
+
+			> .queue
+			{
+				background: url("/Images/Icons/32/Multicolor/folder-wait.png");
+			}
+
+			> .error
+			{
+				background: url("/Images/Icons/32/Multicolor/folder-error.png");
+			}
+
+			> .ready
+			{
+				background: url("/Images/Icons/32/Multicolor/folder-ready.png");
+			}
+
+			> .cloud
+			{
+				background: url("/Images/Icons/32/Multicolor/folder-cloud.png");
+			}
+
+			> .reject
+			{
+				background: url("/Images/Icons/32/Multicolor/folder-reject.png");
+			}
+
+			> .bulletin
+			{
+				.flex-item();
+				.flex-container(column);
+
+				> .message
+				{
+					.flex-item();
+				}
+
+				> .uploading
+				{
+					.flex-item();
+					.flex-container(row);
+					visibility: hidden;
+
+					> img
+					{
+						width: 32px;
+						height: 32px;
+						margin-right: 8px;
+					}
+
+					span
+					{
+						margin-top: 8px;
+						font: bold 12px @fontFamily-title;
+					}
+
+					> .uploadQueue
+					{
+						padding: 0 2px;
+					}
+				}
+			}
+		}
+
+		> .files
+		{
+			.flex-item(@grow:1);
+			overflow-x: auto;
+			overflow-y: scroll;
+
+			> .scroll
+			{
+				> .tile
+				{
+					> .header
+					{
+						.flex-container(row);
+						font-size: larger;
+
+						> .upload
+						{
+							.flex-item();
+
+							.ui-button
+							{
+								font-size: 10px;
+								width: 80px;
+								height: 18px;
+
+							}
+						}
+
+						> .filename
+						{
+							.flex-item(@grow: 1);
+							padding: 2px;
+						}
+
+						> .close
+						{
+							.flex-item();
+
+							.ui-button
+							{
+								height: 18px;
+								margin-left: 8px;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

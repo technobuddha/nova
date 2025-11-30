@@ -1,0 +1,125 @@
+﻿@import (reference) "../../theme.less";
+
+.editDefinition
+{
+
+	.collection
+	{
+		max-height: 200px;
+		overflow-y: auto;
+		overflow-x: hidden;
+		padding-right: 10px;
+	}
+
+	.form
+	{
+		width:100%;
+		.row
+		{
+			.cell
+			{
+				input[type=text]
+				{
+					width:95%;
+				}
+				select
+				{
+					width: calc(~'95% + 4px');
+				}
+			}
+			&.gmtRow>td, &.gmtRow>td.label
+			{
+				padding-top:10px;
+				padding-bottom:10px;
+			}
+
+			.gmtContainer
+			{
+				.gmtlabel
+				{
+					display:inline-block;
+					width: 90px;
+				}
+
+				.definition, .dropdown
+				{
+					border: 1px solid #A9A9A9;
+					height: 18px;
+					display: inline-block;
+			//		width: 280px;
+					padding: 2px 15px 2px 2px;
+				}
+
+				.definition
+				{
+					width: calc(~'100% - 16px');
+					flex-grow:1;
+				}
+				.dropdown
+				{
+					flex-grow:1;
+				}
+
+				.dropdownToggle
+				{
+					content: 'q';
+					position: relative;
+					top: 5px;
+					left: -15px;
+					display: inline-block;
+					width: 15px;
+					height: 1em;
+					font-family: 'wingdings 3';
+					font-size: 9px;
+					cursor:default;
+					&:hover
+					{
+						color: @state-focus-color;
+					}
+				}
+
+				.rowContainer
+				{
+					padding: 2px;
+					&:nth-child(1)
+					{
+						padding-top:0;
+						padding-bottom:4px;
+						input
+						{
+							vertical-align:text-bottom;
+						}
+					}
+				}
+				.offsetByContainer
+				{
+					display: flex;
+				}
+				.definitionContainer
+				{
+					display:flex;
+				}
+				.timeShiftLabel
+				{
+					padding-top:2px;
+					white-space:nowrap;
+					position:relative;
+					left:-15px;
+				}
+			}
+
+
+		}
+		.formatSeparator
+		{
+			hr
+			{
+				border-top: 1px solid @state-default-border;
+				border-bottom:none;
+			}
+		}
+
+	}
+
+
+}

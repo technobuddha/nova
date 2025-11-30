@@ -1,0 +1,56 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 14
+VisualStudioVersion = 14.0.25420.1
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LabelAndBundle", "LabelAndBundle.csproj", "{892D2674-1B98-4B50-A02E-837D51346C42}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Libs", "Libs", "{C7FEBA2E-5856-491E-9C1A-332D37A7CDA3}"
+	ProjectSection(SolutionItems) = preProject
+		Libs\EcmaScript.NET.dll = Libs\EcmaScript.NET.dll
+		Libs\Eliza.CloudX.MSBuildTasks.AssemblyInfoHelper.dll = Libs\Eliza.CloudX.MSBuildTasks.AssemblyInfoHelper.dll
+		Libs\Eliza.CloudX.MSBuildTasks.TF.dll = Libs\Eliza.CloudX.MSBuildTasks.TF.dll
+		Libs\FindLatestTeamProjectChangesetId.dll = Libs\FindLatestTeamProjectChangesetId.dll
+		Libs\MSBuild.Community.Tasks.dll = Libs\MSBuild.Community.Tasks.dll
+		Libs\Yahoo.Yui.Compressor.Build.MsBuild.dll = Libs\Yahoo.Yui.Compressor.Build.MsBuild.dll
+		Libs\Yahoo.Yui.Compressor.dll = Libs\Yahoo.Yui.Compressor.dll
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug with Login|Any CPU = Debug with Login|Any CPU
+		Debug|Any CPU = Debug|Any CPU
+		Development|Any CPU = Development|Any CPU
+		Production|Any CPU = Production|Any CPU
+		Release|Any CPU = Release|Any CPU
+		Sandbox|Any CPU = Sandbox|Any CPU
+		SQA|Any CPU = SQA|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{892D2674-1B98-4B50-A02E-837D51346C42}.Debug with Login|Any CPU.ActiveCfg = Debug with Login|Any CPU
+		{892D2674-1B98-4B50-A02E-837D51346C42}.Debug with Login|Any CPU.Build.0 = Debug with Login|Any CPU
+		{892D2674-1B98-4B50-A02E-837D51346C42}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{892D2674-1B98-4B50-A02E-837D51346C42}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{892D2674-1B98-4B50-A02E-837D51346C42}.Development|Any CPU.ActiveCfg = Development|Any CPU
+		{892D2674-1B98-4B50-A02E-837D51346C42}.Development|Any CPU.Build.0 = Development|Any CPU
+		{892D2674-1B98-4B50-A02E-837D51346C42}.Production|Any CPU.ActiveCfg = Production|Any CPU
+		{892D2674-1B98-4B50-A02E-837D51346C42}.Production|Any CPU.Build.0 = Production|Any CPU
+		{892D2674-1B98-4B50-A02E-837D51346C42}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{892D2674-1B98-4B50-A02E-837D51346C42}.Release|Any CPU.Build.0 = Release|Any CPU
+		{892D2674-1B98-4B50-A02E-837D51346C42}.Sandbox|Any CPU.ActiveCfg = Sandbox|Any CPU
+		{892D2674-1B98-4B50-A02E-837D51346C42}.Sandbox|Any CPU.Build.0 = Sandbox|Any CPU
+		{892D2674-1B98-4B50-A02E-837D51346C42}.SQA|Any CPU.ActiveCfg = SQA|Any CPU
+		{892D2674-1B98-4B50-A02E-837D51346C42}.SQA|Any CPU.Build.0 = SQA|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 2
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = http://dantfs01:8080/tfs/engineering
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = LabelAndBundle.csproj
+		SccLocalPath1 = .
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,66 @@
+﻿@import (reference) "../../../../../theme.less";
+
+.assembly
+{
+	&:not(.flowchart)
+	{
+		.assemblyComponentInserter
+		{
+			background: transparent url("/Images/Inserter/component-text-middle.png") no-repeat left top;
+
+			&.hover
+			{
+				background-image: url("/Images/Inserter/component-text-middle-hover.png");
+			}
+
+			&.readonly
+			{
+				visibility: hidden;
+			}
+		}
+	}
+
+	&.flowchart
+	{
+		.assemblyComponentInserter
+		{
+			background: transparent url("/Images/Inserter/component-flow-middle.png") no-repeat center top;
+
+			&:first-child
+			{
+				background-image: url("/Images/Inserter/component-flow-first.png");
+			}
+
+			&:last-child
+			{
+				background-image: url("/Images/Inserter/component-flow-last.png");
+			}
+
+			&.hover
+			{
+				background-image: url("/Images/Inserter/component-flow-middle-hover.png");
+
+				&:first-child
+				{
+					background-image: url("/Images/Inserter/component-flow-first-hover.png");
+				}
+
+				&:last-child
+				{
+					background-image: url("/Images/Inserter/component-flow-last-hover.png");
+				}
+			}
+
+			&.readonly
+			{
+				background-image: url("/Images/Inserter/component-flow-middle-readonly.png");
+
+				&:first-child,
+				&:last-child
+				{
+					visibility: hidden;
+				}
+			}
+		}
+	}
+}

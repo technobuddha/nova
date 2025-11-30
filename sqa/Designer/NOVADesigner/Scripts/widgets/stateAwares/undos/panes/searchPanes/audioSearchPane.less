@@ -1,0 +1,225 @@
+﻿@import (reference) "../../../../../theme.less";
+
+.pane
+{
+	&.audioSearchPane
+	{
+		> .search-criteria
+		{
+			height: 102px;
+
+			&.simple
+			{
+				height: 52px;
+			}
+
+			> table
+			{
+				> colgroup
+				{
+					> col:nth-child(1),
+					> col:nth-child(3)
+					{
+						width: 100px;
+					}
+
+					> col:nth-child(2),
+					> col:nth-child(4)
+					{
+						width: 300px;
+					}
+				}
+
+				> tbody
+				{
+					> tr
+					{
+						> td
+						{
+							white-space: nowrap;
+
+							> select
+							{
+								width: 100px;
+								height: 21px;
+								background: @widget-content-background;
+
+								&:required:invalid
+								{
+									color: silver;
+								}
+							}
+
+							> input[name=tags],
+							> input[name=notes]
+							{
+								width: 297px;
+							}
+
+							> input[name=promptText]
+							{
+								background-color: fadeout(@state-highlight-background, 75%);
+								width: 603px;
+							}
+
+							> input[name=fromDate],
+							> input[name=toDate],
+							> input[name=fromDuration],
+							> input[name=toDuration]
+							{
+								width: 145px;
+							}
+
+							> input[name=fromDate],
+							> input[name=fromDuration]
+							{
+								margin-right: 3px;
+							}
+						}
+
+						> td:nth-child(1),
+						> td:nth-child(3)
+						{
+							font-weight: bold;
+						}
+					}
+				}
+			}
+		}
+
+		> .search-results
+		{
+			> .matches
+			{
+				.flex-container(column);
+
+				> table
+				{
+					.flex-item(@shrink: 0);
+				}
+
+				> .scroll
+				{
+					.flex-item(@grow: 1);
+
+					overflow-y: scroll;
+				}
+
+				table
+				{
+					width: calc(~"100% - 1px");
+					border-collapse: collapse;
+					table-layout: fixed;
+
+					> colgroup
+					{
+						> col:nth-child(1),
+						> col:nth-child(2),
+						> col:nth-child(3)
+						{
+							width: 32px;
+							max-width: 32px;
+							min-width: 32px;
+						}
+
+						> col:nth-child(4),
+						> col:nth-child(6)
+						{
+							width: 100px;
+						}
+
+						> col:nth-child(5),
+						> col:nth-child(7)
+						{
+							width: 300px;
+						}
+					}
+
+					> thead
+					{
+						> tr
+						{
+							> th
+							{
+								border: 1px solid @widget-content-background;
+							}
+						}
+					}
+
+					> tbody
+					{
+						border-top:2px solid @widget-content-color;
+
+						&:nth-child(2)
+						{
+							border-top: none;
+						}
+
+						&:nth-child(even)
+						{
+							background-color: @stripe-background;
+						}
+
+						&:nth-child(odd)
+						{
+							background-color: @widget-content-background;
+						}
+
+						> tr
+						{
+							> td
+							{
+								border: 1px solid @widget-content-border;
+
+								&.rank
+								{
+									text-align: right;
+									padding-right: 2px;
+									font-size: larger;
+									font-weight: bold;
+									color: #CD0A0A;
+
+									&.perfect
+									{
+										color: #4da726;
+									}
+								}
+
+								&.button
+								{
+									text-align: center;
+
+									> .ui-button
+									{
+										height: 30px;
+									}
+								}
+
+								&.label
+								{
+									font-weight: bold;
+								}
+
+								&.prompt-text
+								{
+									background-color: fadeout(@state-highlight-background, 75%);
+								}
+							}
+						}
+
+						&.footer
+						{
+							> tr
+							{
+								> td
+								{
+									border: none;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

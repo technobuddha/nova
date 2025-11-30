@@ -1,0 +1,60 @@
+﻿@import (reference) "../../../../theme.less";
+
+.prompt
+{
+	&.unmarkedPrompt
+	{
+		&[type=staticPrompt]
+		{
+			&[placeholder]:not(:only-child):empty:after
+			{
+				content: "•";
+				color: #ee00ff;
+				cursor: text;
+			}
+
+			&.caret
+			{
+				&[placeholder]:not(:only-child):empty:after
+				{
+					color: transparent;
+					font-weight:100;
+					content: "|";	// need some thin content
+					padding-left: 0;
+					padding-right: 0;
+					border-left: 1px solid black;
+					margin-left: 2px;
+					cursor: text;
+					-webkit-animation: blink 1s step-start 0s infinite;
+					-moz-animation: blink 1s step-start 0s infinite;
+					-o-animation: blink 1s step-start 0s infinite;
+					animation: blink 1s step-start 0s infinite;
+				}
+			}
+		}
+	}
+}
+
+@-moz-keyframes blink
+{
+	50%
+	{
+		opacity: 0.0;
+	}
+}
+
+@-webkit-keyframes blink
+{
+	50%
+	{
+		opacity: 0.0;
+	}
+}
+
+@keyframes blink
+{
+	50%
+	{
+		opacity: 0.0;
+	}
+}

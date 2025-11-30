@@ -1,0 +1,75 @@
+﻿@import (reference) "../../../../../theme.less";
+
+.definition-color
+{
+	&[definitionType=alternation]
+	{
+		color: @definition-color-alternation;
+	}
+
+	&[definitionType=variable]
+	{
+		color: @definition-color-variable;
+	}
+
+	&[definitionType=constant]
+	{
+		color: @definition-color-constant;
+	}
+
+	&[definitionType=parameter]
+	{
+		color: @definition-color-parameter;
+	}
+
+	&[definitionType=promptBuilder]
+	{
+		color: @definition-color-promptBuilder;
+	}
+
+	&[definitionType=schedule]
+	{
+		color: @definition-color-schedule;
+	}
+
+	&[definitionType=synthesized]
+	{
+		color: @definition-color-synthesized;
+	}
+
+	&[definitionType=definitionList]
+	{
+		color: @definition-color-definitionList;
+	}
+
+	&[errorID]
+	{
+		color: @widget-content-error;
+	}
+}
+
+.componentAssembly
+{
+	.definition
+	{
+		&[errorID]
+		{
+			color: @widget-content-error;
+		}
+	}
+
+	.moduleComponent
+	{
+		&.editor-open,
+		&.hover
+		{
+			.definition
+			{
+				&[errorID]
+				{
+					color: @widget-content-error;
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,360 @@
+﻿@import (less) "../ThirdParty/jquery-ui-1.11.4.custom/jquery-ui.min.css";
+@import (less) "../ThirdParty/jquery-ui-1.11.4.custom/jquery-ui.theme.min.css";
+@import (less) "../ThirdParty/timepicker-master/jquery.timepicker.min.css";
+@import (less) "../ThirdParty/vakata-jstree-5bece58/dist/themes/default/style.min.css";
+@import (less) "../ThirdParty/Guriddo_jqGrid_JS_4.8.2/css/ui.jqgrid.css";
+
+@import "tweaks.less";
+
+@import "access.less";
+@import "accessService.less";
+@import "ajax.less";
+@import "applicationPasteResolver.less";
+@import "applications.less";
+@import "audioPrompts.less";
+@import "autoSave.less";
+@import "bubble.less";
+@import "conditions.less";
+@import "configuration.less";
+@import "customers.less";
+@import "declarations.less";
+@import "definitions.less";
+@import "delay.less";
+@import "dialogs.less";
+@import "directories.less";
+@import "dispatcher.less";
+@import "do.less";
+@import "errors.less";
+@import "fragments.less";
+@import "functions.less";
+@import "genders.less";
+@import "grammars.less";
+@import "html.less";
+@import "htmlEditor.less";
+@import "htmlPreview.less";
+@import "HTMLPreviewViews.less";
+@import "Images.less";
+@import "import.less";
+@import "initialization.less";
+@import "internalClipboard.less";
+@import "languages.less";
+@import "mainWindow.less";
+@import "masterlogin.less";
+@import "moduleComponents.less";
+@import "modulePasteResolver.less";
+@import "moduleReferences.less";
+@import "modules.less";
+@import "pageState.less";
+@import "pauser.less";
+@import "permissions.less";
+@import "programs.less";
+@import "promptLists.less";
+@import "prompts.less";
+@import "releaseStates.less";
+@import "reviewNotes.less";
+@import "search.less";
+@import "sheetManager.less";
+@import "sizer.less";
+@import "stash.less";
+@import "StyleUtilities.less";
+@import "systemClipboard.less";
+@import "testSessions.less";
+@import "tools.less";
+@import "ui.less";
+@import "versioning.less";
+@import "voiceTalents.less";
+@import "wav.less";
+
+@import "jQuery/disassemble.less";
+@import "jQuery/extendedDeferred.less";
+@import "jQuery/methods.less";
+@import "jQuery/polymorph.less";
+@import "jQuery/selectNode.less";
+
+@import "UI/field.less";
+@import "UI/form.less";
+
+@import "widgets/baseWidget.less";
+@import "widgets/clickable.less";
+@import "widgets/closable.less";
+@import "widgets/dialog.less";
+@import "widgets/dispatchIndicator.less";
+@import "widgets/fileDropbox.less";
+@import "widgets/imagePicker.less";
+@import "widgets/indicator.less";
+@import "widgets/login.less";
+@import "widgets/logoutButton.less";
+@import "widgets/manager.less";
+@import "widgets/onoffSwitch.less";
+@import "widgets/page.less";
+@import "widgets/pager.less";
+@import "widgets/popupMenu.less";
+@import "widgets/satellite.less";
+@import "widgets/stateAware.less";
+@import "widgets/statusBar.less";
+@import "widgets/stylesPreview.less";
+@import "widgets/tabs.less";
+@import "widgets/titleBar.less";
+@import "widgets/toolbar.less";
+@import "widgets/UIform_row.less";
+@import "widgets/versionComparison.less";
+@import "widgets/versionComparisonPropertySheet.less";
+
+@import "widgets/dialogs/checkInDialog.less";
+@import "widgets/dialogs/editDefinition.less";
+@import "widgets/dialogs/editReviewNotes.less";
+@import "widgets/dialogs/filterDefinitions.less";
+@import "widgets/dialogs/manualPromptBindingDialog.less";
+@import "widgets/dialogs/paneDialog.less";
+@import "widgets/dialogs/renameDefinition.less";
+@import "widgets/dialogs/replaceCurrentVersionDialog.less";
+@import "widgets/dialogs/resolveReviewNote.less";
+@import "widgets/dialogs/saveOrDiscardChanges.less";
+@import "widgets/dialogs/viewDefinition.less";
+
+@import "widgets/managers/displayManager.less";
+@import "widgets/managers/interfaceManager.less";
+@import "widgets/managers/pageManager.less";
+@import "widgets/managers/sheetManager.less";
+
+@import "widgets/pages/applicationPage.less";
+@import "widgets/pages/storagePage.less";
+@import "widgets/pages/dataManagementPage.less";
+@import "widgets/pages/emptyPage.less";
+@import "widgets/pages/grammarsPage.less";
+@import "widgets/pages/modulesPage.less";
+
+@import "widgets/satellites/display.less";
+@import "widgets/satellites/sheet.less";
+
+@import "widgets/satellites/displays/errorDisplay.less";
+@import "widgets/satellites/displays/reviewNotesDisplay.less";
+@import "widgets/satellites/displays/searchDisplay.less";
+@import "widgets/satellites/displays/versionsDisplay.less";
+
+@import "widgets/satellites/sheets/definitionsSheet.less";
+@import "widgets/satellites/sheets/explorerSheet.less";
+@import "widgets/satellites/sheets/grammarsSheet.less";
+@import "widgets/satellites/sheets/modulesSheet.less";
+@import "widgets/satellites/sheets/previewSheet.less";
+@import "widgets/satellites/sheets/profileSheet.less";
+
+@import "widgets/stateAwares/fragment.less";
+@import "widgets/stateAwares/moduleComponentMenu.less";
+@import "widgets/stateAwares/reviewMenu.less";
+@import "widgets/stateAwares/prompt.less";
+@import "widgets/stateAwares/standaloneCondition.less";
+@import "widgets/stateAwares/undoable.less";
+@import "widgets/stateAwares/undo.less";
+
+@import "widgets/stateAwares/fragments/definitionFragment.less";
+@import "widgets/stateAwares/fragments/textFragment.less";
+
+@import "widgets/stateAwares/prompts/markedPrompt.less";
+@import "widgets/stateAwares/prompts/unmarkedPrompt.less";
+
+@import "widgets/stateAwares/prompts/markedPrompts/markedLineBreak.less";
+@import "widgets/stateAwares/prompts/markedPrompts/markedNonSpokenPrompt.less";
+@import "widgets/stateAwares/prompts/markedPrompts/markedPromptComposite.less";
+
+@import "widgets/stateAwares/prompts/markedPrompts/markedPromptComposites/markedPromptBindable.less";
+@import "widgets/stateAwares/prompts/markedPrompts/markedPromptComposites/markedSpokenPrompt.less";
+
+@import "widgets/stateAwares/prompts/markedPrompts/markedPromptComposites/markedPromptBindables/markedVariablePrompt.less";
+
+@import "widgets/stateAwares/prompts/markedPrompts/markedPromptComposites/markedPromptBindables/markedStaticPrompt.less";
+@import "widgets/stateAwares/prompts/markedPrompts/markedPromptComposites/markedPromptBindables/markedVariablePrompt.less";
+
+@import "widgets/stateAwares/prompts/unmarkedPrompts/dynamicPrompt.less";
+@import "widgets/stateAwares/prompts/unmarkedPrompts/lineBreak.less";
+@import "widgets/stateAwares/prompts/unmarkedPrompts/separator.less";
+@import "widgets/stateAwares/prompts/unmarkedPrompts/staticPrompt.less";
+
+@import "widgets/stateAwares/undoables/assembly.less";
+@import "widgets/stateAwares/undoables/colorGroup.less";
+@import "widgets/stateAwares/undoables/comboboxRepeater.less";
+@import "widgets/stateAwares/undoables/condition.less";
+@import "widgets/stateAwares/undoables/functionNode.less";
+@import "widgets/stateAwares/undoables/editor.less";
+@import "widgets/stateAwares/undoables/inserter.less";
+@import "widgets/stateAwares/undoables/list.less";
+@import "widgets/stateAwares/undoables/moduleComponent.less";
+@import "widgets/stateAwares/undoables/tags.less";
+@import "widgets/stateAwares/undoables/propertiesEditor.less";
+@import "widgets/stateAwares/undoables/UIcontrol.less";
+
+@import "widgets/stateAwares/undoables/assemblies/componentAssembly.less";
+@import "widgets/stateAwares/undoables/assemblies/emailAssembly.less";
+@import "widgets/stateAwares/undoables/assemblies/propertiesAssembly.less";
+
+@import "widgets/stateAwares/undoables/audio/audioEditor.less";
+
+@import "widgets/stateAwares/undoables/editors/inputEditor.less";
+@import "widgets/stateAwares/undoables/editors/paragraph.less";
+@import "widgets/stateAwares/undoables/editors/picker.less";
+@import "widgets/stateAwares/undoables/editors/label.less";
+
+@import "widgets/stateAwares/undoables/editors/labels/questionLabel.less";
+@import "widgets/stateAwares/undoables/editors/labels/statementLabel.less";
+@import "widgets/stateAwares/undoables/editors/labels/transferLabel.less";
+
+@import "widgets/stateAwares/undoables/editors/paragraphs/paragraphList.less";
+
+@import "widgets/stateAwares/undoables/editors/pickers/cssPicker.less";
+@import "widgets/stateAwares/undoables/editors/pickers/combobox.less";
+@import "widgets/stateAwares/undoables/editors/pickers/definition.less";
+@import "widgets/stateAwares/undoables/editors/pickers/functionContainer.less";
+@import "widgets/stateAwares/undoables/editors/pickers/dropdown.less";
+@import "widgets/stateAwares/undoables/editors/pickers/promptList.less";
+@import "widgets/stateAwares/undoables/editors/pickers/semantics.less";
+
+@import "widgets/stateAwares/undoables/functionNodes/functionComponent.less";
+@import "widgets/stateAwares/undoables/functionNodes/functionDefinition.less";
+@import "widgets/stateAwares/undoables/functionNodes/functionEmailed.less";
+@import "widgets/stateAwares/undoables/functionNodes/functionRecorded.less";
+@import "widgets/stateAwares/undoables/functionNodes/functionSpokenAs.less";
+
+@import "widgets/stateAwares/undoables/inserters/componentInserter.less";
+@import "widgets/stateAwares/undoables/inserters/functionInserter.less";
+
+@import "widgets/stateAwares/undoables/inserters/componentInserters/branchComponentInserter.less";
+@import "widgets/stateAwares/undoables/inserters/componentInserters/assemblyComponentInserter.less";
+
+@import "widgets/stateAwares/undoables/moduleComponents/conditionBlock.less";
+@import "widgets/stateAwares/undoables/moduleComponents/goto.less";
+@import "widgets/stateAwares/undoables/moduleComponents/htmlContent.less";
+@import "widgets/stateAwares/undoables/moduleComponents/loopBlock.less";
+@import "widgets/stateAwares/undoables/moduleComponents/moduleAction.less";
+@import "widgets/stateAwares/undoables/moduleComponents/moduleCase.less";
+@import "widgets/stateAwares/undoables/moduleComponents/moduleSelect.less";
+@import "widgets/stateAwares/undoables/moduleComponents/note.less";
+@import "widgets/stateAwares/undoables/moduleComponents/otherwise.less";
+@import "widgets/stateAwares/undoables/moduleComponents/question.less";
+@import "widgets/stateAwares/undoables/moduleComponents/scriptSnippet.less";
+@import "widgets/stateAwares/undoables/moduleComponents/selectConditionBlock.less";
+@import "widgets/stateAwares/undoables/moduleComponents/statement.less";
+@import "widgets/stateAwares/undoables/moduleComponents/transfer.less";
+
+@import "widgets/stateAwares/undoables/propertiesEditors/stylesEditor.less";
+@import "widgets/stateAwares/undoables/propertiesEditors/tagEditor.less";
+
+@import "widgets/stateAwares/undoables/UIcontrols/UIcontrol_checkbox.less";
+@import "widgets/stateAwares/undoables/UIcontrols/UIcontrol_collection.less";
+@import "widgets/stateAwares/undoables/UIcontrols/UIcontrol_hidden.less";
+@import "widgets/stateAwares/undoables/UIControls/UIcontrol_hiddenfield.less";
+@import "widgets/stateAwares/undoables/UIcontrols/UIcontrol_label.less";
+@import "widgets/stateAwares/undoables/UIcontrols/UIcontrol_select.less";
+@import "widgets/stateAwares/undoables/UIcontrols/UIcontrol_text.less";
+@import "widgets/stateAwares/undoables/UIControls/UIform.less";
+
+@import "widgets/stateAwares/undos/pane.less";
+
+@import "widgets/stateAwares/undos/panes/applicationPropertiesPane.less";
+@import "widgets/stateAwares/undos/panes/audioPane.less";
+@import "widgets/stateAwares/undos/panes/editFunctions.less";
+@import "widgets/stateAwares/undos/panes/gendersPane.less";
+@import "widgets/stateAwares/undos/panes/grammarPane.less";
+@import "widgets/stateAwares/undos/panes/imagePane.less";
+@import "widgets/stateAwares/undos/panes/languagesPane.less";
+@import "widgets/stateAwares/undos/panes/modulePane.less";
+@import "widgets/stateAwares/undos/panes/modulesSearchPane.less";
+@import "widgets/stateAwares/undos/panes/recordingListPane.less";
+@import "widgets/stateAwares/undos/panes/releaseStatesPane.less";
+@import "widgets/stateAwares/undos/panes/searchPane.less";
+@import "widgets/stateAwares/undos/panes/translationPane.less";
+@import "widgets/stateAwares/undos/panes/voiceTalentsPane.less";
+@import "widgets/stateAwares/undos/panes/uploadImageByUrlPane.less";
+@import "widgets/stateAwares/undos/panes/uploadPane.less";
+
+@import "widgets/stateAwares/undos/panes/searchPanes/audioSearchPane.less";
+@import "widgets/stateAwares/undos/panes/searchPanes/imageSearchPane.less";
+
+@import "widgets/stateAwares/undos/panes/uploadPanes/audioUploadPane.less";
+@import "widgets/stateAwares/undos/panes/uploadPanes/imageUploadPane.less";
+
+@import "widgets/differences/baseDiffResult.less";
+@import "widgets/differences/view.less";
+@import "widgets/differences/differenceType/diffProperty.less";
+@import "widgets/differences/differenceType/diffField.less";
+@import "widgets/differences/differenceType/fields/valueHoldingDiffField.less";
+@import "widgets/differences/differenceType/fields/valueHolding/booleanDiffField.less";
+@import "widgets/differences/differenceType/fields/valueHolding/freeFormStringDiffField.less";
+@import "widgets/differences/differenceType/fields/valueHolding/listOfStringsDiffField.less";
+@import "widgets/differences/entities/base/moduleTreeNodeContainerDiffEntityView.less";
+@import "widgets/differences/treeNodes/diffTree.less";
+@import "widgets/differences/treeNodes/diffPropertySheetRow.less";
+@import "widgets/differences/entities/base/componentDiffEntityView.less";
+@import "widgets/differences/entities/base/definitionDiffEntityView.less";
+
+/* themes are positioned last to allow them to override any matching names that preceded */
+@import "VersionTheme.less";
+@import "GreyTheme.less";
+
+
+
+.splash
+{
+	.flex-container(column, @justify-content: center, @align-items: center, @align-content: center);
+	width: 100%;
+	height: 100%;
+	z-index: 99;
+	background-color: @widget-content-background;
+	font: normal normal normal 40px Impact,Haettenschweiler,Franklin Gothic Bold,Charcoal,Helvetica Inserat,Bitstream Vera Sans Bold,'Arial Black','sans serif';
+	color: #253C7F;
+
+	img.wait
+	{
+		height: 75px;
+		width: 75px;
+		margin-left: -40px;
+	}
+
+	img.developer
+	{
+		margin-top: 16px;
+	}
+}
+
+[type=staticPrompt][errorID],
+[type=dynamicPrompt][errorID],
+.combobox[errorID],
+.semantics[errorID]
+{
+	color: #FF0000;
+}
+
+.paragraph[errorID],
+.promptList[errorID],
+.inputEditor[errorID],
+.combobox[errorID],
+.list li[errorID],
+.semantics[errorID]
+{
+	border-color: red;
+}
+
+table.condition
+{
+	table
+	{
+		border:none;
+
+		td
+		{
+			border:none; vertical-align: top;
+		}
+	}
+}
+
+.tags
+{
+	>.ui-icon
+	{
+		float: left; margin-right: 4px;
+	}
+
+	>.tagDisplay
+	{
+
+	}
+}

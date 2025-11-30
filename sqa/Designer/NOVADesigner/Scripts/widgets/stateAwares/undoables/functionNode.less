@@ -1,0 +1,71 @@
+﻿@import (reference) "../../../theme.less";
+
+.functionNode
+{
+	.flex-container(row);
+	position: relative;
+	background-color: @widget-content-background;
+	border: solid 1px @widget-content-border;
+	margin: 15px auto;
+	padding: 6px;
+	font: 14px @fontFamily-title;
+	min-width: 200px;
+
+	> .ui-icon
+	{
+		margin-right: 4px;
+	}
+
+	> [name=arguments]
+	{
+		margin-left: 4px;
+	}
+
+	> .input,
+	> .output
+	{
+		position: absolute;
+		font: 10px @fontFamily-title;
+		background-color: @widget-content-background;
+		padding: 0 9px;
+		border-style: solid;
+		border-color: #bbbbbb;
+		text-align: center;
+		min-width: 60px;
+		font: 9px bold @fontFamily-title;
+		background-color: #bbbbbb;
+		color: #ffffff;
+		left: 50%;
+		.transform(translate(-50%, 0))
+	}
+
+	> .input
+	{
+		top: -14px;
+		border-radius: 20px 20px 0 0;
+		border-width: 1px 1px 0 1px;
+	}
+
+	> .output
+	{
+		bottom: -14px;
+		border-radius: 0 0 20px 20px;
+		border-width: 0 1px 1px 1px;
+	}
+
+	&.error-input
+	{
+		> .input
+		{
+			background-color: @state-error-color;
+		}
+	}
+
+	&.error-output
+	{
+		> .output
+		{
+			background-color: @state-error-color;
+		}
+	}
+}

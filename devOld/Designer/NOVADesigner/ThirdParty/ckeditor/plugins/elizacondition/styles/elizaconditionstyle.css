@@ -1,0 +1,129 @@
+﻿/*
+	Plugin	: ElizaCondition
+*/
+
+.elizacondition {
+/*    border-top: 5px inset #ddd; */
+    border-bottom: 5px solid #ddd;
+	 border-top: 1px dotted #ddd;
+	 border-left: 1px dotted #ddd;
+	 border-right: 1px dotted #ddd;
+	 margin-bottom:5px;
+	 padding: 2px;
+}
+
+.elizacondition-json
+{
+	display:none;
+}
+
+.elizacondition-header
+{
+	padding: 2px;
+	background-color:#5c9ccc;
+	font-family: Arial;
+	font-size:10pt;
+	line-height:20px;
+	max-height:20px;
+}
+.elizacondition-header>.errorIcon
+{
+	display: inline-block;
+	width:20px;
+	height:20px;
+	position: relative;
+	top:3px;
+	background-image: url(../icons/error_animated_16x16.gif);
+	background-repeat:no-repeat;
+	margin-right:5px;
+}
+.elizacondition-header>.group
+{
+	display: inline-block;
+	width:10px;
+	height:10px;
+	position: relative;
+	top:5px;
+	border: 1px solid none;
+	margin-right:15px;
+	margin-left:3px;
+}
+/* These colors must match those offered in the color picker. See emailAssembly.less */
+.elizacondition-header>.group.group1
+{
+	background-color: brown;
+}
+.elizacondition-header>.group.group2
+{
+	background-color: orange
+}
+.elizacondition-header>.group.group3
+{
+	background-color: red;
+}
+.elizacondition-header>.group.group4
+{
+	background-color: blue;
+	border-color:white;
+}
+.elizacondition-header>.group.group5
+{
+	background-color: green;
+}
+.elizacondition-header>.group.group6
+{
+	background-color: yellow;
+}
+.elizacondition-header>.group.group7
+{
+	background-color: violet;
+}
+.elizacondition-header>.group.group8
+{
+	background-color: turquoise;
+}
+.elizacondition-header>.group.group9
+{
+	background-color: limegreen;
+}
+.elizacondition-header>.group.group10
+{
+	background-color: antiquewhite;
+}
+.elizacondition-header>.group.group11
+{
+	background-color: deeppink
+}
+.elizacondition-header>.group.group12
+{
+	background-color: cyan;
+}
+
+
+.elizacondition-header .keyword
+{
+	color: #e17009;
+	font-weight:bold;
+	padding-right: 5px;
+}
+
+.elizacondition-header .text
+{
+	color: #CCCCCC;
+}
+
+.elizacondition-header>.conditionDescription
+{
+	font-weight:bold;
+	color: white;
+}
+.elizacondition-header>.conditionDescription [name=Conditions]
+{
+	margin: 0;
+	font-size:smaller;
+}
+
+.elizacondition-content
+{
+
+}

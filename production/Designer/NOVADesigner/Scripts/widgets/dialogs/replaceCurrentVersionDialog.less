@@ -1,0 +1,28 @@
+﻿@import (reference) "../../theme.less";
+
+.replaceCurrentVersionDialog
+{
+	.validation
+	{
+		.flex-container(row);
+		padding: 5px;
+		margin-bottom: 10px;
+		width: 464px;
+
+		div:nth-child(1)
+		{
+			.flex-item(@shrink: 0);
+			margin-right: 6px;
+		}
+
+		div:nth-child(2)
+		{
+			.flex-item(@grow: 0);
+
+			>p
+			{
+				margin: 0 0 4px 0;
+			}
+		}
+	}
+}

@@ -1,0 +1,80 @@
+﻿@import (reference) "../../../../../theme.less";
+
+/* The always visible part */
+.cssPicker
+{
+
+/*--- for testing purposes --- */
+	&.example1
+	{
+		background-color:brown;
+	}
+	&.example2
+	{
+		background-color: cyan;
+	}
+	&.example3
+	{
+		background-color: darkorchid;
+	}
+	&.example4
+	{
+		background-color: darkcyan;
+	}
+
+}
+
+@cssPickerItemWidth : 20px;
+@cssPickerItemBorderWidth: 2px;
+
+/* The menu itself */
+.cssPickerMenu
+{
+	width: (@cssPickerItemWidth + 2 * @cssPickerItemBorderWidth) * 4;
+	border: 3px groove @state-focus-border;
+	.cssPickerItem
+	{
+		display: inline-block;
+		width: @cssPickerItemWidth;
+		min-width:@cssPickerItemWidth;
+		height: 20px;
+		border: @cssPickerItemBorderWidth solid black;
+		padding:0;
+		text-overflow:clip;
+		&:hover
+		{
+			border: @cssPickerItemBorderWidth solid #AAAAAA;
+		}
+		&.ui-state-highlight, &.ui-state-highlight:hover
+		{
+			border: @cssPickerItemBorderWidth solid gold;
+			background: none;	// must use !important on individuals to fully overcome this
+		}
+
+	}
+	.cssPickerItemContent
+	{
+		width: 100%;
+		display: inline-block;
+	}
+
+/*--- for testing purposes --- */
+	.example1
+	{
+		background-color:brown !important;
+	}
+	.example2
+	{
+		background-color: cyan !important;
+	}
+	.example3
+	{
+		background-color: darkorchid !important;
+	}
+	.example4
+	{
+		background-color: darkcyan !important;
+	}
+
+}
+

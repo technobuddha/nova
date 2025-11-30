@@ -1,0 +1,195 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{0AB51997-D1D2-47E0-BDAA-E784F68BDC04}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Eliza.Nova.Common.ApplicationContentTests</RootNamespace>
+    <AssemblyName>Eliza.Nova.Common.ApplicationContentTests</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{3AC096D0-A1C2-E12C-1390-A8335801FDAB};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+    <ReferencePath>$(ProgramFiles)\Common Files\microsoft shared\VSTT\$(VisualStudioVersion)\UITestExtensionPackages</ReferencePath>
+    <IsCodedUITest>False</IsCodedUITest>
+    <TestProjectType>UnitTest</TestProjectType>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'SQA|AnyCPU'">
+    <OutputPath>bin\SQA\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Eliza.CloudX.Auth">
+      <HintPath>..\..\Libs\Eliza.CloudX.Auth.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Newtonsoft.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Packages\Newtonsoft.Json.9.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Npgsql, Version=3.1.7.0, Culture=neutral, PublicKeyToken=5d8b90d52f46fda7, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Packages\Npgsql.3.1.7\lib\net451\Npgsql.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Web" />
+  </ItemGroup>
+  <Choose>
+    <When Condition="('$(VisualStudioVersion)' == '10.0' or '$(VisualStudioVersion)' == '') and '$(TargetFrameworkVersion)' == 'v3.5'">
+      <ItemGroup>
+        <Reference Include="Microsoft.VisualStudio.QualityTools.UnitTestFramework, Version=10.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
+      </ItemGroup>
+    </When>
+    <Otherwise>
+      <ItemGroup>
+        <Reference Include="Microsoft.VisualStudio.QualityTools.UnitTestFramework">
+          <Private>False</Private>
+        </Reference>
+      </ItemGroup>
+    </Otherwise>
+  </Choose>
+  <ItemGroup>
+    <Compile Include="DatabaseTests.cs" />
+    <Compile Include="Differencing\Objects\Applications\CompleteApplicationTests.cs" />
+    <Compile Include="Differencing\Objects\Applications\SpeechApplicationTests.cs" />
+    <Compile Include="Differencing\Objects\Conditions\ConditionGroupTests.cs" />
+    <Compile Include="Differencing\Objects\Conditions\ConditionExpressionTests.cs" />
+    <Compile Include="Objects\Definitions\DefinitionResolverTests.cs" />
+    <Compile Include="Differencing\Objects\ModuleComponents\ConditionBlockTests.cs" />
+    <Compile Include="Differencing\Objects\ModuleComponents\ModuleCaseTests.cs" />
+    <Compile Include="Differencing\Objects\ModuleComponents\TransferTests.cs" />
+    <Compile Include="Differencing\Objects\ModuleComponents\StatementTests.cs" />
+    <Compile Include="Differencing\Objects\ModuleComponents\ScriptSnippetTests.cs" />
+    <Compile Include="Differencing\Objects\ModuleComponents\QuestionTests.cs" />
+    <Compile Include="Differencing\Objects\ModuleComponents\NoteTests.cs" />
+    <Compile Include="Differencing\Objects\ModuleComponents\ModuleActionTests.cs" />
+    <Compile Include="Differencing\Objects\ModuleComponents\LoopBlockTests.cs" />
+    <Compile Include="Differencing\Objects\ModuleComponents\GoToTests.cs" />
+    <Compile Include="Differencing\Objects\Modules\FlowModuleTests.cs" />
+    <Compile Include="Differencing\Objects\Modules\OutboundModuleTests.cs" />
+    <Compile Include="Differencing\Objects\Modules\InboundModuleTests.cs" />
+    <Compile Include="ImportTests.cs" />
+    <Compile Include="Objects\Conditions\ConditionDateExpressionEvaluateDateElementIsMonthTests.cs" />
+    <Compile Include="Objects\Conditions\ConditionDateExpressionEvaluateDateElementIsDayInMonthTests.cs" />
+    <Compile Include="Objects\Conditions\ConditionDateExpressionEvaluateDateElementIsMonthDayTests .cs" />
+    <Compile Include="Objects\Conditions\ConditionDateExpressionEvaluateDateElementIsDayOfWeekTests.cs" />
+    <Compile Include="Objects\Conditions\ConditionDateExpressionEvaluateDateElementIsMonthYearTests.cs" />
+    <Compile Include="Objects\Conditions\ConditionDateIntervalExpressionEvaluateDateElementsIsDayWithoutYearTests.cs" />
+    <Compile Include="Objects\Conditions\ScanDefinitionsTests.cs" />
+    <Compile Include="Objects\Conditions\ConditionExpressionEvaluateTests.cs" />
+    <Compile Include="Objects\Conditions\ConditionDateExpressionEvaluateTests.cs" />
+    <Compile Include="Objects\Conditions\ConditionDateIntervalExpressionEvaluateTests.cs" />
+    <Compile Include="Objects\Definitions\UniqueDefinitionNamesTests.cs" />
+    <Compile Include="Objects\ModuleComponents\ScanDefinitionTests.cs" />
+    <Compile Include="Objects\Prompts\ScanDefinitionTests.cs" />
+    <Compile Include="Objects\Prompts\DisplayWithResolverTests.cs" />
+    <Compile Include="Objects\Versioning\AppCheckoutFactoryTests.cs" />
+    <Compile Include="Objects\Versioning\AppCheckoutTests.cs" />
+    <Compile Include="Objects\Versioning\AppVersionFactoryTests.cs" />
+    <Compile Include="Objects\Versioning\AppVersionTests.cs" />
+    <Compile Include="Objects\Applications\CompleteApplicationTests.cs" />
+    <Compile Include="Objects\Versioning\VersioningBLLTests.cs" />
+    <Compile Include="Objects\Prompts\PromptMarkingTests.cs" />
+    <Compile Include="Objects\Versioning\VersioningBLL_CompareVersionsTests.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Objects\Definitions\ScheduleRangeTests.cs" />
+    <Compile Include="Objects\Definitions\ScheduleTests.cs" />
+    <Compile Include="Serialization\BaseSerializerTests.cs" />
+    <Compile Include="Serialization\EnumConverter.cs" />
+    <Compile Include="Support\AppCreator.cs" />
+    <Compile Include="Support\TestApplication.cs" />
+    <Compile Include="Support\Builder.cs" />
+    <Compile Include="Support\HashPool.cs" />
+    <Compile Include="Support\PromptListCreator.cs" />
+    <Compile Include="Support\Utility.cs" />
+    <Compile Include="Support\TestApplicationBuilder.cs" />
+    <Compile Include="Support\ValueResolverUtilities.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ApplicationContent\ApplicationContent.csproj">
+      <Project>{8de1500c-0bd2-4ab0-a15c-72f456236de7}</Project>
+      <Name>ApplicationContent</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EntityVersionComparisonTests\EntityVersionComparisonTests.csproj">
+      <Project>{ca598167-484b-4c8a-b910-8774bb625881}</Project>
+      <Name>EntityVersionComparisonTests</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EntityVersionComparison\EntityVersionComparison.csproj">
+      <Project>{74b5788b-7f8c-463f-a667-2a1d455b36c4}</Project>
+      <Name>EntityVersionComparison</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\NovaDataAccess\NovaDataAccess.csproj">
+      <Project>{f6f9f094-1ceb-4f56-b071-4fbbc0f95f44}</Project>
+      <Name>NovaDataAccess</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Differencing\Objects\Definitions\" />
+    <Folder Include="Objects\Definitions\ValueResolvers\" />
+  </ItemGroup>
+  <Choose>
+    <When Condition="'$(VisualStudioVersion)' == '10.0' And '$(IsCodedUITest)' == 'True'">
+      <ItemGroup>
+        <Reference Include="Microsoft.VisualStudio.QualityTools.CodedUITestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+          <Private>False</Private>
+        </Reference>
+        <Reference Include="Microsoft.VisualStudio.TestTools.UITest.Common, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+          <Private>False</Private>
+        </Reference>
+        <Reference Include="Microsoft.VisualStudio.TestTools.UITest.Extension, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+          <Private>False</Private>
+        </Reference>
+        <Reference Include="Microsoft.VisualStudio.TestTools.UITesting, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+          <Private>False</Private>
+        </Reference>
+      </ItemGroup>
+    </When>
+  </Choose>
+  <Import Project="$(VSToolsPath)\TeamTest\Microsoft.TestTools.targets" Condition="Exists('$(VSToolsPath)\TeamTest\Microsoft.TestTools.targets')" />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

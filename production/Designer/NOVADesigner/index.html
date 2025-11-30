@@ -1,0 +1,512 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" style="width: 100%; height: 100%">
+<head>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta name="author" content="Phil Hill" />
+	<link rel="icon" type="image/png" href="Images/icon.png" />
+	<title>NOVA Designer</title>
+
+	<link rel="stylesheet" href="Scripts/Eliza.min.css" />
+	<script type="text/javascript" src="ThirdParty/modernizr/modernizr.custom.02176.js"></script>
+	<script type="text/javascript" src="ThirdParty/jquery-2.1.1/jquery-2.1.1.js"></script>
+
+	<meta name="description" content="Eliza NOVA Designer" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+<body>
+	<div class="splash">
+		<img src="Images/ElizaLogo.png" />
+		<p>NOVA Designer</p>
+		<img class="wait" src="Images/waiting-wheel-300x300.gif" />
+	</div>
+	<script type="text/javascript">
+		(	function ()
+			{	'use strict';
+
+				let production	= location.hostname != 'localhost' || window.location.href.toLowerCase().indexOf("production=true") >= 0;
+
+				// Don't have jquery loaded yet, got to do this the olde fashioned way
+				if(!production)
+				{
+					let splash	= document.getElementsByClassName("splash")[0];
+					let a		= document.createElement('a')
+					let img		= document.createElement('img');
+
+					a.appendChild(img);
+					a.setAttribute('href', window.location.href + (window.location.href.indexOf('?') >= 0 ? '&production=true' : '?production=true' ));
+					img.setAttribute('src', 'Images/computer_programmer.gif');
+					img.setAttribute('class', 'developer')
+					splash.appendChild(a);
+				}
+
+				if('speechSynthesis' in window)
+				{
+					let utterance1		= new SpeechSynthesisUtterance('Eliza');
+					utterance1.voice	= speechSynthesis.getVoices()[2];
+					utterance1.volume	= 0;
+					speechSynthesis.speak(utterance1);
+
+					(	function poll()
+						{
+							if(speechSynthesis.speaking)
+								setTimeout(poll, 50);
+							else
+							{
+								let utterance2		= new SpeechSynthesisUtterance('NOVA Designer');
+								utterance2.voice	= speechSynthesis.getVoices()[4];
+								utterance2.volume	= 0;
+								speechSynthesis.speak(utterance2);
+							}
+						}
+					)()
+				}
+
+				let scripts;
+
+				if(production)
+				{
+					let now	= new Date().getTime();
+
+					scripts =
+					[
+						'ThirdParty/ckeditor/ckeditor.js',
+						'ThirdParty/ckeditor/adapters/jquery.js',
+						'Scripts/Eliza.js?' + now,
+					];
+				}
+				else
+				{
+					scripts	=
+					[
+						'ThirdParty/jquery-ui-1.11.4.custom/jquery-ui.js',
+						'ThirdParty/Technobuddha/technobuddha.js',
+						'ThirdParty/timepicker-master/jquery.timepicker.js',
+						'ThirdParty/accursoft-caret-33718138da37/jquery.caret.js',
+						'ThirdParty/vakata-jstree-5bece58/dist/jstree.js',
+						'ThirdParty/jquery-scrollintoview-master/jquery.scrollintoview.js',
+						'ThirdParty/FileSaver.js-master/FileSaver.js',
+						'ThirdParty/Guriddo_jqGrid_JS_4.8.2/js/jquery.jqGrid.src.js',
+						'ThirdParty/Guriddo_jqGrid_JS_4.8.2/js/i18n/grid.locale-en.js',
+						'ThirdParty/jquery-details-master/jquery.details.js',
+						'ThirdParty/ckeditor/ckeditor.js',
+						'ThirdParty/ckeditor/adapters/jquery.js',
+						'ThirdParty/QueryBuilderHelper/ExpressionBuilderHelper.js',
+						'ThirdParty/lodash-4.14.2/lodash.js',
+						'ThirdParty/diff_match_patch_20121119/javascript/diff_match_patch_uncompressed.js',
+						'ThirdParty/quantize/quantize.js',
+						'ThirdParty/js-sha1-master/src/sha1.js',
+
+						'Scripts/Access.js',
+						'Scripts/AccessService.js',
+						'Scripts/Ajax.js',
+						'Scripts/ApplicationPasteResolver.js',
+						'Scripts/Applications.js',
+						'Scripts/AudioPrompts.js',
+						'Scripts/AutoSave.js',
+						'Scripts/Bubble.js',
+						'Scripts/Conditions.js',
+						'Scripts/Configuration.js',
+						'Scripts/Customers.js',
+						'Scripts/Declarations.js',
+						'Scripts/Definitions.js',
+						'Scripts/Delay.js',
+						'Scripts/Dialogs.js',
+						'Scripts/Directories.js',
+						'Scripts/Dispatcher.js',
+						'Scripts/Do.js',
+						'Scripts/Errors.js',
+						'Scripts/EntityPresentationFactory.js',
+						'Scripts/EnumTypeMapsFactory.js',
+						'Scripts/Fragments.js',
+						'Scripts/Functions.js',
+						'Scripts/Functions_Operations.js',
+						'Scripts/Genders.js',
+						'Scripts/Grammars.js',
+						'Scripts/HTML.js',
+						'Scripts/HTMLEditor.js',
+						'Scripts/HtmlPreview.js',
+						'Scripts/HtmlPreviewViews.js',
+						'Scripts/Images.js',
+						'Scripts/Import.js',
+						'Scripts/InternalClipboard.js',
+						'Scripts/Initialization.js',
+						'Scripts/Languages.js',
+						'Scripts/MainWindow.js',
+						'Scripts/MasterLogin.js',
+						'Scripts/ModuleComponents.js',
+						'Scripts/ModulePasteResolver.js',
+						'Scripts/ModuleReferences.js',
+						'Scripts/Modules.js',
+						'Scripts/PageState.js',
+						'Scripts/Pauser.js',
+						'Scripts/Permissions.js',
+						'Scripts/Programs.js',
+						'Scripts/PromptLists.js',
+						'Scripts/Prompts.js',
+						'Scripts/ReleaseStates.js',
+						'Scripts/ReviewNotes.js',
+						'Scripts/Search.js',
+						'Scripts/SheetManager.js',
+						'Scripts/Sizer.js',
+						'Scripts/Stash.js',
+						'Scripts/SystemClipboard.js',
+						'Scripts/TestSessions.js',
+						'Scripts/Tools.js',
+						'Scripts/UI.js',
+						'Scripts/Versioning.js',
+						'Scripts/VoiceTalents.js',
+						'Scripts/Wav.js',
+
+						'Scripts/jQuery/disassemble.js',
+						'Scripts/jQuery/extendedDeferred.js',
+						'Scripts/jQuery/methods.js',
+						'Scripts/jQuery/polymorph.js',
+						'Scripts/jQuery/selectNode.js',
+
+						'Scripts/UI/Field.js',
+						'Scripts/UI/Form.js',
+						'Scripts/UI/WidgetFactory.js',
+
+						'Scripts/widgets/baseWidget.js',
+						'Scripts/widgets/factoryLookup.js',
+						'Scripts/widgets/clickable.js',
+						'Scripts/widgets/closable.js',
+						'Scripts/widgets/dialog.js',
+						'Scripts/widgets/dispatchIndicator.js',
+						'Scripts/widgets/fileDropbox.js',
+						'Scripts/widgets/imagePicker.js',
+						'Scripts/widgets/indicator.js',
+						'Scripts/widgets/login.js',
+						'Scripts/widgets/logoutButton.js',
+						'Scripts/widgets/manager.js',
+						'Scripts/widgets/onoffSwitch.js',
+						'Scripts/widgets/page.js',
+						'Scripts/widgets/pager.js',
+						'Scripts/widgets/popupMenu.js',
+						'Scripts/widgets/satellite.js',
+						'Scripts/widgets/stateAware.js',
+						'Scripts/widgets/statusBar.js',
+						'Scripts/widgets/tabs.js',
+						'Scripts/widgets/titleBar.js',
+						'Scripts/widgets/toolbar.js',
+						'Scripts/widgets/UIform_row.js',
+						'Scripts/widgets/versionComparison.js',
+						'Scripts/widgets/versionComparisonPropertySheet.js',
+
+						'Scripts/widgets/dialogs/checkInDialog.js',
+						'Scripts/widgets/dialogs/editDefinition.js',
+						'Scripts/widgets/dialogs/editReviewNotes.js',
+						'Scripts/widgets/dialogs/filterDefinitions.js',
+						'Scripts/widgets/dialogs/manualPromptBindingDialog.js',
+						'Scripts/widgets/dialogs/paneDialog.js',
+						'Scripts/widgets/dialogs/renameDefinition.js',
+						'Scripts/widgets/dialogs/replaceCurrentVersionDialog.js',
+						'Scripts/widgets/dialogs/resolveReviewNote.js',
+						'Scripts/widgets/dialogs/saveOrDiscardChanges.js',
+						'Scripts/widgets/dialogs/viewDefinition.js',
+						'Scripts/widgets/dialogs/widgetTester.js',
+
+						'Scripts/widgets/managers/displayManager.js',
+						'Scripts/widgets/managers/interfaceManager.js',
+						'Scripts/widgets/managers/pageManager.js',
+						'Scripts/widgets/managers/sheetManager.js',
+
+						'Scripts/widgets/pages/applicationPage.js',
+						'Scripts/widgets/pages/storagePage.js',
+						'Scripts/widgets/pages/dataManagementPage.js',
+						'Scripts/widgets/pages/emptyPage.js',
+						'Scripts/widgets/pages/grammarsPage.js',
+						'Scripts/widgets/pages/modulesPage.js',
+
+						'Scripts/widgets/satellites/display.js',
+						'Scripts/widgets/satellites/sheet.js',
+
+						'Scripts/widgets/satellites/displays/errorDisplay.js',
+						'Scripts/widgets/satellites/displays/reviewNotesDisplay.js',
+						'Scripts/widgets/satellites/displays/searchDisplay.js',
+						'Scripts/widgets/satellites/displays/versionsDisplay.js',
+
+						'Scripts/widgets/satellites/sheets/definitionsSheet.js',
+						'Scripts/widgets/satellites/sheets/explorerSheet.js',
+						'Scripts/widgets/satellites/sheets/grammarsSheet.js',
+						'Scripts/widgets/satellites/sheets/modulesSheet.js',
+						'Scripts/widgets/satellites/sheets/previewSheet.js',
+						'Scripts/widgets/satellites/sheets/profileSheet.js',
+
+						'Scripts/widgets/stateAwares/fragment.js',
+						'Scripts/widgets/stateAwares/moduleComponentMenu.js',
+						'Scripts/widgets/stateAwares/reviewMenu.js',
+						'Scripts/widgets/stateAwares/prompt.js',
+						'Scripts/widgets/stateAwares/standaloneCondition.js',
+						'Scripts/widgets/stateAwares/undo.js',
+						'Scripts/widgets/stateAwares/undoable.js',
+
+						'Scripts/widgets/stateAwares/fragments/definitionFragment.js',
+						'Scripts/widgets/stateAwares/fragments/textFragment.js',
+
+						'Scripts/widgets/stateAwares/prompts/markedPrompt.js',
+						'Scripts/widgets/stateAwares/prompts/unmarkedPrompt.js',
+
+						'Scripts/widgets/stateAwares/prompts/markedPrompts/markedLineBreak.js',
+						'Scripts/widgets/stateAwares/prompts/markedPrompts/markedNonSpokenPrompt.js',
+						'Scripts/widgets/stateAwares/prompts/markedPrompts/markedPromptComposite.js',
+
+						'Scripts/widgets/stateAwares/prompts/markedPrompts/markedPromptComposites/markedPromptBindable.js',
+						'Scripts/widgets/stateAwares/prompts/markedPrompts/markedPromptComposites/markedSpokenPrompt.js',
+
+						'Scripts/widgets/stateAwares/prompts/markedPrompts/markedPromptComposites/markedPromptBindables/markedStaticPrompt.js',
+						'Scripts/widgets/stateAwares/prompts/markedPrompts/markedPromptComposites/markedPromptBindables/markedVariablePrompt.js',
+
+						'Scripts/widgets/stateAwares/prompts/unmarkedPrompts/dynamicPrompt.js',
+						'Scripts/widgets/stateAwares/prompts/unmarkedPrompts/lineBreak.js',
+						'Scripts/widgets/stateAwares/prompts/unmarkedPrompts/separator.js',
+						'Scripts/widgets/stateAwares/prompts/unmarkedPrompts/staticPrompt.js',
+
+						'Scripts/widgets/stateAwares/undoables/assembly.js',
+						'Scripts/widgets/stateAwares/undoables/colorGroup.js',
+						'Scripts/widgets/stateAwares/undoables/comboboxRepeater.js',
+						'Scripts/widgets/stateAwares/undoables/condition.js',
+						'Scripts/widgets/stateAwares/undoables/editor.js',
+						'Scripts/widgets/stateAwares/undoables/functionNode.js',
+						'Scripts/widgets/stateAwares/undoables/inserter.js',
+						'Scripts/widgets/stateAwares/undoables/list.js',
+						'Scripts/widgets/stateAwares/undoables/moduleComponent.js',
+						'Scripts/widgets/stateAwares/undoables/tags.js',
+						'Scripts/widgets/stateAwares/undoables/UIcontrol.js',
+
+						'Scripts/widgets/stateAwares/undoables/assemblies/componentAssembly.js',
+						'Scripts/widgets/stateAwares/undoables/assemblies/emailAssembly.js',
+						'Scripts/widgets/stateAwares/undoables/assemblies/propertiesAssembly.js',
+
+						'Scripts/widgets/stateAwares/undoables/audio/audioEditor.js',
+						'Scripts/widgets/stateAwares/undoables/audio/AudioPlayBack.js',
+						'Scripts/widgets/stateAwares/undoables/audio/audioChannelEditor.js',
+						'Scripts/widgets/stateAwares/undoables/audio/AudioChannel.js',
+						'Scripts/widgets/stateAwares/undoables/audio/BinaryReader.js',
+						'Scripts/widgets/stateAwares/undoables/audio/BinaryWriter.js',
+						'Scripts/widgets/stateAwares/undoables/audio/MathEx.js',
+						'Scripts/widgets/stateAwares/undoables/audio/Wave.js',
+
+						'Scripts/widgets/stateAwares/undoables/editors/inputEditor.js',
+						'Scripts/widgets/stateAwares/undoables/editors/paragraph.js',
+						'Scripts/widgets/stateAwares/undoables/editors/picker.js',
+						'Scripts/widgets/stateAwares/undoables/editors/questionLabel.js',
+						'Scripts/widgets/stateAwares/undoables/editors/transferLabel.js',
+
+						'Scripts/widgets/stateAwares/undoables/editors/paragraphs/paragraphList.js',
+
+						'Scripts/widgets/stateAwares/undoables/editors/pickers/cssPicker.js',
+						'Scripts/widgets/stateAwares/undoables/editors/pickers/combobox.js',
+						'Scripts/widgets/stateAwares/undoables/editors/pickers/definition.js',
+						'Scripts/widgets/stateAwares/undoables/editors/pickers/functionContainer.js',
+						'Scripts/widgets/stateAwares/undoables/editors/pickers/dropdown.js',
+						'Scripts/widgets/stateAwares/undoables/editors/pickers/promptList.js',
+						'Scripts/widgets/stateAwares/undoables/editors/pickers/semantics.js',
+
+						'Scripts/widgets/stateAwares/undoables/functionNodes/functionComponent.js',
+						'Scripts/widgets/stateAwares/undoables/functionNodes/functionDefinition.js',
+						'Scripts/widgets/stateAwares/undoables/functionNodes/functionEmailed.js',
+						'Scripts/widgets/stateAwares/undoables/functionNodes/functionRecorded.js',
+						'Scripts/widgets/stateAwares/undoables/functionNodes/functionSpokenAs.js',
+
+						'Scripts/widgets/stateAwares/undoables/inserters/componentInserter.js',
+						'Scripts/widgets/stateAwares/undoables/inserters/functionInserter.js',
+
+						'Scripts/widgets/stateAwares/undoables/inserters/componentInserters/branchComponentInserter.js',
+						'Scripts/widgets/stateAwares/undoables/inserters/componentInserters/assemblyComponentInserter.js',
+
+						'Scripts/widgets/stateAwares/undoables/moduleComponents/conditionBlock.js',
+						'Scripts/widgets/stateAwares/undoables/moduleComponents/goto.js',
+						'Scripts/widgets/stateAwares/undoables/moduleComponents/htmlContent.js',
+						'Scripts/widgets/stateAwares/undoables/moduleComponents/loopBlock.js',
+						'Scripts/widgets/stateAwares/undoables/moduleComponents/moduleAction.js',
+						'Scripts/widgets/stateAwares/undoables/moduleComponents/moduleCase.js',
+						'Scripts/widgets/stateAwares/undoables/moduleComponents/moduleSelect.js',
+						'Scripts/widgets/stateAwares/undoables/moduleComponents/note.js',
+						'Scripts/widgets/stateAwares/undoables/moduleComponents/otherwise.js',
+						'Scripts/widgets/stateAwares/undoables/moduleComponents/question.js',
+						'Scripts/widgets/stateAwares/undoables/moduleComponents/scriptSnippet.js',
+						'Scripts/widgets/stateAwares/undoables/moduleComponents/selectConditionBlock.js',
+						'Scripts/widgets/stateAwares/undoables/moduleComponents/statement.js',
+						'Scripts/widgets/stateAwares/undoables/moduleComponents/transfer.js',
+
+						'Scripts/widgets/stateAwares/undoables/UIcontrols/UIcontrol_checkbox.js',
+						'Scripts/widgets/stateAwares/undoables/UIcontrols/UIcontrol_collection.js',
+						'Scripts/widgets/stateAwares/undoables/UIcontrols/UIcontrol_hidden.js',
+						'Scripts/widgets/stateAwares/undoables/UIcontrols/UIcontrol_hiddenfield.js',
+						'Scripts/widgets/stateAwares/undoables/UIcontrols/UIcontrol_label.js',
+						'Scripts/widgets/stateAwares/undoables/UIcontrols/UIcontrol_select.js',
+						'Scripts/widgets/stateAwares/undoables/UIcontrols/UIcontrol_text.js',
+						'Scripts/widgets/stateAwares/undoables/UIcontrols/UIform.js',
+
+						'Scripts/widgets/stateAwares/undos/pane.js',
+
+						'Scripts/widgets/stateAwares/undos/panes/applicationPropertiesPane.js',
+						'Scripts/widgets/stateAwares/undos/panes/audioPane.js',
+						'Scripts/widgets/stateAwares/undos/panes/editFunctions.js',
+						'Scripts/widgets/stateAwares/undos/panes/gendersPane.js',
+						'Scripts/widgets/stateAwares/undos/panes/grammarPane.js',
+						'Scripts/widgets/stateAwares/undos/panes/imagePane.js',
+						'Scripts/widgets/stateAwares/undos/panes/languagesPane.js',
+						'Scripts/widgets/stateAwares/undos/panes/modulePane.js',
+						'Scripts/widgets/stateAwares/undos/panes/modulesSearchPane.js',
+						'Scripts/widgets/stateAwares/undos/panes/recordingListPane.js',
+						'Scripts/widgets/stateAwares/undos/panes/searchPane.js',
+						'Scripts/widgets/stateAwares/undos/panes/voicetalentsPane.js',
+						'Scripts/widgets/stateAwares/undos/panes/releaseStatesPane.js',
+						'Scripts/widgets/stateAwares/undos/panes/uploadPane.js',
+
+						'Scripts/widgets/stateAwares/undos/panes/searchPanes/audioSearchPane.js',
+						'Scripts/widgets/stateAwares/undos/panes/searchPanes/imageSearchPane.js',
+
+						'Scripts/widgets/stateAwares/undos/panes/uploadPanes/audioUploadPane.js',
+						'Scripts/widgets/stateAwares/undos/panes/uploadPanes/imageUploadPane.js',
+
+						'Scripts/Version Differences/Base DifferenceResult Classes.js',
+						'Scripts/Version Differences/DiffResultsFactory.js',
+						'Scripts/Version Differences/EnumeratedTypes.js',
+						'Scripts/Version Differences/EntityPresentations.js',
+						'Scripts/Version Differences/DiffResults/PropertyDifferenceResult.js',
+						'Scripts/Version Differences/DiffResults/ListOfDifferenceResults.js',
+						'Scripts/Version Differences/DiffResults/Entity/EntityDifferenceResult.js',
+						'Scripts/Version Differences/DiffResults/Entity/NullEntitiesDifferenceResult.js',
+						'Scripts/Version Differences/DiffResults/Entity/TypeMismatchDifferenceResult.js',
+						'Scripts/Version Differences/DiffResults/Entity/ModuleDifferenceResult.js',
+						'Scripts/Version Differences/DiffResults/BaseTreeDifferenceResult.js',
+						'Scripts/Version Differences/DiffResults/Tree/NoChangeTreeDifferenceResult.js',
+						'Scripts/Version Differences/DiffResults/Tree/AdditionTreeDifferenceResult.js',
+						'Scripts/Version Differences/DiffResults/Tree/DeletionTreeDifferenceResult.js',
+						'Scripts/Version Differences/DiffResults/Tree/Move/MoveFromTreeDifferenceResult.js',
+						'Scripts/Version Differences/DiffResults/Tree/Move/MoveToTreeDifferenceResult.js',
+						'Scripts/Version Differences/DiffResults/Value/BooleanDifferenceResult.js',
+						'Scripts/Version Differences/DiffResults/Value/DateTimeDifferenceResult.js',
+						'Scripts/Version Differences/DiffResults/Value/DoubleDifferenceResult.js',
+						'Scripts/Version Differences/DiffResults/Value/EnumeratedStringDifferenceResult.js',
+						'Scripts/Version Differences/DiffResults/Value/EnumeratedTypeDifferenceResult.js',
+						'Scripts/Version Differences/DiffResults/Value/FreeFormStringDifferenceResult.js',
+						'Scripts/Version Differences/DiffResults/Value/IntegerDifferenceResult.js',
+						'Scripts/Version Differences/DiffResults/Value/ListOfStringsDifferenceResult.js',
+						'Scripts/Version Differences/DiffResults/Value/DefinitionNameDifferenceResult.js',
+						'Scripts/Version Differences/DiffResults/Value/TimeSpanDifferenceResult.js',
+
+						'Scripts/widgets/differences/baseDiffResult.js',
+						'Scripts/widgets/differences/view.js',
+						'Scripts/widgets/differences/differenceType/diffField.js',
+						'Scripts/widgets/differences/differenceType/diffProperty.js',
+						'Scripts/widgets/differences/differenceType/fields/valueHoldingDiffField.js',
+						'Scripts/widgets/differences/differenceType/fields/valueHolding/booleanDiffField.js',
+						'Scripts/widgets/differences/differenceType/fields/valueHolding/enumeratedTypeDiffField.js',
+						'Scripts/widgets/differences/differenceType/fields/valueHolding/freeFormStringDiffField.js',
+						'Scripts/widgets/differences/differenceType/fields/valueHolding/integerDiffField.js',
+						'Scripts/widgets/differences/differenceType/fields/valueHolding/listOfStringsDiffField.js',
+						'Scripts/widgets/differences/differenceType/fields/valueHolding/stringDiffField.js',
+						'Scripts/widgets/differences/differenceType/fields/valueHolding/styles/dropdownDiffField.js',
+						'Scripts/widgets/differences/differenceType/fields/valueHolding/styles/definitionDiffField.js',
+						'Scripts/widgets/differences/differenceType/fields/valueHolding/styles/indicatorDiffField.js',
+						'Scripts/widgets/differences/differenceType/fields/valueHolding/styles/inputEditorDiffField.js',
+						'Scripts/widgets/differences/differenceType/fields/valueHolding/styles/languageDiffField.js',
+						'Scripts/widgets/differences/differenceType/fields/valueHolding/styles/limitedBooleanDiffField.js',
+						'Scripts/widgets/differences/differenceType/fields/valueHolding/styles/promptListDiffField.js',
+						'Scripts/widgets/differences/differenceType/fields/valueHolding/styles/semanticsDiffField.js',
+						'Scripts/widgets/differences/differenceType/fields/valueHolding/styles/tagsDiffField.js',
+						'Scripts/widgets/differences/differenceType/fields/valueHolding/styles/timeDiffField.js',
+						'Scripts/widgets/differences/differenceType/fields/valueHolding/styles/paragraphDiffField.js',
+						'Scripts/widgets/differences/differenceType/fields/valueHolding/styles/questionLabelDiffField.js',
+						'Scripts/widgets/differences/differenceType/fields/valueHolding/styles/transferLabelDiffField.js',
+						'Scripts/widgets/differences/differenceType/fields/valueHolding/styles/conditionValuesDiffField.js',
+						'Scripts/widgets/differences/differenceType/fields/valueHolding/styles/dropdownEnumeratedTypeDiffField.js',
+						'Scripts/widgets/differences/differenceType/other/valueHolding/nullEntities.js',
+						'Scripts/widgets/differences/differenceType/other/valueHolding/typeMismatch.js',
+						'Scripts/widgets/differences/differenceType/properties/noteComponentDiffProperty.js',
+						'Scripts/widgets/differences/entities/diffEntity.js',
+						'Scripts/widgets/differences/entities/diffEntityView.js',
+						'Scripts/widgets/differences/entities/base/componentDiffEntityView.js',
+						'Scripts/widgets/differences/entities/base/components/conditionExpressionDiffEntity.js',
+						'Scripts/widgets/differences/entities/base/components/conditionExpressionDiffEntityView.js',
+						'Scripts/widgets/differences/entities/base/components/conditionGroupDiffEntity.js',
+						'Scripts/widgets/differences/entities/base/components/conditionGroupDiffEntityView.js',
+						'Scripts/widgets/differences/entities/base/components/conditionBlockDiffEntity.js',
+						'Scripts/widgets/differences/entities/base/components/conditionBlockDiffEntityView.js',
+						'Scripts/widgets/differences/entities/base/components/gotoDiffEntity.js',
+						'Scripts/widgets/differences/entities/base/components/gotoDiffEntityView.js',
+						'Scripts/widgets/differences/entities/base/components/loopBlockDiffEntity.js',
+						'Scripts/widgets/differences/entities/base/components/loopBlockDiffEntityView.js',
+						'Scripts/widgets/differences/entities/base/components/moduleActionDiffEntity.js',
+						'Scripts/widgets/differences/entities/base/components/moduleActionDiffEntityView.js',
+						'Scripts/widgets/differences/entities/base/components/moduleCaseDiffEntity.js',
+						'Scripts/widgets/differences/entities/base/components/moduleCaseDiffEntityView.js',
+						'Scripts/widgets/differences/entities/base/components/moduleSelectDiffEntity.js',
+						'Scripts/widgets/differences/entities/base/components/moduleSelectDiffEntityView.js',
+						'Scripts/widgets/differences/entities/base/components/noteDiffEntity.js',
+						'Scripts/widgets/differences/entities/base/components/noteDiffEntityView.js',
+						'Scripts/widgets/differences/entities/base/components/otherwiseDiffEntity.js',
+						'Scripts/widgets/differences/entities/base/components/otherwiseDiffEntityView.js',
+						'Scripts/widgets/differences/entities/base/components/questionDiffEntity.js',
+						'Scripts/widgets/differences/entities/base/components/questionDiffEntityView.js',
+						'Scripts/widgets/differences/entities/base/components/scriptSnippetDiffEntity.js',
+						'Scripts/widgets/differences/entities/base/components/scriptSnippetDiffEntityView.js',
+						'Scripts/widgets/differences/entities/base/components/selectConditionBlockDiffEntity.js',
+						'Scripts/widgets/differences/entities/base/components/selectConditionBlockDiffEntityView.js',
+						'Scripts/widgets/differences/entities/base/components/statementDiffEntity.js',
+						'Scripts/widgets/differences/entities/base/components/statementDiffEntityView.js',
+						'Scripts/widgets/differences/entities/base/components/transferDiffEntity.js',
+						'Scripts/widgets/differences/entities/base/components/transferDiffEntityView.js',
+						'Scripts/widgets/differences/entities/base/components/whenConditionDiffEntity.js',
+						'Scripts/widgets/differences/entities/base/components/whenConditionDiffEntityView.js',
+						'Scripts/widgets/differences/entities/base/definitionDiffEntityView.js',
+						'Scripts/widgets/differences/entities/base/definitions/alternationDiffEntity.js',
+						'Scripts/widgets/differences/entities/base/definitions/alternationDiffEntityView.js',
+						'Scripts/widgets/differences/entities/base/definitions/constantDiffEntity.js',
+						'Scripts/widgets/differences/entities/base/definitions/constantDiffEntityView.js',
+						'Scripts/widgets/differences/entities/base/definitions/definitionListDiffEntity.js',
+						'Scripts/widgets/differences/entities/base/definitions/definitionListDiffEntityView.js',
+						'Scripts/widgets/differences/entities/base/definitions/parameterDiffEntity.js',
+						'Scripts/widgets/differences/entities/base/definitions/parameterDiffEntityView.js',
+						'Scripts/widgets/differences/entities/base/definitions/promptBuilderDiffEntity.js',
+						'Scripts/widgets/differences/entities/base/definitions/promptBuilderDiffEntityView.js',
+						'Scripts/widgets/differences/entities/base/definitions/scheduleDiffEntity.js',
+						'Scripts/widgets/differences/entities/base/definitions/scheduleDiffEntityView.js',
+						'Scripts/widgets/differences/entities/base/definitions/synthesizedDiffEntity.js',
+						'Scripts/widgets/differences/entities/base/definitions/synthesizedDiffEntityView.js',
+						'Scripts/widgets/differences/entities/base/definitions/variableDiffEntity.js',
+						'Scripts/widgets/differences/entities/base/definitions/variableDiffEntityView.js',
+						'Scripts/widgets/differences/entities/base/moduleTreeNodeContainerDiffEntity.js',
+						'Scripts/widgets/differences/entities/base/moduleTreeNodeContainerDiffEntityView.js',
+						'Scripts/widgets/differences/entities/base/listOfDefinitionsTreeNodeContainerDiffEntity.js',
+						'Scripts/widgets/differences/entities/base/listOfDefinitionsTreeNodeContainerDiffEntityView.js',
+						'Scripts/widgets/differences/treeNodes/baseDiffItem.js',
+						'Scripts/widgets/differences/treeNodes/diffTree.js',
+						'Scripts/widgets/differences/treeNodes/diffPropertySheetRow.js',
+						'Scripts/widgets/differences/treeNodes/primary/additionDiffTree.js',
+						'Scripts/widgets/differences/treeNodes/primary/deletionDiffTree.js',
+						'Scripts/widgets/differences/treeNodes/primary/noChangeDiffTree.js',
+						'Scripts/widgets/differences/treeNodes/primary/moves/moveFromDiffTree.js',
+						'Scripts/widgets/differences/treeNodes/primary/moves/moveToDiffTree.js',
+
+				]
+			}
+
+			Modernizr.load
+			(
+				{
+					load: scripts,
+					complete: function()
+					{
+						$(document).ready
+						(
+							function()
+							{
+								$('html').addClass($.fn.details.support ? 'details' : 'no-details');
+								UI.initialize();
+							}
+						)
+					}
+				}
+			)
+		}
+		)()
+	</script>
+</body>
+</html>
+

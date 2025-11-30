@@ -1,0 +1,97 @@
+﻿@import (reference) "../theme.less";
+
+.titleBar
+{
+	.flex-container(row);
+	position: absolute;
+	height: 24px;
+	margin: 0;
+	padding: 4px;
+	text-align: center;
+	font: @font-titleBar-title;
+	color: #FFFFFF;
+	border-bottom: 3px solid #96bddb;
+	background: #457599 url("/Images/Background/ui-bg_inset-soft_50_457599_1x100.png") 50% 50% repeat-x;
+
+	> .title
+	{
+		.flex-item();
+		text-align: center;
+		width: calc(100% / 3);
+		padding: 4px 0;
+	}
+
+	> .buttons
+	{
+		.flex-item();
+		.flex-container(row);
+		width: 100% / 3;
+
+		> .button
+		{
+			.flex-item();
+			display: block;
+			width:20px;
+			height: 20px;
+			margin: 0 4px;
+			cursor: pointer;
+			background-position: center center;
+			background-repeat: no-repeat;
+			border: solid 2px;
+			border-color: transparent;
+			border-radius: 10px;
+
+			&:hover
+			{
+				border-color: @state-active-color;
+			}
+		}
+	}
+
+	> .windows
+	{
+		.flex-item();
+		.flex-container(row; @justify-content: flex-end);
+	//	width: calc(100% / 3);
+		width: 30%;	// remaining few pixels left to the sign out button in elements
+
+		> .button
+		{
+			.flex-item();
+			display: block;
+			width:20px;
+			height: 20px;
+			margin: 0 4px;
+			cursor: pointer;
+			background-position: center center;
+			background-repeat: no-repeat;
+			border: solid 2px;
+			border-color: transparent;
+			border-radius: 10px;
+
+			&.active
+			{
+				background-color: #eeeeee;
+			}
+
+			&.inactive
+			{
+				background-color: #888888;
+			}
+
+			&:hover
+			{
+				border-color: @state-active-color;
+			}
+		}
+	}
+
+	.rightElements
+	{
+		.flex-item();
+		.flex-container(row);
+		padding-left: 10px;
+		padding-right: 10px;
+		min-width: 20px;
+	}
+}

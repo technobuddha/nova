@@ -1,0 +1,52 @@
+﻿@import "theme.less";
+
+
+.ui-dialog
+{
+	font: @font-editor;
+
+	&.no-close
+	{
+		.ui-dialog-titlebar-close
+		{
+			display: none;
+		}
+	}
+
+	&.messageBox
+	{
+		.checkbox
+		{
+			margin-top: 20px;
+		}
+	}
+
+	.ui-button
+	{
+		min-height: 20px;
+	}
+
+	.ui-dialog-buttonpane
+	{
+		&.additionalHTML
+		{
+			text-align:right;
+		}
+		.buttonpane-checkboxcontainer
+		{
+			display:inline-block;
+			margin-right:20px;
+			padding-top:5px;
+		}
+	}
+}
+
+.form-dialog
+{
+	.pane
+	{
+		max-height: 320px;
+		overflow-y: auto;
+		overflow-x: hidden;
+	}
+}

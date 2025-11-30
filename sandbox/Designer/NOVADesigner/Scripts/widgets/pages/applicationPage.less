@@ -1,0 +1,95 @@
+﻿.applicationPage
+{
+	>.menu>.ui-button
+	{
+		overflow:hidden;
+		padding-right:5px;
+		.ui-button-text
+		{
+			max-height:1em;
+			white-space:nowrap;
+			text-overflow:clip;
+			overflow-x: hidden;
+			overflow-y: hidden;
+		}
+		&.wide
+		{
+			width: 180px;
+			max-width:220px;
+		}
+	}
+	.protection.startEditing
+	{
+		background-image:url(/Images/Icons/64/DFEFFC/editable.png);
+	}
+	.protection.doneEditing
+	{
+		background-image:url(/Images/Icons/64/DFEFFC/readonly.png);
+	}
+	.protection.page
+	{
+		background: url('/Images/waiting-wheel-300x300.gif') no-repeat center;
+		width: 50px;
+		height: 50px;
+	}
+	>.contents
+	{
+		>.tabs
+		{
+			width:100%;	// helps child articles that have content which exceeds the width show scrollbars. (Case: Recording list)
+		}
+	}
+	>.toolbar
+	{
+		>.ui-button[role=button].wider
+		{
+			width: 60px;
+			.ui-icon
+			{
+				left:24px;
+			}
+		}
+		>.ribbon>.ribbon-section
+		{
+			>.ui-button[role=button].wider
+			{
+				width: 70px;
+			}
+
+		}
+
+	}
+}
+
+.applicationPage-cleanup
+{
+	.scroll
+	{
+		overflow-y: auto;
+		overflow-x: hidden;
+		max-height: 640px;
+
+		table
+		{
+			width: 100%;
+
+			tr
+			{
+				td
+				{
+					background-color: #eeeeee;
+				}
+			}
+		}
+	}
+}
+
+.applicationPage-cleanup-wait
+{
+	img
+	{
+		margin: 16px 100px;
+	}
+}
+
+.no-close .ui-dialog-titlebar-close {display: none }

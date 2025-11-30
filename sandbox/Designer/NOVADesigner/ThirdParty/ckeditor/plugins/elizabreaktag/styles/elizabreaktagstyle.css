@@ -1,0 +1,21 @@
+﻿br::before
+{
+	content: '\00B6';
+	color: #999999;
+	font-size:8px;
+	font-family:Arial;
+	font-style: normal;
+	font-weight:normal;
+	text-decoration:none;
+}
+br
+{
+	content: '';	/* this activates the ::before and causes it all to slide to its own line or loose the linebreak visually inline */
+	display: block !important;	/* linebreak is an inline element. Once the content is assigned, it looses the visual linebreak. This forces it into a new line.*/
+}
+
+br:only-child
+{
+	content: none;
+	display: normal;
+}

@@ -1,0 +1,33 @@
+﻿TROUBLESHOOTING -----------------------------------------------------------
+
+1. Chutzpah has a logging feature that is useful when there are weird errors.
+   Turn it on in Tools; Options; Chutzpah.
+   Open it in C:\Users\[username]\appData\local\Temp\chutzpah.log
+   Delete it regularly or turn off the logging when not using it because
+   it can get large quickly.
+	It helps to delete it just prior to building an app. That way, you capture
+	a single build. It's much less confusing.
+
+2. If the log or Output reports this error:
+	Error: System.IO.IOException: The process cannot access the file '..path...\_Chutzpah.xxxx.test.html' 
+	because it is being used by another process.
+	
+	Update the following registry key
+	HKEY_CURRENT_USER\SOFTWARE\Microsoft\VisualStudio\14.0_Config\FeatureFlags\TestingTools\UnitTesting\Taef\Value
+	Change Value from 1 to 0.
+	See: https://github.com/mmanela/chutzpah/issues/387
+
+3. You will always get errors if you use the "Run tests" command in Test Explorer.
+   Always use the "Debug tests" command. See "Decisions to use these tools.docx" for background.
+
+4. When you see 'global failure', start the test in debug mode. 
+   Visual Studio will start it up and handle javascript errors normally.
+	So use the IE debugger to track down the issue.
+
+5. When you see this error, rerun your tests including multiple test files.
+
+	System.AggregateException: One or more errors occurred. ---> System.Runtime.InteropServices.COMException: 
+	The specified test case was not found in the current result context (mapping test id to test node).
+	(This may be due to a bug in VS2015 and it may have been limited to early versions.
+	If we never see it, we should remove this troubleshooting instruction.)
+

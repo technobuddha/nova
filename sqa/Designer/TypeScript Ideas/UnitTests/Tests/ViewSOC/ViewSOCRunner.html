@@ -1,0 +1,100 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+	<meta charset="utf-8" />
+	<link href="../../tsUnit/tsUnit.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+	<h1>viewSOC Tests</h1>
+	<div id="results">
+		<h1>Awaiting results...</h1>
+		<span>If this section doesn't update, check your console for errors!</span>
+	</div>
+	<!-- common scripts -->
+	<script src="../../../ThirdParty/lodash-4.14.2/lodash.js"></script>
+	<script src="../../../ThirdParty/jquery-2.1.1/jquery-2.1.1.js"></script>
+	<script src="../../../ThirdParty/Technobuddha/technobuddha.js"></script>
+	<script src="../../tsUnit/tsUnit_ES6_Custom.js"></script>
+	<script src="../../tsUnit/tsUnitExtensions.js"></script>
+
+	<!-- Used by the tests -->
+	<script src="../../../Scripts/ViewSOC/Declarations.js"></script>
+	<script src="../../../Scripts/ViewSOC/IClone.js"></script>
+	<script src="../../../Scripts/ViewSOC/IType.js"></script>
+	<script src="../../../Scripts/ViewSOC/IList.js"></script>
+	<script src="../../../Scripts/ViewSOC/IStack.js"></script>
+	<script src="../../../Scripts/ViewSOC/Member Metadata.js"></script>
+	<script src="../../../Scripts/ViewSOC/IMemberResolver.js"></script>
+	<script src="../../../Scripts/ViewSOC/TypeManager.js"></script>
+	<script src="../../../Scripts/ViewSOC/Property Matchers.js"></script>
+	<script src="../../../Scripts/ViewSOC/IdentityMatch.js"></script>
+	<script src="../../../Scripts/ViewSOC/IIdentity.js"></script>
+	<script src="../../../Scripts/ViewSOC/IIdentityMapper.js"></script>
+	<script src="../../../Scripts/ViewSOC/IIdentityFactory.js"></script>
+	<script src="../../../Scripts/ViewSOC/Nodes/INode.js"></script>
+	<script src="../../../Scripts/ViewSOC/Nodes/INodeListSearch.js"></script>
+	<script src="../../../Scripts/ViewSOC/Nodes/INodeWithChildren.js"></script>
+	<script src="../../../Scripts/ViewSOC/Nodes/INodeContext.js"></script>
+	<script src="../../../Scripts/ViewSOC/Nodes/Views/IElementState.js"></script>
+	<script src="../../../Scripts/ViewSOC/Nodes/Views/IOptions.js"></script>
+	<script src="../../../Scripts/ViewSOC/Nodes/Views/IElementState.js"></script>
+	<script src="../../../Scripts/ViewSOC/Nodes/Views/IView.js"></script>
+	<script src="../../../Scripts/ViewSOC/Nodes/Views/IModelView.js"></script>
+	<script src="../../../Scripts/ViewSOC/Nodes/Views/ViewWithChildren.js"></script>
+	<script src="../../../Scripts/ViewSOC/Nodes/Views/ViewContext.js"></script>
+	<script src="../../../Scripts/ViewSOC/Nodes/Views/ViewMapper.js"></script>
+	<script src="../../../Scripts/ViewSOC/Nodes/Views/ITemplate.js"></script>
+	<script src="../../../Scripts/ViewSOC/Nodes/Views/ITemplateView.js"></script>
+	<script src="../../../Scripts/ViewSOC/Nodes/Views/IFieldView.js"></script>
+	<script src="../../../Scripts/ViewSOC/Nodes/Views/TemplateResolver.js"></script>
+	<script src="../../../Scripts/ViewSOC/Nodes/Views/IEntityView.js"></script>
+	<script src="../../../Scripts/ViewSOC/Nodes/Views/IPropertyView.js"></script>
+	<script src="../../../Scripts/ViewSOC/Nodes/Rules/IRule.js" ></script>
+	<script src="../../../Scripts/ViewSOC/Nodes/Rules/IRuleWithChildren.js" ></script>
+	<script src="../../../Scripts/ViewSOC/Nodes/Rules/Business/IBusinessLogicRule.js" ></script>
+	<script src="../../../Scripts/ViewSOC/Nodes/Rules/Business/IBusinessLogicRuleWithModel.js" ></script>
+	<script src="../../../Scripts/ViewSOC/Nodes/Rules/Business/IPropertyBusinessLogicRules.js" ></script>
+	<script src="../../../Scripts/ViewSOC/Nodes/Rules/Business/IEntityBusinessLogicRules.js"></script>
+	<script src="../../../Scripts/ViewSOC/Nodes/Rules/Presentation/IPresentationRule.js"></script>
+	<script src="../../../Scripts/ViewSOC/Nodes/Rules/Presentation/IPresentationRuleWithChildren.js"></script>
+	<script src="../../../Scripts/ViewSOC/Nodes/Rules/Presentation/IPropertyPresentationRules.js"></script>
+	<script src="../../../Scripts/ViewSOC/Nodes/Rules/Presentation/IEntityPresentationRules.js"></script>
+	<script src="../../../Scripts/ViewSOC/Nodes/Rules/Presentation/IOptionsPresentationRule.js"></script>
+	<script src="../../Mocks/MockMemberResolver.js"></script>
+	<script src="../../Mocks/MockViews.js"></script>
+	<script src="../../Data For Tests/Abstract Subclasses.js"></script>
+	<script src="../../Data For Tests/ForNodes.js"></script>
+	<script src="../../Data For Tests/ForTypeManagement.js"></script>
+
+	<!-- Tests -->
+	<script src="InterfaceInfoTests.js"></script>
+	<script src="ClassInfoTests.js"></script>
+	<script src="PrimitiveInfoTests.js"></script>
+	<script src="PropertyInfoTests.js"></script>
+	<script src="TypeManagerTests.js"></script>
+	<script src="IdentityMatchTests.js"></script>
+	<script src="ListTests.js"></script>
+	<script src="StackTests.js"></script>
+	<script src="IdentityMapperTests.js"></script>
+	<script src="IdentityFactoryTests.js"></script>
+	<script src="IdentityFactoriesTests.js"></script>
+	<script src="Nodes/NodeTests.js"></script>
+	<script src="Nodes/NodeWithChildrenTests.js"></script>
+	<script src="Nodes/NodeContextTests.js"></script>
+	<script src="Nodes/Views/ViewContextTests.js"></script>
+	<script src="Nodes/Views/TemplateResolverTests.js"></script>
+	<script src="Nodes/Views/TemplateViewTests.js"></script>
+	<script src="Nodes/Views/EntityViewTests.js"></script>
+	<script src="Nodes/Views/PropertyViewTests.js"></script>
+	<script src="Nodes/Rules/Business/EntityBusinessLogicRulesTests.js"></script>
+	<script src="Nodes/Rules/Business/PropertyBusinessLogicRulesTests.js"></script>
+	<script src="Nodes/Rules/Presentation/OptionsPresentationRuleTests.js"></script>
+
+
+	<script src="Runner.js" ></script>
+	<script type="text/javascript">
+		ViewSOC_RunAll();
+	</script>
+</body>
+</html>

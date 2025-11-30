@@ -1,0 +1,29 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+	<meta charset="utf-8" />
+	<link href="../tsUnit.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+	<h1>tsUnit Extensions</h1>
+	<div id="results">
+		<h1>Awaiting results...</h1>
+		<span>If this section doesn't update, check your console for errors!</span>
+	</div>
+	<!-- common scripts -->
+	<script src="../tsUnit_ES6_Custom.js"></script>
+
+	<!-- Used by the tests -->
+	<script src="../tsUnitExtensions.js"></script>
+
+	<!-- Tests -->
+	<script src="ExtensionTests.js"></script>
+
+
+	<script src="Runner.js" ></script>
+	<script type="text/javascript">
+		tsUnitExtensions_RunAll();
+	</script>
+</body>
+</html>

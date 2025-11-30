@@ -1,0 +1,303 @@
+﻿@import (reference) "theme.less";
+
+.modulePasteResolver
+{
+	.wizard
+	{
+
+	}
+
+	.form
+	{
+
+		table
+		{
+			width: calc(~'100% - 16px');
+
+			td
+			{
+				background-color: #f8f8f8;
+				text-align: left;
+				overflow: hidden;
+				white-space: nowrap;
+				.user-select(none);
+				cursor: default;
+			}
+
+			&.languagesNotInApplication
+			{
+				tr
+				{
+					td:nth-child(1),
+					th:nth-child(1)
+					{
+						width: 60px;
+						max-width: 60px;
+						text-align: center;
+					}
+				}
+			}
+
+			&.voiceTalentsNotInApplication
+			{
+				tr
+				{
+					td, th
+					{
+						text-align: left;
+						width: 174px;
+						max-width: 174px;
+						overflow-x: hidden;
+						.text-overflow(ellpisis);
+
+						select
+						{
+							width: 176px !important;
+						}
+					}
+				}
+			}
+
+			&.addDefinitions
+			{
+				tr
+				{
+					td:nth-child(1),
+					th:nth-child(1)
+					{
+						max-width: 150px;
+					}
+
+					td:nth-child(2),
+					th:nth-child(2)
+					{
+						max-width: 100px;
+					}
+
+					td:nth-child(3),
+					th:nth-child(3)
+					{
+						max-width: 315px;
+					}
+				}
+			}
+		}
+	}
+/*
+	ul
+	{
+		>li
+		{
+			margin: 4px 0;
+
+			>table
+			{
+				margin: 4px 0 0 0;
+				cursor: default;
+				.user-select(none);
+
+				&,th,td
+				{
+					border: 1px solid black;
+					border-collapse: collapse;
+				}
+
+				th,td
+				{
+					padding: 4px;
+					text-align: left;
+				}
+
+				&.notRecognized
+				{
+					tr
+					{
+						td, th
+						{
+							width: 510px;
+							max-width: 510px;
+							text-align: left;
+							overflow-x: hidden;
+							.text-overflow(ellpisis);
+						}
+					}
+				}
+
+				&.notInApplication
+				{
+					tr
+					{
+						td:nth-child(1),
+						th:nth-child(1)
+						{
+							width: 60px;
+							max-width: 60px;
+							text-align: center;
+						}
+
+						td:nth-child(2),
+						th:nth-child(2)
+						{
+							width: 440px;
+							max-width: 440px;
+							overflow-y: hidden;
+							.text-overflow(ellpisis);
+							text-align: left;
+						}
+					}
+				}
+
+
+			}
+		}
+	}
+
+	.form
+	{
+		table
+		{
+			width: 644px;
+			border: 1px solid black;
+			border-collapse: collapse;
+
+			>thead,
+			>tbody
+			{
+				display: block;
+
+				>tr
+				{
+					>td,
+					>th
+					{
+						height: 16px;
+						margin: 1px;
+						padding: 4px;
+						text-align: left;
+						overflow-x: hidden;
+						.text-overflow(ellipsis);
+						white-space: nowrap;
+						border: 1px solid black;
+						border-collapse: collapse;
+					}
+				}
+			}
+
+			>thead
+			{
+				padding-right: 18px;
+			}
+
+			>tbody
+			{
+				max-height: 75px;
+				overflow-y: scroll;
+			}
+
+			&.addLanguages,
+			&.renamedLabels
+			{
+				>thead,
+				>tbody
+				{
+					>tr
+					{
+						>th:nth-child(1),
+						>td:nth-child(1)
+						{
+							width: 302px;
+							max-width: 302px;
+							overflow-x: hidden;
+							.text-overflow(ellpisis);
+						}
+
+						>th:nth-child(2),
+						>td:nth-child(2)
+						{
+							width: 302px;
+							max-width: 302px;
+							overflow-x: hidden;
+							.text-overflow(ellpisis);
+						}
+					}
+				}
+			}
+
+			&.addVoiceTalents
+			{
+				>thead,
+				>tbody
+				{
+					>tr
+					{
+						>th:nth-child(1),
+						>td:nth-child(1)
+						{
+							width: 198px;
+							max-width: 198px;
+							overflow-x: hidden;
+							.text-overflow(ellpisis);
+						}
+
+						>th:nth-child(2),
+						>td:nth-child(2)
+						{
+							width: 198px;
+							max-width: 198px;
+							overflow-x: hidden;
+							.text-overflow(ellpisis);
+						}
+
+						>th:nth-child(3),
+						>td:nth-child(3)
+						{
+							width: 198px;
+							max-width: 198px;
+							overflow-x: hidden;
+							.text-overflow(ellpisis);
+						}
+					}
+				}
+			}
+
+			&.addDefinitions
+			{
+				>thead,
+				>tbody
+				{
+					>tr
+					{
+						>th:nth-child(1),
+						>td:nth-child(1)
+						{
+							width: 200px;
+							max-width: 200px;
+							overflow-x: hidden;
+							.text-overflow(ellpisis);
+
+						}
+
+						>th:nth-child(2),
+						>td:nth-child(2)
+						{
+							width: 98px;
+							max-width: 98px;
+							overflow-x: hidden;
+							.text-overflow(ellpisis);
+						}
+
+						>th:nth-child(3),
+						>td:nth-child(3)
+						{
+							width: 298px;
+							max-width: 298px;
+							overflow-x: hidden;
+							.text-overflow(ellpisis);
+						}
+					}
+				}
+			}
+		}
+	}
+*/
+}

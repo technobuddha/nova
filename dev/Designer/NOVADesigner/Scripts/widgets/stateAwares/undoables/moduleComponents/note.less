@@ -1,0 +1,77 @@
+@import (reference) "../../../../theme.less";
+
+.moduleComponent[type=note]
+{
+	> .border
+	{
+		> .content
+		{
+			background-color: @note-normal-background;
+			min-height: 36px;
+
+			> ul[name=noteString],[name=noteString]>ul,.diffResult[name=noteString] .list
+			{
+				position: relative;
+				list-style: none outside;
+				margin: 0;
+				padding: 0;
+				position: relative;
+
+				> li
+				{
+					margin-left: 24px;
+				}
+			}
+
+			&:before
+			{
+				position: absolute;
+				left: -4px;
+				top: 10px;
+				padding: 1px 0 5px 0;
+				border-radius: 3px;
+				width: 34px;
+				height: 10px;
+				font: normal normal bold 9px @fontFamily-note-tag;
+				transform: rotate(-90deg);
+				text-align: center;
+				color: @note-tag-color;
+				background-color: @note-tag-background;
+				content: "Note";
+			}
+		}
+	}
+
+	&.internal
+	{
+		> .border
+		{
+			> .content
+			{
+				background-color: @note-internal-background;
+
+				&:before
+				{
+					content: "Internal";
+				}
+			}
+		}
+	}
+
+	&.todo
+	{
+		> .border
+		{
+			> .content
+			{
+				background-color: @note-todo-background;
+
+				&:before
+				{
+					content: "TODO";
+				}
+			}
+		}
+	}
+}
+

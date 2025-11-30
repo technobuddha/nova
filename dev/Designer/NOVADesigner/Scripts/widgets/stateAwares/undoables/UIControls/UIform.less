@@ -1,0 +1,120 @@
+﻿@import (reference) "../../../../theme.less";
+
+.form
+{
+	border-spacing: 0;
+	font: @font-editor;
+
+	.row
+	{
+		&.invisible,
+		&.hidden
+		{
+			display: none;
+		}
+
+		.cell
+		{
+			min-height: 22px;
+			vertical-align: top;
+			padding: 2px;
+
+			&.alert
+			{
+				min-width: 20px;
+				padding-top: 0px;
+
+				img
+				{
+					width: 14px;
+					height: 14px;
+					border: none;
+				}
+			}
+
+			&.close
+			{
+				span.ui-icon
+				{
+					margin-left: 6px;
+				}
+			}
+
+			&.button
+			{
+				button
+				{
+					width: 20px;
+					height: 20px;
+				}
+			}
+
+			input[type=text]
+			{
+				width: 100%
+			}
+
+			select
+			{
+				width: calc(~"100% + 4px");
+				height: 22px;
+			}
+
+			textarea
+			{
+				width: calc(~"100% - 2px");
+				height: 80px;
+				resize: none;
+			}
+
+			p
+			{
+				margin: 0;
+				padding: 0;
+				width: calc(~"100% - 2px");
+
+				&.paragraph,
+				&.promptList,
+				&.dropdown,
+				&.inputEditor,
+				&.definition,
+				&.combobox
+				{
+					padding-left: 2px;
+					padding-right: 2px;
+				}
+			}
+		}
+
+		span.columnHeading
+		{
+			font-size: 12px;
+		}
+
+	}
+	.paragraph,
+	.promptList,
+	.dropdown,
+	.inputEditor,
+	.definition,
+	.combobox
+	{
+		padding-left: 2px;
+		padding-right: 2px;
+	}
+}
+	// jquery-ui introduces these with a different font
+.ui-widget
+{
+	.form
+	{
+		input,
+		select,
+		textarea {
+			font-family: @fontFamily-editor;
+			font-size: 1em;
+		}
+	}
+}
+
+

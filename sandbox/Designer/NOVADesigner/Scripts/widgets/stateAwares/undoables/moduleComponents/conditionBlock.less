@@ -1,0 +1,44 @@
+@import (reference) "../../../../theme.less";
+
+.componentAssembly
+{
+	.moduleComponent[type=conditionBlock],.moduleComponent[type=selectConditionBlock]
+	{
+		> .border
+		{
+			> .content
+			{
+				.flex-container(column);
+
+				> [name=condition],
+				> [name=conditionContents]
+				{
+					.flex-item();
+				}
+
+				> [name=conditionContents]
+				{
+					.flex-container(row);
+					min-height: 18px;
+
+					> .gutter
+					{
+						.flex-item(@shrink: 0);
+						width: 20px;
+					}
+
+					> .lane
+					{
+						.flex-item(@grow: 1);
+						.flex-container(column);
+					}
+				}
+			}
+		}
+	}
+}
+
+
+
+
+

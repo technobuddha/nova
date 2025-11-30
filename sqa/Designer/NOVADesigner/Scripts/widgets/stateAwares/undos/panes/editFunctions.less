@@ -1,0 +1,25 @@
+﻿@import (reference) "../../../../theme.less";
+
+.editFunctions
+{
+	> .scroll
+	{
+		overflow-y: auto;
+		height: 600px;
+
+		> .contents
+		{
+			.flex-container(column);
+
+			> .functionNode
+			{
+				.flex-item(@shrink: 0);
+			}
+
+			> .functionInserter
+			{
+				.flex-item(@shrink: 0);
+			}
+		}
+	}
+}

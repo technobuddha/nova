@@ -1,0 +1,13 @@
+{
+	"compileOnSave":	true,
+	"compilerOptions":
+	{
+		"emitBOM": true,
+		"declaration": false,
+		"noImplicitAny": false,
+		"noEmitOnError": true,
+		"removeComments": false,
+		"inlineSourceMap": true,
+		"target": "es6"
+	}
+}

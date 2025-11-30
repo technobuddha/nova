@@ -1,0 +1,470 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{48CB9673-350E-4C40-9D06-5615F0A99976}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>EntityVersionComparison</RootNamespace>
+    <AssemblyName>EntityVersionComparison</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Newtonsoft.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Packages\Newtonsoft.Json.9.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\Attributes\ChildrenForDifferenceTreeAttribute.cs">
+      <Link>Attributes\ChildrenForDifferenceTreeAttribute.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\Attributes\DifferenceDetectorAttribute.cs">
+      <Link>Attributes\DifferenceDetectorAttribute.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\Attributes\EntitySourceMakerAttribute.cs">
+      <Link>Attributes\EntitySourceMakerAttribute.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\Attributes\SimilarityDetectorAttribute.cs">
+      <Link>Attributes\SimilarityDetectorAttribute.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\BasePropertyValue.cs">
+      <Link>BasePropertyValue.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceDetectors\DifferenceDetectorTypeMapFactory.cs">
+      <Link>DifferenceDetectors\DifferenceDetectorTypeMapFactory.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceDetectors\Entity\BaseEntityDifferenceDetector.cs">
+      <Link>DifferenceDetectors\Entity\BaseEntityDifferenceDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceDetectors\Entity\EntityDifferenceDetector.cs">
+      <Link>DifferenceDetectors\Entity\EntityDifferenceDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceDetectors\Entity\IEntityDifferenceDetector.cs">
+      <Link>DifferenceDetectors\Entity\IEntityDifferenceDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceDetectors\IDifferenceDetector.cs">
+      <Link>DifferenceDetectors\IDifferenceDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceDetectors\Value\BaseValueDifferenceDetector.cs">
+      <Link>DifferenceDetectors\Value\BaseValueDifferenceDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceDetectors\Value\BooleanDifferenceDetector.cs">
+      <Link>DifferenceDetectors\Value\BooleanDifferenceDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceDetectors\Value\CaseInsensitiveEnumeratedStringDifferenceDetector.cs">
+      <Link>DifferenceDetectors\Value\CaseInsensitiveEnumeratedStringDifferenceDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceDetectors\Value\DateTimeDifferenceDetector.cs">
+      <Link>DifferenceDetectors\Value\DateTimeDifferenceDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceDetectors\Value\DiffMatchPatch.cs">
+      <Link>DifferenceDetectors\Value\DiffMatchPatch.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceDetectors\Value\DoubleDifferenceDetector.cs">
+      <Link>DifferenceDetectors\Value\DoubleDifferenceDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceDetectors\Value\EntityPropertyValueDifferenceDetector.cs">
+      <Link>DifferenceDetectors\Value\EntityPropertyValueDifferenceDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceDetectors\Value\EnumerableOfTDifferenceDetector.cs">
+      <Link>DifferenceDetectors\Value\EnumerableOfTDifferenceDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceDetectors\Value\EnumeratedStringDifferenceDetector.cs">
+      <Link>DifferenceDetectors\Value\EnumeratedStringDifferenceDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceDetectors\Value\EnumeratedTypeDifferenceDetector.cs">
+      <Link>DifferenceDetectors\Value\EnumeratedTypeDifferenceDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceDetectors\Value\FreeFormStringDifferenceDetector.cs">
+      <Link>DifferenceDetectors\Value\FreeFormStringDifferenceDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceDetectors\Value\IntegerDifferenceDetector.cs">
+      <Link>DifferenceDetectors\Value\IntegerDifferenceDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceDetectors\Value\IPropertyDifferenceSource.cs">
+      <Link>DifferenceDetectors\Value\IPropertyDifferenceSource.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceDetectors\Value\IValueDifferenceDetector.cs">
+      <Link>DifferenceDetectors\Value\IValueDifferenceDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceDetectors\Value\PropertyDifferenceSource.cs">
+      <Link>DifferenceDetectors\Value\PropertyDifferenceSource.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceDetectors\Value\TimeSpanDifferenceDetector.cs">
+      <Link>DifferenceDetectors\Value\TimeSpanDifferenceDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceResults\BaseDifferenceResult.cs">
+      <Link>DifferenceResults\BaseDifferenceResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceResults\BaseDifferenceTypeDifferenceResult.cs">
+      <Link>DifferenceResults\BaseDifferenceTypeDifferenceResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceResults\BaseValueHoldingDifferenceResult.cs">
+      <Link>DifferenceResults\BaseValueHoldingDifferenceResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceResults\DifferenceType.cs">
+      <Link>DifferenceResults\DifferenceType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceResults\Entity\EntityDifferenceResult.cs">
+      <Link>DifferenceResults\Entity\EntityDifferenceResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceResults\Entity\EntityWithChildrenDifferenceResult.cs">
+      <Link>DifferenceResults\Entity\EntityWithChildrenDifferenceResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceResults\Entity\IEntityDifferenceResult.cs">
+      <Link>DifferenceResults\Entity\IEntityDifferenceResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceResults\Entity\NullEntitiesDifferenceResult.cs">
+      <Link>DifferenceResults\Entity\NullEntitiesDifferenceResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceResults\Entity\TypeMismatchDifferenceResult.cs">
+      <Link>DifferenceResults\Entity\TypeMismatchDifferenceResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceResults\IDifferenceResult.cs">
+      <Link>DifferenceResults\IDifferenceResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceResults\IDifferenceTypeDifferenceResult.cs">
+      <Link>DifferenceResults\IDifferenceTypeDifferenceResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceResults\IValueHoldingDifferenceResult.cs">
+      <Link>DifferenceResults\IValueHoldingDifferenceResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceResults\Tree\AdditionTreeDifferenceResult.cs">
+      <Link>DifferenceResults\Tree\AdditionTreeDifferenceResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceResults\Tree\BaseTreeDifferenceResult.cs">
+      <Link>DifferenceResults\Tree\BaseTreeDifferenceResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceResults\Tree\DeletionTreeDifferenceResult.cs">
+      <Link>DifferenceResults\Tree\DeletionTreeDifferenceResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceResults\Tree\MoveFromTreeDifferenceResult.cs">
+      <Link>DifferenceResults\Tree\MoveFromTreeDifferenceResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceResults\Tree\MoveToTreeDifferenceResult.cs">
+      <Link>DifferenceResults\Tree\MoveToTreeDifferenceResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceResults\Tree\NoChangeTreeDifferenceResult.cs">
+      <Link>DifferenceResults\Tree\NoChangeTreeDifferenceResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceResults\Value\BooleanDifferenceResult.cs">
+      <Link>DifferenceResults\Value\BooleanDifferenceResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceResults\Value\DateTimeDifferenceResult.cs">
+      <Link>DifferenceResults\Value\DateTimeDifferenceResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceResults\Value\DoubleDifferenceResult.cs">
+      <Link>DifferenceResults\Value\DoubleDifferenceResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceResults\Value\EnumeratedStringDifferenceResult.cs">
+      <Link>DifferenceResults\Value\EnumeratedStringDifferenceResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceResults\Value\EnumeratedTypeDifferenceResult.cs">
+      <Link>DifferenceResults\Value\EnumeratedTypeDifferenceResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceResults\Value\FreeFormStringDifferenceResult.cs">
+      <Link>DifferenceResults\Value\FreeFormStringDifferenceResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceResults\Value\IntegerDifferenceResult.cs">
+      <Link>DifferenceResults\Value\IntegerDifferenceResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceResults\Value\IPropertyDifferenceResult.cs">
+      <Link>DifferenceResults\Value\IPropertyDifferenceResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceResults\Value\ListOfTDifferenceResult.cs">
+      <Link>DifferenceResults\Value\ListOfTDifferenceResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceResults\Value\PropertyDifferenceResult.cs">
+      <Link>DifferenceResults\Value\PropertyDifferenceResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\DifferenceResults\Value\TimeSpanDifferenceResult.cs">
+      <Link>DifferenceResults\Value\TimeSpanDifferenceResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\EntityDifferencesAlgorithm.cs">
+      <Link>EntityDifferencesAlgorithm.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\EntityManagement\BaseEntityNode.cs">
+      <Link>EntityManagement\BaseEntityNode.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\EntityManagement\BaseEntitySource.cs">
+      <Link>EntityManagement\BaseEntitySource.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\EntityManagement\EntityList.cs">
+      <Link>EntityManagement\EntityList.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\EntityManagement\EntityNode.cs">
+      <Link>EntityManagement\EntityNode.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\EntityManagement\EntitySource.cs">
+      <Link>EntityManagement\EntitySource.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\EntityManagement\EntitySourceWithChildren.cs">
+      <Link>EntityManagement\EntitySourceWithChildren.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\EntityManagement\EntityWithChildrenNode.cs">
+      <Link>EntityManagement\EntityWithChildrenNode.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\EntityManagement\IdentityEntitySource.cs">
+      <Link>EntityManagement\IdentityEntitySource.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\EntityManagement\IdentityEntitySourceWithChildren.cs">
+      <Link>EntityManagement\IdentityEntitySourceWithChildren.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\EntityManagement\IEntityIdentity.cs">
+      <Link>EntityManagement\IEntityIdentity.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\EntityManagement\IEntitySource.cs">
+      <Link>EntityManagement\IEntitySource.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\EntityManagement\IEntitySourceWithChildren.cs">
+      <Link>EntityManagement\IEntitySourceWithChildren.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\EntityManagement\IIdentityEntitySource.cs">
+      <Link>EntityManagement\IIdentityEntitySource.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\EntityManagement\IKeyRetriever.cs">
+      <Link>EntityManagement\IKeyRetriever.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\EntityManagement\IValueReader.cs">
+      <Link>EntityManagement\IValueReader.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\EntityManagement\NodeAction.cs">
+      <Link>EntityManagement\NodeAction.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\EntitySimilarityAlgorithm.cs">
+      <Link>EntitySimilarityAlgorithm.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\EntitySourceMakers\AttributeSuppliedEntitySourceMaker.cs">
+      <Link>EntitySourceMakers\AttributeSuppliedEntitySourceMaker.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\EntitySourceMakers\AttributeSuppliedEntitySourceMakerFactory.cs">
+      <Link>EntitySourceMakers\AttributeSuppliedEntitySourceMakerFactory.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\EntitySourceMakers\BaseChildContainersAttributeSuppliedEntitySourceMaker.cs">
+      <Link>EntitySourceMakers\BaseChildContainersAttributeSuppliedEntitySourceMaker.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\EntitySourceMakers\BaseEntitySourceMaker.cs">
+      <Link>EntitySourceMakers\BaseEntitySourceMaker.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\EntitySourceMakers\BaseRegisteredTypeEntitySourceMaker.cs">
+      <Link>EntitySourceMakers\BaseRegisteredTypeEntitySourceMaker.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\EntitySourceMakers\BaseTreeNodePropertiesAttributeSuppliedEntitySourceMaker.cs">
+      <Link>EntitySourceMakers\BaseTreeNodePropertiesAttributeSuppliedEntitySourceMaker.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\EntitySourceMakers\EntityConfiguration.cs">
+      <Link>EntitySourceMakers\EntityConfiguration.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\EntitySourceMakers\IEntitySourceMaker.cs">
+      <Link>EntitySourceMakers\IEntitySourceMaker.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\EntitySourceMakers\IEntitySourceMakerFactory.cs">
+      <Link>EntitySourceMakers\IEntitySourceMakerFactory.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\EntitySourceMakers\RegisteredTypeEntitySourceMaker.cs">
+      <Link>EntitySourceMakers\RegisteredTypeEntitySourceMaker.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\EntityStateIncludesProperty\BaseEntityStateIncludesProperty.cs">
+      <Link>EntityStateIncludesProperty\BaseEntityStateIncludesProperty.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\EntityStateIncludesProperty\IEntityStateIncludesProperty.cs">
+      <Link>EntityStateIncludesProperty\IEntityStateIncludesProperty.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\Factories\BaseTypeMapFactory.cs">
+      <Link>Factory\BaseTypeMapFactory.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\Factories\IDetectorFactoryProperties.cs">
+      <Link>Factory\IDetectorFactoryProperties.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\Factories\ITypeMapFactory.cs">
+      <Link>Factory\ITypeMapFactory.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\Factories\StrongTypeMapFactory.cs">
+      <Link>Factory\StrongTypeMapFactory.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\FindNodeArgs.cs">
+      <Link>FindNodeArgs.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\IEntityDifferencesAlgorithm.cs">
+      <Link>IEntityDifferencesAlgorithm.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\IEntityName.cs">
+      <Link>IEntityName.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\IPropertyValue.cs">
+      <Link>IPropertyValue.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\SimilarityDetectors\Entity\EntitySimilarityDetector.cs">
+      <Link>SimiliarityDetectors\Entity\EntitySimilarityDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\SimilarityDetectors\Entity\IEntitySimilarityDetector.cs">
+      <Link>SimiliarityDetectors\Entity\IEntitySimilarityDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\SimilarityDetectors\ISimilarityDetector.cs">
+      <Link>SimiliarityDetectors\ISimilarityDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\SimilarityDetectors\SimilarityDetectorTypeMapFactory.cs">
+      <Link>SimiliarityDetectors\SimilarityDetectorTypeMapFactory.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\SimilarityDetectors\Value\BaseStringSimilarityDetector.cs">
+      <Link>SimiliarityDetectors\Value\BaseStringSimilarityDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\SimilarityDetectors\Value\BaseTypedValueSimilarityDetector.cs">
+      <Link>SimiliarityDetectors\Value\BaseTypedValueSimilarityDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\SimilarityDetectors\Value\BaseValueSimilarityDetector.cs">
+      <Link>SimiliarityDetectors\Value\BaseValueSimilarityDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\SimilarityDetectors\Value\BooleanSimilarityDetector.cs">
+      <Link>SimiliarityDetectors\Value\BooleanSimilarityDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\SimilarityDetectors\Value\CaseInsensitiveEnumeratedStringSimilarityDetector.cs">
+      <Link>SimiliarityDetectors\Value\CaseInsensitiveEnumeratedStringSimilarityDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\SimilarityDetectors\Value\DateTimeSimilarityDetector.cs">
+      <Link>SimiliarityDetectors\Value\DateTimeSimilarityDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\SimilarityDetectors\Value\DoubleSimilarityDetector.cs">
+      <Link>SimiliarityDetectors\Value\DoubleSimilarityDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\SimilarityDetectors\Value\EntityPropertyValueSimilarityDetector.cs">
+      <Link>SimiliarityDetectors\Value\EntityPropertyValueSimilarityDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\SimilarityDetectors\Value\EnumerableOfTSimilarityDetector.cs">
+      <Link>SimiliarityDetectors\Value\EnumerableOfTSimilarityDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\SimilarityDetectors\Value\EnumeratedStringSimilarityDetector.cs">
+      <Link>SimiliarityDetectors\Value\EnumeratedStringSimilarityDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\SimilarityDetectors\Value\EnumeratedTypeSimilarityDetector.cs">
+      <Link>SimiliarityDetectors\Value\EnumeratedTypeSimilarityDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\SimilarityDetectors\Value\FreeFormStringSimilarityDetector.cs">
+      <Link>SimiliarityDetectors\Value\FreeFormStringSimilarityDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\SimilarityDetectors\Value\IntegerSimilarityDetector.cs">
+      <Link>SimiliarityDetectors\Value\IntegerSimilarityDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\SimilarityDetectors\Value\IPropertySimilaritySource.cs">
+      <Link>SimiliarityDetectors\Value\IPropertySimilaritySource.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\SimilarityDetectors\Value\IValueSimilarityDetector.cs">
+      <Link>SimiliarityDetectors\Value\IValueSimilarityDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\SimilarityDetectors\Value\PropertySimilaritySource.cs">
+      <Link>SimiliarityDetectors\Value\PropertySimilaritySource.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\SimilarityDetectors\Value\TimeSpanSimilarityDetector.cs">
+      <Link>SimiliarityDetectors\Value\TimeSpanSimilarityDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\EntityVersionDifferenceAlgorithms\TreeDifferencesAlgorithm.cs">
+      <Link>TreeDifferencesAlgorithm.cs</Link>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <PropertyGroup>
+    <VersionFile>..\..\Designer\NOVADesigner\NovaVersion.xml</VersionFile>
+  </PropertyGroup>
+  <Import Project="$(VersionFile)" />
+  <UsingTask TaskName="RegexReplace" TaskFactory="CodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.v12.0.dll">
+    <ParameterGroup>
+      <Path ParameterType="System.String" Required="true" />
+      <Regex ParameterType="System.String" Required="true" />
+      <Replacement ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Reference Include="System.Core" />
+      <Using Namespace="System" />
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Text.RegularExpressions" />
+      <Code Type="Fragment" Language="cs">
+        <![CDATA[
+            string content = File.ReadAllText(Path);
+            if (! System.Text.RegularExpressions.Regex.IsMatch(content, Regex)) {
+                Log.LogError("ERROR: file does not match pattern");
+            }
+            content = System.Text.RegularExpressions.Regex.Replace(content, Regex, Replacement);
+            File.WriteAllText(Path, content);
+            return !Log.HasLoggedErrors;
+]]>
+      </Code>
+    </Task>
+  </UsingTask>
+  <Target Name="BeforeCompile" Condition="Exists('$(BUILD_SOURCESDIRECTORY)\NovaVersion.txt')">
+    <Message Text="update assemblyinfo.cs with Nova version number" />
+    <PropertyGroup>
+      <VersionFromFile>$([System.IO.File]::ReadAllText("$(BUILD_SOURCESDIRECTORY)\NovaVersion.txt"))</VersionFromFile>
+    </PropertyGroup>
+    <PropertyGroup>
+      <VersionFromFileLength>$(VersionFromFile.Length)</VersionFromFileLength>
+    </PropertyGroup>
+    <PropertyGroup>
+      <NovaChangesetId>$(VersionFromFile.Substring(0, $([MSBuild]::Add($(VersionFromFileLength), -2))))</NovaChangesetId>
+    </PropertyGroup>
+    <PropertyGroup>
+      <NovaVersionNumber>$(MajorVersion).$(MinorVersion).$(NovaChangesetId)</NovaVersionNumber>
+    </PropertyGroup>
+    <Message Text="Nova Version is $(NovaVersionNumber) " />
+    <ItemGroup>
+      <FilesToUpdate Include="$(BUILD_REPOSITORY_LOCALPATH)\Common\EntityVersionDifferenceAlgorithms\Properties\AssemblyInfo.cs">
+        <Regex>(?&lt;=\[assembly:\s*Assembly?Version\(["'])(\d+\.){2,3}\d+(?=["']\)\])</Regex>
+        <Replacement>$(NovaVersionNumber)</Replacement>
+      </FilesToUpdate>
+
+      <FilesToUpdate Include="$(BUILD_REPOSITORY_LOCALPATH)\Common\EntityVersionDifferenceAlgorithms\Properties\AssemblyInfo.cs">
+        <Regex>(?&lt;=\[assembly:\s*AssemblyFileVersion\(["'])(\d+\.){2,3}\d+(?=["']\)\])</Regex>
+        <Replacement>$(NovaVersionNumber)</Replacement>
+      </FilesToUpdate>
+    </ItemGroup>
+    <Exec Command="attrib -r %(FilesToUpdate.Identity)" />
+    <Message Text="Updating version in %(FilesToUpdate.Identity)" />
+    <RegexReplace Path="%(FilesToUpdate.Identity)" Regex="%(Regex)" Replacement="%(Replacement)" />
+  </Target>
+</Project>

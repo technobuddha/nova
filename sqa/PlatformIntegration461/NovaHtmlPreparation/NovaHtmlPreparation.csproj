@@ -1,0 +1,242 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{4E339B73-00AE-41E7-AC88-3B8DC92131BF}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Eliza.Nova.Common.NovaHtmlPreparation</RootNamespace>
+    <AssemblyName>Eliza.Nova.Common.NovaHtmlPreparation</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'SQA|AnyCPU'">
+    <OutputPath>bin\SQA\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Development|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Development\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Production|AnyCPU'">
+    <OutputPath>bin\Production\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Sandbox|AnyCPU'">
+    <OutputPath>bin\Sandbox\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AngleSharp">
+      <HintPath>..\..\Packages\AngleSharp.0.9.9\lib\net45\AngleSharp.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Packages\Newtonsoft.Json.9.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\..\Common\NovaHtmlPreparation\EmailApplication\EmailGenerator.cs">
+      <Link>EmailApplication\EmailGenerator.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\NovaHtmlPreparation\EmailApplication\EmailMessage.cs">
+      <Link>EmailApplication\EmailMessage.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\NovaHtmlPreparation\ErrorDetails.cs">
+      <Link>ErrorDetails.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\NovaHtmlPreparation\ErrorDetailsException.cs">
+      <Link>ErrorDetailsException.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\NovaHtmlPreparation\ErrorHandlers\BaseAddToCollectionErrorHandler.cs">
+      <Link>ErrorHandlers\BaseAddToCollectionErrorHandler.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\NovaHtmlPreparation\ErrorHandlers\ReplaceContentErrorHandler.cs">
+      <Link>ErrorHandlers\ReplaceContentErrorHandler.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\NovaHtmlPreparation\ErrorHandlers\RetainContentErrorHandler.cs">
+      <Link>ErrorHandlers\RetainContentErrorHandler.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\NovaHtmlPreparation\ErrorHandlers\ThrowExceptionErrorHandler.cs">
+      <Link>ErrorHandlers\ThrowExceptionErrorHandler.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\NovaHtmlPreparation\HtmlExplorersFactory.cs">
+      <Link>HtmlExplorersFactory.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\NovaHtmlPreparation\HtmlExplorers\BaseHtmlExplorer.cs">
+      <Link>HtmlExplorers\BaseHtmlExplorer.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\NovaHtmlPreparation\HtmlExplorers\ElizaConditionHtmlExplorer.cs">
+      <Link>HtmlExplorers\ElizaConditionHtmlExplorer.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\NovaHtmlPreparation\HtmlExplorers\ElizaDefinitionHtmlExplorer.cs">
+      <Link>HtmlExplorers\ElizaDefinitionHtmlExplorer.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\NovaHtmlPreparation\HtmlExplorers\ElizaLinkHtmlExplorer.cs">
+      <Link>HtmlExplorers\ElizaLinkHtmlExplorer.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\NovaHtmlPreparation\HtmlGeneratorException.cs">
+      <Link>HtmlGeneratorException.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\NovaHtmlPreparation\HtmlResolvers\BaseHtmlResolver.cs">
+      <Link>HtmlResolvers\BaseHtmlResolver.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\NovaHtmlPreparation\HtmlResolvers\ElizaConditionHtmlResolver.cs">
+      <Link>HtmlResolvers\ElizaConditionHtmlResolver.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\NovaHtmlPreparation\HtmlResolvers\ElizaDefinitionHtmlResolver.cs">
+      <Link>HtmlResolvers\ElizaDefinitionHtmlResolver.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\NovaHtmlPreparation\HtmlResolvers\ElizaDynContentHtmlResolver.cs">
+      <Link>HtmlResolvers\ElizaDynContentHtmlResolver.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\NovaHtmlPreparation\HtmlResolvers\ElizaLinkHtmlResolver.cs">
+      <Link>HtmlResolvers\ElizaLinkHtmlResolver.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\NovaHtmlPreparation\HtmlResolvers\ElizaTextDestinationHtmlResolver.cs">
+      <Link>HtmlResolvers\ElizaTextDestinationHtmlResolver.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\NovaHtmlPreparation\IErrorDetails.cs">
+      <Link>IErrorDetails.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\NovaHtmlPreparation\IErrorHandler.cs">
+      <Link>IErrorHandler.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\NovaHtmlPreparation\IHtmlExplorer.cs">
+      <Link>IHtmlExplorer.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\NovaHtmlPreparation\IHtmlGenerator.cs">
+      <Link>IHtmlGenerator.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\NovaHtmlPreparation\IHtmlResolver.cs">
+      <Link>IHtmlResolver.cs</Link>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ApplicationContent\ApplicationContent.csproj">
+      <Project>{771050f0-88db-4de1-88d2-f0390b338290}</Project>
+      <Name>ApplicationContent</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <PropertyGroup>
+    <VersionFile>..\..\Designer\NOVADesigner\NovaVersion.xml</VersionFile>
+  </PropertyGroup>
+  <Import Project="$(VersionFile)" />
+  <UsingTask TaskName="RegexReplace" TaskFactory="CodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.v12.0.dll">
+    <ParameterGroup>
+      <Path ParameterType="System.String" Required="true" />
+      <Regex ParameterType="System.String" Required="true" />
+      <Replacement ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Reference Include="System.Core" />
+      <Using Namespace="System" />
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Text.RegularExpressions" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+            string content = File.ReadAllText(Path);
+            if (! System.Text.RegularExpressions.Regex.IsMatch(content, Regex)) {
+                Log.LogError("ERROR: file does not match pattern");
+            }
+            content = System.Text.RegularExpressions.Regex.Replace(content, Regex, Replacement);
+            File.WriteAllText(Path, content);
+            return !Log.HasLoggedErrors;
+]]></Code>
+    </Task>
+  </UsingTask>
+  <Target Name="BeforeCompile" Condition="Exists('$(BUILD_SOURCESDIRECTORY)\NovaVersion.txt')">
+    <Message Text="update assemblyinfo.cs with Nova version number" />
+    <PropertyGroup>
+      <VersionFromFile>$([System.IO.File]::ReadAllText("$(BUILD_SOURCESDIRECTORY)\NovaVersion.txt"))</VersionFromFile>
+    </PropertyGroup>
+    <PropertyGroup>
+      <VersionFromFileLength>$(VersionFromFile.Length)</VersionFromFileLength>
+    </PropertyGroup>
+    <PropertyGroup>
+      <NovaChangesetId>$(VersionFromFile.Substring(0, $([MSBuild]::Add($(VersionFromFileLength), -2))))</NovaChangesetId>
+    </PropertyGroup>
+    <PropertyGroup>
+      <NovaVersionNumber>$(MajorVersion).$(MinorVersion).$(NovaChangesetId)</NovaVersionNumber>
+    </PropertyGroup>
+    <Message Text="Nova Version is $(NovaVersionNumber) " />
+    <ItemGroup>
+      <FilesToUpdate Include="$(BUILD_REPOSITORY_LOCALPATH)\PlatformIntegration461\NovaHtmlPreparation\Properties\AssemblyInfo.cs">
+        <Regex>(?&lt;=\[assembly:\s*Assembly?Version\(["'])(\d+\.){2,3}\d+(?=["']\)\])</Regex>
+        <Replacement>$(NovaVersionNumber)</Replacement>
+      </FilesToUpdate>
+      <FilesToUpdate Include="$(BUILD_REPOSITORY_LOCALPATH)\PlatformIntegration461\NovaHtmlPreparation\Properties\AssemblyInfo.cs">
+        <Regex>(?&lt;=\[assembly:\s*AssemblyFileVersion\(["'])(\d+\.){2,3}\d+(?=["']\)\])</Regex>
+        <Replacement>$(NovaVersionNumber)</Replacement>
+      </FilesToUpdate>
+    </ItemGroup>
+    <Exec Command="attrib -r %(FilesToUpdate.Identity)" />
+    <Message Text="Updating version in %(FilesToUpdate.Identity)" />
+    <RegexReplace Path="%(FilesToUpdate.Identity)" Regex="%(Regex)" Replacement="%(Replacement)" />
+  </Target>
+</Project>

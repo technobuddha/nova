@@ -1,0 +1,261 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.Default.props" Condition="Exists('$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.Default.props')" />
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props" Condition="Exists('..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{4ABAC317-3A7E-4B64-B0B5-538BA62A214A}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>TypeScript_Ideas</RootNamespace>
+    <AssemblyName>TypeScript Ideas</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <TypeScriptToolsVersion>1.8</TypeScriptToolsVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <TypeScriptTarget>ES5</TypeScriptTarget>
+    <TypeScriptJSXEmit>None</TypeScriptJSXEmit>
+    <TypeScriptCompileOnSaveEnabled>True</TypeScriptCompileOnSaveEnabled>
+    <TypeScriptNoImplicitAny>False</TypeScriptNoImplicitAny>
+    <TypeScriptModuleKind />
+    <TypeScriptRemoveComments>False</TypeScriptRemoveComments>
+    <TypeScriptOutFile />
+    <TypeScriptOutDir />
+    <TypeScriptGeneratesDeclarations>False</TypeScriptGeneratesDeclarations>
+    <TypeScriptNoEmitOnError>True</TypeScriptNoEmitOnError>
+    <TypeScriptSourceMap>True</TypeScriptSourceMap>
+    <TypeScriptMapRoot />
+    <TypeScriptSourceRoot />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="packages.config" />
+    <Content Include="Script Load order.txt" />
+    <Content Include="ThirdParty\jquery-2.1.1\jquery-2.1.1.min.map" />
+    <Content Include="Scripts\Version Differences\Views\FieldViews\BooleanFieldView.less" />
+    <Content Include="tsconfig.json" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="ThirdParty\jquery-2.1.1\jquery-2.1.1.intellisense.js" />
+    <Content Include="ThirdParty\jquery-2.1.1\jquery-2.1.1.js" />
+    <Content Include="ThirdParty\jquery-2.1.1\jquery-2.1.1.min.js" />
+    <Content Include="ThirdParty\lodash-4.14.2\lodash.core.js" />
+    <Content Include="ThirdParty\lodash-4.14.2\lodash.core.min.js" />
+    <Content Include="ThirdParty\lodash-4.14.2\lodash.fp.js" />
+    <Content Include="ThirdParty\lodash-4.14.2\lodash.fp.min.js" />
+    <Content Include="ThirdParty\lodash-4.14.2\lodash.js" />
+    <Content Include="ThirdParty\lodash-4.14.2\lodash.min.js" />
+    <Content Include="ThirdParty\lodash-4.14.2\mapping.fp.js" />
+    <Content Include="ThirdParty\Technobuddha\technobuddha.js" />
+    <Content Include="ThirdParty\Technobuddha\technobuddha.min.js" />
+    <Content Include="UnitTests\Runner.js" />
+    <Content Include="UnitTests\Tests\ViewSOC\ViewSOCRunner.html" />
+    <Content Include="UnitTests\tsUnit\Tests\tsUnitExtensiosnRunner.html" />
+    <Content Include="UnitTests\tsUnit\tsUnit.css" />
+    <Content Include="Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="UnitTests\CSharp\DesignerCopier.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <TypeScriptCompile Include="Scripts\Version Differences\Declarations.ts" />
+    <TypeScriptCompile Include="Scripts\Version Differences\Views\FieldViews\BaseFieldView.ts" />
+    <TypeScriptCompile Include="Scripts\Version Differences\Views\FieldViews\BooleanFieldView.ts" />
+    <TypeScriptCompile Include="Scripts\Version Differences\Views\FieldViews\DateTimeFieldView.ts" />
+    <TypeScriptCompile Include="Scripts\Version Differences\Views\FieldViews\DoubleFieldView.ts" />
+    <TypeScriptCompile Include="Scripts\Version Differences\Views\FieldViews\EnumeratedTypeFieldView.ts" />
+    <TypeScriptCompile Include="Scripts\Version Differences\Views\FieldViews\FreeFormStringFieldView.ts" />
+    <TypeScriptCompile Include="Scripts\Version Differences\Views\FieldViews\IntegerFieldView.ts" />
+    <TypeScriptCompile Include="Scripts\Version Differences\Views\FieldViews\ListOfStringsFieldView.ts" />
+    <TypeScriptCompile Include="Scripts\Version Differences\Views\FieldViews\StringFieldView.ts" />
+    <TypeScriptCompile Include="Scripts\Version Differences\Views\PropertyViews\BasePropertyView.ts" />
+    <TypeScriptCompile Include="Scripts\Version Differences\Views\PropertyViews\OriginalVsRevisionPropertyView.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\Declarations.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\IClone.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\IdentityMatch.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\IIdentity.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\IIdentityFactory.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\IIdentityMapper.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\IList.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\IMemberResolver.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\IStack.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\IType.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\Member Metadata.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\Nodes\INode.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\Nodes\INodeContext.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\Nodes\INodeListSearch.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\Nodes\INodeWithChildren.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\Nodes\Rules\Business\IBusinessLogicRule.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\Nodes\Rules\Business\IEntityBusinessLogicRules.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\Nodes\Rules\Business\IPropertyBusinessLogicRules.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\Nodes\Rules\INotification.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\Nodes\Rules\IRule.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\Nodes\Rules\IRuleWithChildren.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\Nodes\Rules\Presentation\IEntityPresentationRules.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\Nodes\Rules\Presentation\IOptionsPresentationRule.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\Nodes\Rules\Presentation\IPresentationRule.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\Nodes\Rules\Presentation\IPresentationRuleWithChildren.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\Nodes\Rules\Presentation\IPropertyPresentationRules.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\Nodes\Views\IElementState.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\Nodes\Views\IEntityView.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\Nodes\Views\IFieldView.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\Nodes\Views\IModelView.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\Nodes\Views\IOptions.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\Nodes\Views\IPropertyView.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\Nodes\Views\ITemplate.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\Nodes\Views\ITemplateView.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\Nodes\Views\IView.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\Nodes\Views\TemplateResolver.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\Nodes\Views\ViewContext.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\Nodes\Views\ViewMapper.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\Nodes\Views\ViewWithChildren.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\Property Matchers.ts" />
+    <TypeScriptCompile Include="Scripts\viewSOC\TypeManager.ts" />
+    <TypeScriptCompile Include="Types\eliza.d.ts" />
+    <TypeScriptCompile Include="Types\lodash\lodash-missing.d.ts" />
+    <TypeScriptCompile Include="Types\lodash\lodash.d.ts" />
+    <TypeScriptCompile Include="Types\technobuddha\technobuddha.d.ts" />
+    <TypeScriptCompile Include="UnitTests\Data For Tests\Abstract Subclasses.ts" />
+    <TypeScriptCompile Include="UnitTests\Data For Tests\ForNodes.ts" />
+    <TypeScriptCompile Include="UnitTests\Data For Tests\ForTypeManagement.ts" />
+    <TypeScriptCompile Include="UnitTests\Mocks\MockAjax.ts" />
+    <TypeScriptCompile Include="UnitTests\Mocks\MockMemberResolver.ts" />
+    <TypeScriptCompile Include="UnitTests\Mocks\MockViews.ts" />
+    <TypeScriptCompile Include="UnitTests\Tests\ViewSOC\ClassInfoTests.ts" />
+    <TypeScriptCompile Include="UnitTests\Tests\ViewSOC\IdentityFactoriesTests.ts" />
+    <TypeScriptCompile Include="UnitTests\Tests\ViewSOC\IdentityFactoryTests.ts" />
+    <TypeScriptCompile Include="UnitTests\Tests\ViewSOC\IdentityMapperTests.ts" />
+    <TypeScriptCompile Include="UnitTests\Tests\ViewSOC\IdentityMatchTests.ts" />
+    <TypeScriptCompile Include="UnitTests\Tests\ViewSOC\InterfaceInfoTests.ts" />
+    <TypeScriptCompile Include="UnitTests\Tests\ViewSOC\ListTests.ts" />
+    <TypeScriptCompile Include="UnitTests\Tests\ViewSOC\Nodes\NodeContextTests.ts" />
+    <TypeScriptCompile Include="UnitTests\Tests\ViewSOC\Nodes\NodeTests.ts" />
+    <TypeScriptCompile Include="UnitTests\Tests\ViewSOC\Nodes\NodeWithChildrenTests.ts" />
+    <TypeScriptCompile Include="UnitTests\Tests\ViewSOC\Nodes\Rules\Business\EntityBusinessLogicRulesTests.ts" />
+    <TypeScriptCompile Include="UnitTests\Tests\ViewSOC\Nodes\Rules\Business\PropertyBusinessLogicRulesTests.ts" />
+    <TypeScriptCompile Include="UnitTests\Tests\ViewSOC\Nodes\Rules\Presentation\OptionsPresentationRuleTests.ts" />
+    <TypeScriptCompile Include="UnitTests\Tests\ViewSOC\Nodes\Views\EntityViewTests.ts" />
+    <TypeScriptCompile Include="UnitTests\Tests\ViewSOC\Nodes\Views\PropertyViewTests.ts" />
+    <TypeScriptCompile Include="UnitTests\Tests\ViewSOC\Nodes\Views\TemplateResolverTests.ts" />
+    <TypeScriptCompile Include="UnitTests\Tests\ViewSOC\Nodes\Views\TemplateViewTests.ts" />
+    <TypeScriptCompile Include="UnitTests\Tests\ViewSOC\Nodes\Views\ViewContextTests.ts" />
+    <TypeScriptCompile Include="UnitTests\Tests\ViewSOC\PrimitiveInfoTests.ts" />
+    <TypeScriptCompile Include="UnitTests\Tests\ViewSOC\PropertyInfoTests.ts" />
+    <TypeScriptCompile Include="UnitTests\Tests\ViewSOC\Runner.ts" />
+    <TypeScriptCompile Include="UnitTests\Tests\ViewSOC\StackTests.ts" />
+    <TypeScriptCompile Include="UnitTests\Tests\ViewSOC\TypeManagerTests.ts" />
+    <TypeScriptCompile Include="UnitTests\tsUnit\Tests\ExtensionTests.ts" />
+    <TypeScriptCompile Include="UnitTests\tsUnit\Tests\Runner.ts" />
+    <TypeScriptCompile Include="UnitTests\tsUnit\tsUnitExtensions.ts" />
+    <TypeScriptCompile Include="UnitTests\tsUnit\tsUnit_ES6_Custom.ts" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{4A0DDDB5-7A95-4FBF-97CC-616D07737A77}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Types\jquery\" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.targets" Condition="Exists('$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.targets')" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>61807</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:61807/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

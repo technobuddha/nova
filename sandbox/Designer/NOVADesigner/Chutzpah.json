@@ -1,0 +1,23 @@
+﻿{
+	/* Unit tests files should NOT be placed into this application */
+	/* This file is intended to block Chutzpah from including any of them */
+	"Compile": {
+		"Mode": "External",
+		"Extensions": [ ".ts" ],
+		"ExtensionsWithNoOutput": [ ".d.ts" ]
+	},
+
+	"EnableCodeCoverage": "false",
+
+	"CodeCoverageExcludes": ["*.*"],
+
+	"Tests": [
+
+		{
+			"Path": "C:\\Engineering\\CloudX\\InteractionDesignerUI\\InteractionDesignerUI\\",
+			"Excludes": [ "*.*" ]
+		}
+
+	]
+
+}

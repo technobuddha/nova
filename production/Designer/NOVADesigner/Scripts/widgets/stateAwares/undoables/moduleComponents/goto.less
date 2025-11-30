@@ -1,0 +1,152 @@
+@import (reference) "../../../../theme.less";
+
+.modulePane
+{
+	.componentAssembly
+	{
+		.moduleComponent[type=goto]
+		{
+			> .border
+			{
+				> .content
+				{
+					.flex-container(row);
+					cursor: pointer;
+					color: #DD8800;
+
+					> [name=reference]
+					{
+						.flex-item();
+						margin: 0;
+						cursor: text;
+					}
+				}
+			}
+		}
+	}
+
+	&:not([type=flowModule])
+	{
+		.componentAssembly
+		{
+			.moduleComponent[type=goto]
+			{
+				> .border
+				{
+					> .content
+					{
+						background-color: @note-goto-background;
+						min-height: 36px;
+
+						> [name=reference]
+						{
+							margin: 10px 0 10px 24px;
+						}
+
+						&:before
+						{
+							position: absolute;
+							left: -4px;
+							top: 10px;
+							padding: 1px 0 5px 0;
+							border-radius: 3px;
+							width: 34px;
+							height: 11px;
+							font: normal normal bold 9px @fontFamily-note-tag;
+							transform: rotate(-90deg);
+							text-align: center;
+//							color: @note-tag-color;
+							color: #DD8800;
+							background-color: @note-tag-background;
+							content: "GOTO";
+						}
+					}
+				}
+
+				&.hover,
+				&.editor-open
+				{
+					> .border
+					{
+						> .content
+						{
+							&:before
+							{
+								background-color: @widget-content-background;
+								color: #DD8800;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	&[type=flowModule]
+	{
+		.componentAssembly
+		{
+			&:not(.flowchart)
+			{
+				.moduleComponent[type=goto]
+				{
+					> .border
+					{
+						> .content
+						{
+							> [name=reference]
+							{
+								.understate();
+							}
+
+							&:before
+							{
+								content: "GOTO";
+								margin: 1px 2px 0 4px;
+								font: normal normal bold 12px @fontFamily-editor;
+								.understate(uppercase);
+							}
+						}
+					}
+/*
+					&.hover,
+					&.editor-open
+					{
+						> .border
+						{
+							> .content
+							{
+								&:before
+								{
+									color: #DD8800;
+								}
+							}
+						}
+					}
+*/
+				}
+			}
+
+			&.flowchart
+			{
+				.moduleComponent[type=goto]
+				{
+					> .border
+					{
+						> .content
+						{
+							background-color: @flowchart-goto-background;
+							min-height: 36px;
+
+							> [name=reference]
+							{
+								margin: auto;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+

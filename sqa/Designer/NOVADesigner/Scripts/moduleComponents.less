@@ -1,0 +1,55 @@
+﻿@import (reference) "theme.less";
+.input > .inputEditor[name=functionName]
+{
+
+}
+.input > .inputEditor[name=scriptDescription]
+{
+
+	/* these target a textarea. Right now its an input type=text
+	width: 90%;
+	height: 2.5em;*/
+}
+
+.questionNotification
+{
+	display: none;
+}
+
+.questionNotification.active
+{
+	position: absolute;
+	bottom: 50px;
+	left: 20%;
+	z-index: 1000;
+	display: block;
+	border: 3px outset #ffd800 !important;
+	background-color: #f5f8a6 !important;
+	width: 400px;
+	min-height: 1.2em;
+	.animation-name(animateQuestionNotification);
+	.animation-duration(2s);
+	.animation-delay(2s);
+
+}
+
+.questionNotificationText
+{
+	font-size: 8pt;
+}
+
+@-moz-keyframes animateQuestionNotification
+{
+	from { opacity : 1.0;}
+	to { opacity: 0.1;}
+}
+@-webkit-keyframes animateQuestionNotification
+{
+	from { opacity : 1.0;}
+	to { opacity: 0.1;}
+}
+@keyframes animateQuestionNotification
+{
+	from { opacity : 1.0;}
+	to { opacity: 0.2;}
+}

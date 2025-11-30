@@ -1,0 +1,156 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{892D2674-1B98-4B50-A02E-837D51346C42}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>NovaVersioning</RootNamespace>
+    <AssemblyName>NovaVersioning</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug with Login|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Debug with Login\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'SQA|AnyCPU'">
+    <OutputPath>bin\SQA\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Libs\EcmaScript.NET.dll" />
+    <Content Include="Libs\Eliza.CloudX.MSBuildTasks.AssemblyInfoHelper.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Libs\Eliza.CloudX.MSBuildTasks.TF.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Libs\FindLatestTeamProjectChangesetId.dll" />
+    <Content Include="Libs\MSBuild.Community.Tasks.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Libs\Yahoo.Yui.Compressor.Build.MsBuild.dll" />
+    <Content Include="Libs\Yahoo.Yui.Compressor.dll" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <!-- Eliza.MSBuildTargets -->
+  <!-- Copyright 2016 Eliza Corporation -->
+  <UsingTask TaskName="JavaScriptCompressorTask" AssemblyFile="Libs/Yahoo.Yui.Compressor.Build.MsBuild.dll" />
+  <UsingTask TaskName="TfsClient" AssemblyFile="Libs\MSBuild.Community.Tasks.dll" />
+  <UsingTask TaskName="AssemblyInfoHelper" AssemblyFile="Libs\Eliza.CloudX.MSBuildTasks.AssemblyInfoHelper.dll" />
+  <UsingTask TaskName="FindLatestTeamProjectChangesetId" AssemblyFile="Libs\FindLatestTeamProjectChangesetId.dll" />
+  <UsingTask TaskName="TF" AssemblyFile="Libs\Eliza.CloudX.MSBuildTasks.TF.dll" />
+  <!--
+Run this script for every build in CI tool before building the main solution
+If you build in TFS, simply add script as the first item in a list of projects under Process tab > Build > Projects
+-->
+  <PropertyGroup>
+    <VersionFile>..\..\Designer\NOVADesigner\NovaVersion.xml</VersionFile>
+  </PropertyGroup>
+  <Import Project="$(VersionFile)" />
+  <Target Name="LabelSources" Condition="Exists('$(BUILD_SOURCESDIRECTORY)\NovaVersion.txt')">
+    <Message Text="Label sources with Nova version number" />
+    <PropertyGroup>
+      <VersionFromFile>$([System.IO.File]::ReadAllText("$(BUILD_SOURCESDIRECTORY)\NovaVersion.txt"))</VersionFromFile>
+    </PropertyGroup>
+    <PropertyGroup>
+      <VersionFromFileLength>$(VersionFromFile.Length)</VersionFromFileLength>
+    </PropertyGroup>
+    <PropertyGroup>
+      <NovaChangesetId>$(VersionFromFile.Substring(0, $([MSBuild]::Add($(VersionFromFileLength), -2))))</NovaChangesetId>
+    </PropertyGroup>
+    <PropertyGroup>
+      <NovaVersionNumber>$(MajorVersion).$(MinorVersion).$(NovaChangesetId)</NovaVersionNumber>
+    </PropertyGroup>
+    <Message Text="Nova Version is $(NovaVersionNumber) " />
+    <TfsClient Command="label $(NovaVersionNumber)@$(NovaEnv) $(NovaEnv) /comment:%22Auto build of $(NovaEnv.Substring(2))%22 /recursive">
+      <Output TaskParameter="Changeset" PropertyName="Changeset">
+      </Output>
+    </TfsClient>
+    <Message Text="Version.txt: $(BUILD_SOURCESDIRECTORY)\Designer\NOVADesigner\NovaVersion.html" />
+    <Error Text="ERROR: env var BUILD_SOURCESDIRECTORY is not set, see http://msdn.microsoft.com/en-us/library/hh850448.aspx" Condition="'$(BUILD_SOURCESDIRECTORY)' == ''" />
+    <WriteLinesToFile File="$(BUILD_SOURCESDIRECTORY)\Designer\NOVADesigner\NovaVersion.html" Lines="&lt;HTML&gt;&lt;head/&gt;&lt;body&gt;Version: $(NovaVersionNumber) &lt;/body&gt;&lt;/HEAD&gt;" Overwrite="true" Encoding="Unicode" />
+  </Target>
+  <!--
+		****************************************************************************************************************************************
+		******  Please refer to the official documentation for the full list of options: http://yuicompressor.codeplex.com/documentation  ******
+		****************************************************************************************************************************************
+	-->
+  <Target Name="BundleMinify2" DependsOnTargets="CompileTypeScript" BeforeTargets="AssignTargetPaths" Condition="'$(BuildingProject)' != 'false'">
+    <BundlerMinifier.BundlerBuildTask FileName="$(MSBuildProjectDirectory)\..\..\Designer\NOVADesigner\bundleconfig.json" />
+  </Target>
+  <PropertyGroup>
+    <BuildDependsOn>
+      BundleMinify2;
+      $(BuildDependsOn)
+    </BuildDependsOn>
+    <_BundlerMinifierTaskAssembly Condition="'$(MSBuildRuntimeType)' == 'Core'">..\..\Packages\BuildBundlerMinifier.2.4.337\tools\netstandard1.3\BundlerMinifier.dll</_BundlerMinifierTaskAssembly>
+    <_BundlerMinifierTaskAssembly Condition="'$(MSBuildRuntimeType)' != 'Core'">..\..\Packages\BuildBundlerMinifier.2.4.337\tools\net46\BundlerMinifier.dll</_BundlerMinifierTaskAssembly>
+  </PropertyGroup>
+  <UsingTask AssemblyFile="$(_BundlerMinifierTaskAssembly)" TaskName="BundlerMinifier.BundlerBuildTask" />
+  <UsingTask AssemblyFile="$(_BundlerMinifierTaskAssembly)" TaskName="BundlerMinifier.BundlerCleanTask" />
+  <Target Name="BundleMinify2" Condition="'$(RunBundleMinify)' != 'False'">
+    <BundlerMinifier.BundlerBuildTask FileName="$(MSBuildProjectDirectory)\..\..\Designer\NOVADesigner\bundleconfig.json" />
+  </Target>
+  <Target Name="BundleMinifyClean" AfterTargets="CoreClean" Condition="'$(RunBundleMinify)' != 'False'">
+    <BundlerMinifier.BundlerCleanTask FileName="$(MSBuildProjectDirectory)\..\..\Designer\NOVADesigner\bundleconfig.json" />
+  </Target>
+  <Target Name="Build">
+    <CallTarget Targets="LabelSources" />
+    <CallTarget Targets="BundleMinify2" />
+  </Target>
+</Project>

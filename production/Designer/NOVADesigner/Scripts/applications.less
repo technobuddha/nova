@@ -1,0 +1,55 @@
+﻿@import (reference) "theme.less";
+
+.editDefinition
+{
+	p
+	{
+		margin: 0;
+	}
+}
+
+.definitions
+{
+	tr[errorID]
+	{
+		color: red;
+	}
+
+	td.summary
+	{
+		p
+		{
+			width: 400px; .text-overflow(ellipsis); overflow: hidden; white-space: nowrap
+		}
+	}
+}
+
+.application
+{
+	.promptList
+	{
+		line-height: 1.6; position: relative;
+		background-color: transparent; border: 1px solid #333333;
+	}
+
+	&[type=smsApplication]
+	{
+		.promptList
+		{
+			margin-right: 26px;
+
+			&:after
+			{
+				display: block; position: absolute; top: 2px; right: -26px; width: 24px; height: 13px;
+				text-align: center; background-color: #34b6ba;
+				font: bold 10px airial,helvetica,sans-serif; color: #FFFFFF;
+				content: attr(characterCount);
+			}
+
+			&[characterLimit=exceeded]:after
+			{
+				background-color: #e74747;
+			}
+		}
+	}
+}

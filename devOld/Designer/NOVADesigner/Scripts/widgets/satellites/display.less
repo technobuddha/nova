@@ -1,0 +1,47 @@
+﻿@import (reference) "../../theme.less";
+
+.display
+{
+	.flex-item();
+	.flex-container(column);
+	border: 1px solid silver;
+
+	> .header
+	{
+		.flex-item(@shrink: 0);
+		.flex-container(row);
+		height: 20px;
+		font: normal normal bold 14px @fontFamily-title;
+
+		> .icon
+		{
+			.flex-item();
+			width: 20px;
+			height: 20px;
+			padding: 2px;
+
+			> img
+			{
+				width: 16px;
+				height: 16px;
+			}
+		}
+
+		> .title
+		{
+			.flex-item();
+			padding: 4px 0 0 4px;
+		}
+
+		> .controls
+		{
+			.flex-item(@grow: 1);
+			.flex-container(row; @justify-content: flex-end);
+
+			.ui-icon
+			{
+				margin: 3px 2px;
+			}
+		}
+	}
+}

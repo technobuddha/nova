@@ -1,0 +1,169 @@
+{
+	"rules":
+	{
+		"member-access":
+		[
+			true,
+			"check-accessor",
+			"check-constructor"
+		],
+		//member-ordering
+		"no-any": false,
+		"no-inferrable-types": false,
+		"no-internal-module": false,
+		"no-namespace": false,
+		"no-reference": false,
+		"no-var-requires": true,
+		"typedef":
+		[
+			true,
+			"call-signature",
+			"parameter",
+			"arrow-parameter",
+			"property-declaration",
+			"variable-declaration",
+			"member-variable-declaration"
+		],
+		"typedef-whitespace":
+		[
+			true,
+			{
+				"call-signature": "nospace",
+				"index-signature": "nospace",
+				"parameter": "nospace",
+				"property-declaration": "nospace",
+				"variable-declaration": "nospace"
+			},
+			{
+				"call-signature": "space",
+				"index-signature": "space",
+				"parameter": "space",
+				"property-declaration": "space",
+				"variable-declaration": "space"
+			}
+		],
+
+		"ban": false,
+		"curly": false,
+		"forin": false,
+		"label-position": true,
+		"label-undefined": true,
+		"no-arg": true,
+		"no-bitwise": false,
+		"no-conditional-assignment": false,
+		"no-console": true,
+		"no-construct": true,
+		"no-debugger": true,
+		"no-duplicate-keys": true,
+		"no-duplicate-variable": true,
+		"no-empty": true,
+		"no-eval": true,
+		"no-invalid-this": true,
+		"no-null-keyword": false,
+		"no-shadowed-variable": true,
+		"no-string-literal": false,
+		"no-switch-case-fall-through": true,
+		"no-unreachable": true,
+		"no-unused-expression": true,
+		"no-unused-variable": true,
+		"no-use-before-declare": true,
+		"no-var-keyword": true,
+		"radix": false,
+		"switch-default": false,
+		"triple-equals": true,
+		"use-isnan": true,
+		"use-strict":
+		[
+			true,
+			"check-function"
+		],
+
+		"eofline": true,
+		"indent":
+		[
+			true,
+			"tabs"
+		],
+		"linebreak-style":
+		[
+			true,
+			"CRLF"
+		],
+		"max-line-length":
+		[
+			true,
+			180
+		],
+		"no-default-export": false,
+		"no-mergable-namespace": false,
+		"no-require-imports": false,
+		"no-trailing-whitespace": true,
+		"object-literal-sort-keys": false,
+		"trailing-comma":
+		[
+			true,
+			{
+				"multiline": "never",
+				"singleline": "always"
+			}
+		],
+
+		"align":
+		[
+			true,
+			"parameters",
+			"arguments",
+			"statements"
+		],
+		"class-name": true,
+		"comment-format":
+		[
+			false
+		],
+		"interface-name":
+		[
+			true,
+			"always-prefix"
+		],
+		"jsdoc-format": true,
+		"new-parens": true,
+		"no-angle-bracket-type-assertion": false,
+		"no-consecutive-blank-lines": true,
+		"no-constructor-vars": false,
+		"one-line":
+		[
+			false,
+			"check-catch",
+			"check-finally",
+			"check-else",
+			"check-open-brace",
+			"check-whitespace"
+		],
+		"one-variable-per-declaration": true,
+		"quotemark":
+		[
+			true,
+			"single",
+			"avoid-escape"
+		],
+		"semicolon":
+		[
+			true,
+			"always"
+		],
+		"variable-name":
+		[
+			true,
+			"ban-keywords",
+			"check-format",
+			"allow-leading-underscore"
+		],
+		"whitespace":
+		[
+			true,
+			"check-decl",
+			"check-operator",
+			"check-type"
+		]
+	}
+}

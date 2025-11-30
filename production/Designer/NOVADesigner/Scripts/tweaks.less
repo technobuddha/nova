@@ -1,0 +1,39 @@
+﻿@import (reference) "theme.less";
+
+.ui-resizable
+{
+	position: absolute;
+
+	.ui-resizable-handle
+	{
+		&.ui-resizable-n,
+		&.ui-resizable-s
+		{
+			background: #cccccc url(/Images/Borders/resizable-ns.png) repeat-x;
+		}
+
+		&.ui-resizable-e,
+		&.ui-resizable-w
+		{
+			background: #cccccc url(/Images/Borders/resizable-ew.png) repeat-y;
+		}
+
+	}
+}
+
+.ui-jqgrid
+{
+	.ui-jqgrid-htable
+	{
+		th
+		{
+			.user-select(none);
+		}
+	}
+}
+
+.ui-datepicker,
+.ui-timepicker-container
+{
+	font: normal normal normal 10px @fontFamily-title;
+}

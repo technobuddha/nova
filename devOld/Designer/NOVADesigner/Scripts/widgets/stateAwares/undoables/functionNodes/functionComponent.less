@@ -1,0 +1,42 @@
+﻿@import (reference) "../../../../theme.less";
+
+.functionComponent
+{
+	padding: 6px 20px 6px 6px;
+	border-radius: 20px;
+
+	> .close
+	{
+		position: absolute;
+		top: 3px;
+		right: 3px;
+		font: 14px bold @fontFamily-title;
+		line-height: 14px;
+		padding: 0px 0px 2px 0px;
+		background: transparent;
+		color: @widget-content-color;
+		cursor: pointer;
+		.user-select(none);
+	}
+
+	> [name=action],
+	> [name=argument],
+	> .before,
+	> .after
+	{
+		margin-left: 4px;
+	}
+
+	> [name=argument]
+	{
+		min-width: 60px;
+		border: 1px solid @widget-content-border;
+
+		&[errorID]
+		{
+			color: @state-error-color;
+			background: @state-error-background;
+			border-color: @state-error-border;
+		}
+	}
+}

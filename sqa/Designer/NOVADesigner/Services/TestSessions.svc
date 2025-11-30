@@ -1,0 +1,1 @@
+﻿<%@ ServiceHost Language="C#" Debug="true" Service="Eliza.CloudX.InteractionDesignerUI.Services.TestSessions" CodeBehind="TestSessions.svc.cs" %>

@@ -1,0 +1,63 @@
+﻿@import (reference) "../../../theme.less";
+
+.sheet
+{
+	&.profileSheet
+	{
+		> .button-bar
+		{
+			.flex-item(@shrink: 0);
+			.flex-container(row, @justify-content: flex-end);
+			height: 26px;
+			border-bottom: 2px solid silver;
+
+			> .onoffSwitch,
+			> label
+			{
+				.flex-item(@grow: 0, @shrink: 0);
+			}
+
+			> .onoffSwitch
+			{
+				margin: 3px 2px;
+			}
+
+			> label
+			{
+				font: bold 14px @fontFamily-title;
+				color: @widget-content-border;
+				margin: 5px 2px;
+			}
+		}
+
+		> .contents
+		{
+			.flex-item(@grow: 1);
+			overflow-y: auto;
+			font: normal normal normal 12px @fontFamily-editor;
+			background: @widget-content-background url(/Images/Icons/64/DFEFFC/profile.png) no-repeat center center;
+
+			> .form
+			{
+				width: calc(~"100% - 4px");
+			}
+		}
+
+		.errorInRow /* intentionally different from '.error' which is used by the UIform.*/
+		{
+			input,select
+			{
+				background-color: @state-error-background;
+				border-color: @state-error-border;
+				width: calc(~"100%-25px") !important;
+			}
+			img
+			{
+				width: 16px;
+				height: 16px;
+				vertical-align:middle;
+				padding-left:4px;
+			}
+		}
+	}
+}

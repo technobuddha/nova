@@ -1,0 +1,105 @@
+﻿@import (reference) "../../../../theme.less";
+
+.componentAssembly
+{
+	> .scroller
+	{
+		.flex-container(row);
+		width: 100%;
+		overflow-y: auto;
+
+		> .gutter
+		{
+			.flex-item(@shrink: 0);
+			width: 20px;
+
+			//&.right
+			//{
+			//	display: none;
+			//}
+		}
+
+		> .lane
+		{
+			.flex-item(@grow: 1);
+			.flex-container(column);
+		}
+	}
+
+	.move
+	{
+		position: absolute; width: 100%; height: 100%; top: 0; left: 0;
+
+		>.overlay
+		{
+			position: absolute; width: 100%; height: 100%; top: 0; left: 0;
+			background: #000000; opacity: 0.05; z-index: 80;
+		}
+
+		>.control
+		{
+			position: absolute; width: 192px; height: 192px; bottom: 0; right: 0;
+			background-image: url(/Images/Move/move-background.png); z-index: 81;
+
+			>.left,
+			>.right,
+			>.up,
+			>.down
+			{
+				position: absolute; z-index: 82;
+			}
+
+			>.left,
+			>.right
+			{
+				width: 48px; height: 70px;
+			}
+
+			>.up,
+			>.down
+			{
+				width: 70px; height: 48px;
+			}
+
+			>.left
+			{
+				top:  61px; left:  14px; background-image: url(/Images/Move/move-left.png);
+
+				&.disabled
+				{
+					background-image: url(/Images/Move/move-left-disabled.png);
+				}
+			}
+
+			.right
+			{
+					top:  61px; left: 128px; background-image: url(/Images/Move/move-right.png);
+
+				&.disabled
+				{
+					background-image: url(/Images/Move/move-right-disabled.png);
+				}
+			}
+
+			>.up
+			{
+				top:  14px; left:  61px; background-image: url(/Images/Move/move-up.png);
+
+				&.disabled
+				{
+					background-image: url(/Images/Move/move-up-disabled.png);
+				}
+			}
+
+			>.down
+			{
+					top: 128px; left:  61px; background-image: url(/Images/Move/move-down.png);
+
+				&disabled
+				{
+					background-image: url(image//Images/Move-down-disabled.png);
+				}
+			}
+		}
+	}
+}

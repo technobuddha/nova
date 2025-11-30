@@ -1,0 +1,342 @@
+﻿@import (reference) "../../../theme.less";
+
+.sheet
+{
+	&.previewSheet
+	{
+		.contents
+		{
+			.flex-container(column);
+			width: 100%;
+			height: 100%;
+			position: relative;
+			background: @widget-content-background url(/Images/Icons/64/DFEFFC/puzzle.png) no-repeat center center;
+
+			> .status
+			{
+				.flex-item(@shrink: 0);
+				.flex-container(column);
+
+				> .mode
+				{
+					.flex-item(@shrink: 0);
+					.flex-container(row);
+
+					> .synthesized,
+					> .recorded
+					{
+						.flex-item();
+						width: 50%;
+						text-align: center;
+						font: normal normal normal 12px @fontFamily-title;
+					}
+				}
+
+				> .reason
+				{
+					.flex-item(@shrink: 0);
+					.flex-container(row);
+
+					> .undefined,
+					> .unmarked,
+					> .unbound,
+					> .spoken
+					{
+						.flex-item();
+						width: 25%;
+						text-align: center;
+						font: normal normal normal 10px @fontFamily-title;
+						height: 14px;
+					}
+				}
+			}
+
+			> .transcript
+			{
+				.flex-item(@grow: 1);
+				overflow-y: scroll;
+				background: @widget-content-background;
+
+				> .speech
+				{
+					margin: 2px 2px 12px 2px;
+					padding: 2px;
+					border-width: 4px;
+					border-style: solid;
+					border-radius: 10px;
+					position: relative;
+					font: normal normal normal 10px @fontFamily-editor;
+					width: calc(~"100% - 40px");
+					.user-select(none);
+					cursor: pointer;
+
+					&:after
+					{
+						width: 12px;
+						height: 12px;
+						border-color: @preview-statement-border;
+						border-width: 0 4px 4px 0;
+						border-style: solid;
+						background-color: @preview-statement-background;
+						position: absolute;
+						bottom: -11px;
+						left: 15px;
+						.transform(rotate(45deg));
+						content: " ";
+						.clip-path(polygon(0px 0px, 16px 0px, 16px 40px, -1px 11px, 11px 0px));
+					}
+
+					&.statement
+					{
+						border-color:  @preview-statement-border;
+						background-color: @preview-statement-background;
+
+						&:after
+						{
+							border-color:  @preview-statement-border;
+							background-color: @preview-statement-background;
+						}
+					}
+
+					&.question
+					{
+						border-color:  @preview-question-border;
+						background-color: @preview-question-background;
+
+						&:after
+						{
+							border-color:  @preview-question-border;
+							background-color: @preview-question-background;
+						}
+					}
+
+					&.pardonMe
+					{
+						border-color:  @preview-pardonMe-border;
+						background-color: @preview-pardonMe-background;
+
+						&:after
+						{
+							border-color:  @preview-pardonMe-border;
+							background-color: @preview-pardonMe-background;
+						}
+					}
+
+					> span
+					{
+						&[type]
+						{
+							font-weight: bold;
+						}
+
+						&[type=alternation]
+						{
+							color: @definition-color-alternation;
+						}
+
+						&[type=variable]
+						{
+							color: @definition-color-variable;
+						}
+
+						&[type=constant]
+						{
+							color: @definition-color-constant;
+						}
+
+						&[type=parameter]
+						{
+							color: @definition-color-parameter;
+						}
+
+						&[type=schedule]
+						{
+							color: @definition-color-schedule;
+						}
+
+						&[type=synthesized]
+						{
+							color: @definition-color-synthesized;
+						}
+
+						&[type=undefined]
+						{
+							color: @state-error-color;
+						}
+
+						&.active
+						{
+							background-color: yellow;
+						}
+					}
+				}
+
+				> .reply
+				{
+					margin: 2px 2px 12px 2px;
+					padding: 2px;
+					border: 4px solid @preview-reply-background;
+					border-radius: 10px;
+					position: relative;
+					background-color: @preview-reply-background;
+					font: normal normal normal 10px @fontFamily-editor;
+					width: calc(~"100% - 120px");
+					margin-left: 100px;
+					.user-select(none);
+					cursor: pointer;
+
+
+					&:after
+					{
+						width: 12px;
+						height: 12px;
+						border-color: @preview-reply-background;
+						border-width: 0 4px 4px 0;
+						border-style: solid;
+						background-color: @preview-reply-background;
+						position: absolute;
+						bottom: -11px;
+						right: 15px;
+						.transform(rotate(45deg));
+						content: " ";
+						.clip-path(polygon(0px 0px, 16px 0px, 16px 40px, -1px 11px, 11px 0px));
+					}
+
+					select
+					{
+						//font-size: smaller;
+					}
+				}
+
+				> .action
+				{
+					margin: 2px auto;
+					padding: 2px;
+					border: 4px solid @preview-action-border;
+					position: relative;
+					background-color: @preview-action-background;
+					font: normal normal normal 9px @fontFamily-editor;
+					width: 90%;
+					text-align: center;
+					cursor: pointer;
+					.user-select(none);
+				}
+
+				> .message
+				{
+					margin: 2px auto;
+					padding: 2px;
+					border: 4px solid @preview-message-border;
+					border-radius: 20px;
+					position: relative;
+					background-color: @preview-message-background;
+					font: bold 9px @fontFamily-editor;
+					color: #FFFFFF;
+					width: 90%;
+					text-align: center;
+					.user-select(none);
+				}
+			}
+
+			> .control-bar
+			{
+				.flex-item(@shrink: 0);
+				.flex-container(@justify-content: center);
+				height: 32px;
+				position: relative;
+
+				>.power
+				{
+					position: absolute;
+					top: 4px;
+					left: 4px;
+					width: 24px;
+					height: 24px;
+					background-image: url(/Images/Icons/24/FFFFFF/power.png);
+				}
+
+				> .control
+				{
+					.flex-item();
+					width: 16px;
+					height: 16px;
+					margin: 8px 4px;
+					background-size: 16px;
+					background-repeat: no-repeat;
+					cursor: pointer;
+
+
+					&.rewind
+					{
+						background-image: url(/Images/Icons/16/FFFFFF/rewind.png);
+					}
+
+					&.step-backward
+					{
+						background-image: url(/Images/Icons/16/FFFFFF/step-backward.png);
+					}
+
+					&.step-forward
+					{
+						background-image: url(/Images/Icons/16/FFFFFF/step-forward.png);
+					}
+
+					&.fast-forward
+					{
+						background-image: url(/Images/Icons/16/FFFFFF/fast-forward.png);
+					}
+				}
+
+				> .playback
+				{
+					.flex-item();
+					width: 24px;
+					height: 24px;
+					margin: 4px;
+					background-size: 24px;
+					background-repeat: no-repeat;
+					cursor: pointer;
+
+					&.play,
+					&.fast
+					{
+						background-image: url(/Images/Icons/24/FFFFFF/pause.png);
+					}
+
+					&.pause,
+					&.step
+					{
+						background-image: url(/Images/Icons/24/FFFFFF/play.png);
+					}
+
+					&.stop
+					{
+						background-image: url(/Images/Icons/24/FFFFFF/stop.png);
+					}
+				}
+			}
+		}
+	}
+}
+
+.componentAssembly
+{
+	.moduleComponent
+	{
+		.paragraph,
+		.promptList,
+		.dropdown,
+		.inputEditor,
+		.definition,
+		.combobox,
+		.semantics,
+		.list li
+		{
+			&.speaking
+			{
+				border: 1px solid yellow;
+				background-color: yellow;
+			}
+		}
+	}
+}

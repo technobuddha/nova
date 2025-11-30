@@ -1,0 +1,187 @@
+﻿@import (reference) "../theme.less";
+.imagePicker
+{
+	width:100%;
+	.searchContainer
+	{
+		margin-bottom:10px;
+		.flex-container();
+		[name=customerID]
+		{
+			.flex-item(@shrink: 0);
+			min-width:150px;
+			margin-right:5px;
+		}
+		.input
+		{
+			.flex-item(@grow: 2, @shrink:0);
+			margin-right:5px;
+			max-width:600px;
+			min-width:200px;
+			border: 1px solid @widget-content-border;
+		}
+		.cssPicker
+		{
+			.flex-item();
+			width:20px;
+		}
+	}
+
+	.galleryContainer
+	{
+		.gallery
+		{
+			.flex-container(row; @wrap: wrap; @align-items: flex-start);
+			overflow-y:scroll;
+			min-height:300px;
+			height:480px;	// 630px works well for 3 rows, but laptop monitors don't fit it well
+			max-height:630px;
+			border: 1px solid @widget-content-border;
+			padding: 5px;
+			.imageContainer
+			{
+				.flex-item(@shrink: 0);
+				.flex-container(row);
+				display:inline-block;
+				width: auto;
+				height: auto;
+				.image
+				{
+					text-align:center;
+					width:210px;
+					.small
+					{
+						width:110px;
+
+					}
+					.large
+					{
+						width:510px;
+					}
+
+					img
+					{
+						border: 4px solid @widget-content-border;
+						margin: 2px;
+
+						&:hover
+						{
+							border-color: @state-hover-border;
+						}
+						&.selected
+						{
+							border-color: @state-highlight-border !important;
+						}
+					}
+				}
+				.infoContainer
+				{
+					font: normal 9px @fontFamily-title;
+					padding-top:2px;
+					padding-bottom:5px;
+					text-align:center;
+					.row
+					{
+						
+					}
+				}
+			}
+
+		}
+		.pagerContainer
+		{
+			margin-bottom:5px;
+		}
+	}
+	.selectionInfoContainer
+	{
+		padding: 5px;
+		border: 1px solid @state-highlight-border;
+		height:32px;
+		.flex-container();
+		img
+		{
+			.flex-item();
+			margin-right:15px;
+		}
+		.details
+		{
+			.flex-item();
+			font: normal 10px @fontFamily-title;
+			span
+			{
+				padding-right:15px;
+				text-wrap:avoid;
+			}
+		}
+	}
+	.colors, &.colors
+	{
+// these must map to the color values in the Image.color field. Values are integers, not colors.
+		.none
+		{
+			background-image: -webkit-gradient( linear, left top, right top, color-stop(0, #f22), color-stop(0.5, #2f2), color-stop(1, #22f) )!important;
+			background-image: gradient( linear, left top, right top, color-stop(0, #f22), color-stop(0.5, #2f2), color-stop(1, #22f) )!important;
+		}
+
+		.red	// color value=0
+		{
+			background-color: rgb(204,   0,   0)!important;
+		}
+
+		.orange	// color value=1
+		{
+			background-color: rgb(251, 148,  11)!important;
+		}
+
+		.yellow	// color value=2
+		{
+			background-color: rgb(255, 255,   0)!important;
+		}
+
+		.green	// color value=3
+		{
+			background-color: rgb(  0, 204,   0)!important;
+		}
+
+		.teal	// color value=4
+		{
+			background-color: rgb( 60, 192, 198)!important;
+		}
+
+		.blue	// color value=5
+		{
+			background-color: rgb(  0,   0, 255)!important;
+		}
+
+		.purple	// color value=6
+		{
+			background-color: rgb(118,  44, 167)!important;
+		}
+
+		.fuschia	// color value=7
+		{
+			background-color: rgb(255, 155, 191)!important;
+		}
+
+		.white	// color value=8
+		{
+			background-color: rgb(255, 255, 255)!important;
+		}
+
+		.gray	// color value=9
+		{
+			background-color: rgb(153, 153, 153)!important;
+		}
+
+		.black	// color value=10
+		{
+			background-color: rgb(  0,   0,   0)!important;
+		}
+
+		.brown	// color value=11
+		{
+			background-color: rgb(124,  84,  24)!important;
+		}
+	}
+}

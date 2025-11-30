@@ -1,0 +1,243 @@
+﻿@import (reference) "theme.less";
+@import (reference) "ui.less";
+
+/* This serves as a template for creating themes.
+  It establishes titlebars, buttons, and menus
+  Assign the class name to the outer container of anything that needs a theme.
+  For ApplicationPage, set it the option 'theme'.
+  PopupMenus are a special case since they do not reside inside of the outercontainer.
+  So for any popup Menu, set the theme name in .popupMenu({ theme: 'GreyTheme' })
+*/
+
+@grey-theme-primary-color:					#dddddd;
+@grey-theme-primary-border-color:			#222222;
+@grey-theme-contrast-color:					#333333;
+@grey-theme-contrast-border-color:			#dddddd;
+@grey-theme-highlight-color:				#fBfBfB;
+@grey-theme-secondary-color:				#eeeeee;
+@grey-theme-secondary-border-color:			#BBBBBB;
+@grey-theme-header-background:				@grey-theme-primary-border-color url("../Images/Background/ui-bg_gloss-wave_85_almostblack_500x100.png") 50% 50% repeat-x;
+@grey-theme-header-border:					1px solid @grey-theme-primary-border-color;
+@grey-theme-header-color:					@grey-theme-primary-color;
+@grey-theme-button-background:				@grey-theme-secondary-border-color url("../Images/Background/ui-bg_gloss-wave_85_grey_500x100.png") 50% 50% repeat-x;
+@grey-theme-button-border:					1px solid @grey-theme-secondary-border-color;
+@grey-theme-button-color:					@grey-theme-secondary-color;
+@grey-theme-button2-background:				@grey-theme-primary-border-color url("../Images/Background/ui-bg_gloss-wave_85_almostblack_500x100.png") 50% 50% repeat-x;
+@grey-theme-button2-border:					1px solid @grey-theme-primary-border-color;
+@grey-theme-button2-color:					@grey-theme-primary-color;
+@grey-theme-tab-inactive-background:		@grey-theme-primary-border-color url("../Images/Background/ui-bg_gloss-wave_85_grey_500x100.png") 50% 50% repeat-x;
+@grey-theme-tab-inactive-border:			1px solid @grey-theme-primary-border-color;
+@grey-theme-tab-inactive-color:				@grey-theme-primary-color;
+@grey-theme-tab-active-background:			@grey-theme-primary-border-color url("../Images/Background/ui-bg_gloss-wave_85_ltgrey_500x100.png") 50% 50% repeat-x;
+@grey-theme-tab-active-border:				1px solid @grey-theme-primary-border-color;
+@grey-theme-tab-active-color:				@grey-theme-contrast-color;
+@grey-theme-menu-background:				@grey-theme-contrast-border-color url("../Images/Background/ui-bg_gloss-wave_85_ltgrey_500x100.png") 50% 50% repeat-x;
+@grey-theme-menu-border:					1px solid @grey-theme-contrast-border-color;
+@grey-theme-menu-color:						@grey-theme-contrast-color;
+@grey-theme-menu-highlight-background:		@grey-theme-primary-border-color url("../Images/Background/ui-bg_gloss-wave_85_dkgrey_500x100.png") 50% 50% repeat-x;
+@grey-theme-menu-highlight-border:			1px solid @grey-theme-primary-border-color;
+@grey-theme-menu-highlight-color:			@grey-theme-primary-color;
+@grey-theme-iconsprites-active:				url("../ThirdParty/jquery-ui-1.11.4.custom/images/ui-icons_ltgrey_256x240.png");
+@grey-theme-iconsprites-inactive:			url("../ThirdParty/jquery-ui-1.11.4.custom/images/ui-icons_dkgrey_256x240.png");
+@grey-theme-sheet-iconsprites-active:		url("../ThirdParty/jquery-ui-1.11.4.custom/images/ui-icons_dkgrey_256x240.png");
+@grey-theme-sheet-iconsprites-inactive:		url("../ThirdParty/jquery-ui-1.11.4.custom/images/ui-icons_ltgrey_256x240.png");
+@grey-theme-strip-background:				@grey-theme-contrast-border-color url("../Images/Background/ui-bg_gradient_ltblue_500x100.png") 50% 50% repeat-x;
+@grey-theme-strip-border:					1px solid @grey-theme-secondary-border-color;
+@grey-theme-strip-color:					@grey-theme-contrast-color;
+@grey-theme-toolbar-background:				@grey-theme-contrast-border-color url("../Images/Background/ui-bg_gradient_ultraltblue_500x100.png") 50% 50% repeat-x;
+@grey-theme-toolbar-border:					1px solid @grey-theme-secondary-border-color;
+@grey-theme-toolbar-color:					@grey-theme-contrast-color;
+
+
+
+// Currently this class does not cover styles within the assembly sheets
+.GreyTheme
+{
+	&>.ui-widget-header
+	{
+		border: @grey-theme-header-border;
+		background: @grey-theme-header-background;
+		color: @grey-theme-header-color;
+	}
+	.ui-tabs-nav
+	{
+		border: @grey-theme-header-border;
+		background: @grey-theme-header-background;
+		color: @grey-theme-header-color;
+		li
+		{
+			background: @grey-theme-tab-inactive-background;
+			border: @grey-theme-tab-inactive-border;
+			color: @grey-theme-tab-inactive-color;
+			>.ui-tabs-anchor,a:link
+			{
+				background: transparent;
+				border: 0;
+				color: @grey-theme-tab-inactive-color;
+			}
+			&.ui-tabs-active
+			{
+				background: @grey-theme-tab-active-background;
+				border: @grey-theme-tab-active-border;
+				color: @grey-theme-tab-active-color;
+				>.ui-tabs-anchor,a:link
+				{
+					background: transparent;
+					border: 0;
+					color: @grey-theme-tab-active-color;
+				}
+			}
+		}
+	}
+	.ui-state-default,.ui-state-default a,.ui-state-default a:link
+	{
+		border: @grey-theme-button-border;
+		background: @grey-theme-button-background;
+		color: @grey-theme-button-color;
+	}
+	.ui-state-active
+	{
+		border: @grey-theme-button2-border;
+		background: @grey-theme-button2-background;
+		color: @grey-theme-button2-color;
+	}
+	.ui-state-hover
+	{
+		color: @grey-theme-highlight-color;
+		.ui-button-text
+		{
+			color: @grey-theme-highlight-color;
+		}
+	}
+	.eliza-widget-menu
+	{
+		border: @grey-theme-strip-border;
+		background: @grey-theme-strip-background;
+		color: @grey-theme-strip-color;
+		.ui-button
+		{
+			border: @grey-theme-button-border;
+			background: @grey-theme-button-background;
+			color: @grey-theme-button-color;
+		}
+	}
+	.eliza-widget-strip
+	{
+		border: @grey-theme-strip-border;
+		background: @grey-theme-strip-background;
+		color: @grey-theme-strip-color;
+	}
+
+	.pane.modulePane>.strip .ui-buttonset
+	{
+		background-color: @grey-theme-secondary-border-color;
+		.ui-state-default
+		{
+			border-color: @grey-theme-secondary-border-color;
+		}
+		.ui-button.ui-state-focus
+		{
+			>.ui-button-text
+			{
+				color: @grey-theme-highlight-color;
+				outline: 1px dashed #888888;
+			}
+		}
+	}
+
+	.ui-icon
+	{
+		background-image: @grey-theme-iconsprites-active;
+		.icons(~"../Images/Icons/16/EEEEEE");
+
+	}
+
+	.ui-state-disabled
+	{
+		.ui-icon
+		{
+			background-image: @grey-theme-iconsprites-inactive;
+			.icons(~"../Images/Icons/16/CCCCCC");
+		}
+	}
+	.ui-tabs-active
+	{
+		.ui-icon-close
+		{
+			background-image: @grey-theme-iconsprites-active;
+		}
+	}
+
+	.toolbar,.button-bar
+	{
+		border: @grey-theme-toolbar-border;
+		background: @grey-theme-toolbar-background;
+		color: @grey-theme-toolbar-color;
+	}
+
+/*
+  PopupMenus are a special case since they do not reside inside of the outercontainer.
+  So for any popup Menu, set the theme name in .popupMenu({ theme: 'GreyTheme' })
+*/
+	&.popupMenu
+	{
+		.ui-state-default
+		{
+			border: @grey-theme-menu-border;
+			background: @grey-theme-menu-background;
+			font-weight: bold;
+			color: @grey-theme-menu-color;
+		}
+		.ui-state-default.ui-state-highlight
+		{
+			border: @grey-theme-menu-highlight-border;
+			background: @grey-theme-menu-highlight-background;
+			font-weight: bold;
+			color: @grey-theme-menu-highlight-color;
+		}
+		&:focus
+		{
+			outline:  none;
+		}
+	}
+	.header.ui-state-default
+	{
+		border: @grey-theme-strip-border;
+		background: @grey-theme-strip-background;
+		color: @grey-theme-strip-color;
+	}
+
+	&.sheet
+	{
+		&.minimized .ui-widget-header
+		{
+			color: white;
+		}
+		.ui-icon
+		{
+			background-image: @grey-theme-sheet-iconsprites-active;
+			.icons(~"../Images/Icons/16/9B9B9B");
+
+		}
+
+		.ui-state-disabled
+		{
+			.ui-icon
+			{
+				background-image: @grey-theme-sheet-iconsprites-inactive;
+				.icons(~"../Images/Icons/16/CCCCCC");
+			}
+		}
+		.ui-tabs-active
+		{
+			.ui-icon-close
+			{
+				background-image: @grey-theme-sheet-iconsprites-active;
+			}
+		}
+	}
+	:focus
+	{
+		outline:  1px dotted @grey-theme-secondary-border-color;
+	}
+}

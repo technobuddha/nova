@@ -1,0 +1,77 @@
+﻿@import (reference) "../../theme.less";
+
+.filterDefinitions
+{
+	.filter
+	{
+		.flex-container(row);
+	}
+
+	.form
+	{
+		margin: 2px;
+
+		>.content
+		{
+			.row:nth-child(2)
+			{
+				.cell:nth-child(1)
+				{
+					border-style: dotted;
+					border-color: @widget-content-border;
+					border-width: 1px 0 0 1px;
+					background: fadeout(@widget-content-border, 90%);
+				}
+
+				.cell:nth-child(2)
+				{
+					border-style: dotted;
+					border-color: @widget-content-border;
+					border-width: 1px 1px 0 0;
+					background: fadeout(@widget-content-border, 90%);
+				}
+			}
+
+			.row:nth-child(3)
+			{
+				.cell:nth-child(1)
+				{
+					border-style: dotted;
+					border-color: @widget-content-border;
+					border-width: 0 0 1px 1px;
+					background: fadeout(@widget-content-border, 90%);
+				}
+
+				.cell:nth-child(2)
+				{
+					border-style: dotted;
+					border-color: @widget-content-border;
+					border-width: 0 1px 0 0;
+					background: fadeout(@widget-content-border, 90%);
+				}
+			}
+
+			.row:nth-child(4)
+			{
+				.cell:nth-child(2)
+				{
+					border-style: dotted;
+					border-color: @widget-content-border;
+					border-width: 0 1px 0 1px;
+					background: fadeout(@widget-content-border, 90%);
+				}
+			}
+
+			.row:nth-child(5)
+			{
+				.cell:nth-child(2)
+				{
+					border-style: dotted;
+					border-color: @widget-content-border;
+					border-width: 0 1px 1px 1px;
+					background: fadeout(@widget-content-border, 90%);
+				}
+			}
+		}
+	}
+}

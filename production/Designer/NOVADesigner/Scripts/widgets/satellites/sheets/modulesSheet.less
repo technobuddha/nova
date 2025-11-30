@@ -1,0 +1,56 @@
+﻿@import (reference) "../../../theme.less";
+
+.sheet
+{
+	&.modulesSheet
+	{
+		> .contents
+		{
+			font: @font-editor;
+			background: @widget-content-background url(/Images/Icons/64/DFEFFC/modules.png) no-repeat center center;
+
+			> .panel
+			{
+				width: 100%;
+				height: 100%;
+
+				> .form
+				{
+					width: calc(~"100% - 2px");
+
+					.name
+					{
+						cursor: pointer;
+						font-weight: bold;
+
+						&.loading
+						{
+							font-weight: normal;
+						}
+
+						&.passed
+						{
+							color: #0ACD0A;
+						}
+
+						&.failed
+						{
+							color: @state-error-color;
+						}
+					}
+
+					.modulesAdditional
+					{
+						padding-left: 1px;
+
+						span
+						{
+							float: left;
+							margin-right: 4px;
+						}
+					}
+				}
+			}
+		}
+	}
+}

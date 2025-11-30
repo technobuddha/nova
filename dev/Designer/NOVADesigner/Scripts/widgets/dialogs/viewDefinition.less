@@ -1,0 +1,80 @@
+﻿@import (reference) "../../theme.less";
+
+.viewDefinitions
+{
+	> .ui-dialog-content
+	{
+		>.ui-widget-content
+		{
+			padding: 5px;
+			> table
+			{
+				width: 100%;
+
+				> tbody
+				{
+					> tr
+					{
+						> td
+						{
+							vertical-align: top;
+
+							> .scroll
+							{
+								overflow: auto;
+								max-height: 240px;
+
+								> table
+								{
+									width: 100%;
+
+									&.schedule
+									{
+										> tbody
+										{
+											> tr
+											{
+												> td
+												{
+													width: 16px;
+
+													&:nth-child(8),
+													&:nth-child(9)
+													{
+														width: 44px;
+														text-align: center;
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+
+							&:first-child
+							{
+								width: 120px;
+								font-weight: bold;
+								vertical-align: top;
+							}
+							table.stripe
+							{
+								width: 100%;
+							}
+						}
+						&.formatSeparator
+						{
+							hr
+							{
+								border-top: 1px solid @state-default-border;
+								border-bottom:none;
+							}
+
+						}
+
+					}
+				}
+			}
+		}
+	}
+}

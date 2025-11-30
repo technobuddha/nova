@@ -1,0 +1,26 @@
+﻿@import (reference) "../../../../../theme.less";
+.versionDifferences
+{
+	.listOfStrings
+	{
+		ul
+		{
+			position: relative;
+			list-style: none outside;
+			margin: 0;
+			padding: 0;
+			position: relative;
+
+			> li
+			{
+				margin-left: 0px;
+			}
+		}
+
+		.changed>ul
+		{
+			background-color: @differences-text-changed;
+		}
+		
+	}
+}

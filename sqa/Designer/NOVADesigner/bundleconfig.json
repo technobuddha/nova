@@ -1,0 +1,28 @@
+[
+	{
+		"outputFileName": "Scripts/Eliza.js",
+		"inputFiles":
+		[
+			"ThirdParty/jquery-ui-1.11.4.custom/jquery-ui.min.js",
+			"ThirdParty/Technobuddha/technobuddha.min.js",
+			"ThirdParty/timepicker-master/jquery.timepicker.min.js",
+			"ThirdParty/accursoft-caret-33718138da37/jquery.caret.min.js",
+			"ThirdParty/vakata-jstree-5bece58/dist/jstree.min.js",
+			"ThirdParty/jquery-scrollintoview-master/jquery.scrollintoview.min.js",
+			"ThirdParty/FileSaver.js-master/FileSaver.min.js",
+			"ThirdParty/Guriddo_jqGrid_JS_4.8.2/js/jquery.jqGrid.min.js",
+			"ThirdParty/jquery-details-master/jquery.details.min.js",
+			"ThirdParty/lodash-4.14.2/lodash.min.js",
+			"ThirdParty/diff_match_patch_20121119/javascript/diff_match_patch_uncompressed.js",
+			"ThirdParty/quantize/quantize.js",
+			"ThirdParty/js-sha1-master/build/sha1.min.js",
+
+			"Scripts/**/*.js"
+		],
+		"minify":
+		{
+			"enabled": false
+		},
+		"includeInProject": false
+	}
+]

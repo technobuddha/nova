@@ -1,0 +1,8 @@
+[
+  {
+	"outputFile": "Scripts/Eliza.css",
+	"inputFile": "Scripts/Eliza.less",
+	"includeInProject": false,
+	"options": { "sourceMap": false }
+  }
+]

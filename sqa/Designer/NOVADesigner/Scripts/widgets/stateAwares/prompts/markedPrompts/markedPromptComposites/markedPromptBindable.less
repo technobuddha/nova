@@ -1,0 +1,25 @@
+﻿@import (reference) "../../../../../theme.less";
+
+.prompt
+{
+	&.markedPrompt
+	{
+		&.markedPromptBindable
+		{
+			&.bound
+			{
+				border-left-color: @marked-border-bound;
+			}
+
+			&.partially
+			{
+				border-left-color: @marked-border-partially;
+			}
+
+			&.unbound
+			{
+				border-left-color: @marked-border-unbound;
+			}
+		}
+	}
+}

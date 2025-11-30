@@ -1,0 +1,196 @@
+﻿@import (reference) "../../../theme.less";
+.stylesEditor
+{
+	.flex-container(row);
+
+	.editorContainer
+	{
+		.flex-item(@grow: 0, @shrink: 0);
+		width: 500px;
+		border: 1px solid @state-active-border;
+		.scrollingRegion
+		{
+			overflow-y: auto;
+			max-height: 550px;
+			min-height: 300px;
+			.stylesEditorGroup
+			{
+
+				.stylesEditorRow
+				{
+					.errorContainer
+					{
+						padding: 0;
+						margin:0;
+						width: 16px;
+						visibility:hidden;
+						&.error
+						{
+							visibility:visible;
+						}
+
+						img
+						{
+							width:16px;
+						}
+					}
+					.styleNameContainer
+					{
+						width: 160px;
+						.stylename
+						{
+					
+						}
+						a.stylename
+						{
+							text-decoration:none;
+							color: @widget-content-color;
+						}
+
+						a.stylename:hover
+						{
+							color: @widget-content-color;
+							text-decoration:underline;
+						}
+						a.stylename:visited
+						{
+							color: @widget-content-color;
+						}
+
+					}
+					.styleValueContainer
+					{
+				
+					}
+					.previewContainer
+					{
+						width:20px;
+					}
+					.importantContainer
+					{
+						&>div
+						{
+							background-image: url('../../../../Images/Buttons/style is not important.png');
+							background-repeat:no-repeat;
+							background-position:left top;
+							width: 15px;
+							height:16px;
+
+							&.important
+							{
+								background-image: url('../../../../Images/Buttons/style is important.png');
+
+							}
+							&.inactive
+							{
+								visibility:hidden;
+							}
+						}
+					}
+
+				}
+
+				&>.header
+				{
+					padding:4px 2px 2px 4px;
+					font: @font-editor;
+					border: @widget-header-border;
+					background-color: @widget-header-background;
+					color: @widget-header-color;
+					margin-bottom:2px;
+					height: 16px;
+					font-weight: bold;
+					.title
+					{
+						float:left;
+					}
+					.toggle
+					{
+						float:right;
+						font-family: Webdings;
+						font-size:12px;
+						color: white;
+						cursor: default;
+					}
+					&.closed
+					{
+						.toggle
+						{
+					
+						}
+					}
+				}
+				&>.tableContainer
+				{
+					overflow-y:auto;
+					.stylesEditorRows
+					{
+						width: 100%;
+					}
+				}
+			}
+
+			.paragraph
+			{
+				border: 1px solid @widget-content-border;
+			}
+
+		}
+		.documentation
+		{
+			margin-top:3px;
+			padding: 3px;
+			font-size:10px;
+			height: 63px;
+			border: 3px inset #BBBBBB;
+			overflow-y:auto;
+			.styleName
+			{
+				font-weight: bold;
+				float:left;
+			}
+			.more
+			{
+				float:right;
+				a
+				{
+					text-decoration:underline;
+					color: @state-default-color;
+				}
+
+				a:hover
+				{
+					color: @state-hover-color;
+				}
+				a:visited
+				{
+					color: @state-default-color;
+				}
+
+			}
+			.content
+			{
+				clear:both;
+				padding-top:5px;
+				em
+				{
+					font-weight:normal;
+					font-family:Consolas;
+					font-style:normal;
+					background-color: #EEEEEE;
+				}
+			}
+		}
+	}
+	.stylesPreview
+	{
+		.flex-item(@grow: 0, @shrink: 0);
+		margin-left: 10px;
+		border: 1px solid @state-active-border;
+		width: 300px;
+		.preview
+		{
+			margin: 0 2px;
+		}
+	}
+}

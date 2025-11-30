@@ -1,0 +1,207 @@
+﻿@import (reference) "../../../theme.less";
+
+.sheet
+{
+	&.definitionsSheet
+	{
+
+		> .contents
+		{
+			.flex-container(column);
+			background: @widget-content-background url(/Images/Icons/64/DFEFFC/definitions.png) no-repeat center center;
+			border: none;
+			overflow: hidden;
+
+			> .panel
+			{
+				.flex-item(@grow: 1);
+				.flex-container(column);
+				overflow: hidden;
+				font: @font-editor;
+
+				> .button-bar
+				{
+					.flex-item(@shrink: 0);
+					.flex-container(row, @justify-content: flex-end);
+					height: 26px;
+					border: none;
+					border-bottom: 2px solid silver;
+					width: calc(~"100% - 2px");
+
+					> button
+					{
+						.flex-item();
+						width: 66px;
+						height: 22px;
+						margin: 2px;
+						padding: 0;
+						text-align: left;
+
+						> .ui-button-icon-primary
+						{
+							position: absolute;
+							top: 50%;
+							left: 2px;
+						}
+
+						> .ui-button-text
+						{
+							font: normal normal normal 10px @fontFamily-title;
+							padding: 0;
+							margin: 0 0 0 18px;
+						}
+					}
+				}
+
+				>div.header
+				{
+					.flex-item(@shrink: 0);
+					.flex-container(row);
+					height: 20px;
+					font-weight: bold;
+					.user-select(none);
+
+					>span
+					{
+						border-top: 1px solid @state-default-border;
+						border-bottom: 1px solid @state-default-border;
+						border-right: 1px solid @state-default-border;
+						padding: 2px;
+						cursor: default;
+					}
+
+					>span:nth-child(1)
+					{
+						border-left: 1px solid @state-default-border;
+					}
+
+					>span:nth-child(1),
+					>span:nth-child(2)
+					{
+						.flex-item(@shrink: 0);
+						width: 16px;
+					}
+
+					>span:nth-child(3)
+					{
+						.flex-item(@grow: 1);
+					}
+
+					>span:nth-child(4)
+					{
+						.flex-item(@shrink: 0);
+						width: 11px;
+					}
+				}
+
+				> .definitionList
+				{
+					.flex-item(@grow: 1);
+					overflow-x: hidden;
+					overflow-y: scroll;
+					white-space:nowrap;
+
+					> .definitionItem
+					{
+						.flex-container(row);
+						height: 20px;
+						.user-select(none);
+
+						>span
+						{
+							border-bottom: 1px solid @state-default-border;
+							border-right: 1px solid @state-default-border;
+							padding: 2px;
+						}
+
+						>span:nth-child(1)
+						{
+							border-left: 1px solid @state-default-border;
+						}
+
+						>span:nth-child(1),
+						>span:nth-child(2)
+						{
+							.flex-item(@shrink: 0);
+							width: 16px;
+							cursor: pointer;
+						}
+
+						>span:nth-child(3)
+						{
+							.flex-item(@grow: 1);
+							cursor: default;
+							overflow: hidden;
+							text-overflow: ellipsis;
+							font-weight: bold;
+						}
+
+						&.ui-state-hover,
+						&.ui-state-highlight,
+						&.ui-state-error
+						{
+							border: none;
+						}
+
+						&.filtered
+						{
+							display: none;
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+.definitionsSheet-dialog-paste
+{
+	ul
+	{
+		li
+		{
+			margin: 4px 0;
+		}
+	}
+
+	table
+	{
+		margin: 4px 0 0 0;
+
+		&,th,td
+		{
+			border: 1px solid black;
+			border-collapse: collapse;
+		}
+
+		th,td
+		{
+			padding: 4px;
+			text-align: left;
+		}
+
+		tr
+		{
+			td:nth-child(1),
+			th:nth-child(1)
+			{
+				width: 24px;
+			}
+
+			td:nth-child(2),
+			th:nth-child(2)
+			{
+				width: 120px;
+			}
+
+			td:nth-child(3),
+			th:nth-child(3),
+			td:nth-child(4),
+			th:nth-child(4)
+			{
+				width: 180px;
+			}
+		}
+	}
+}
+

@@ -1,0 +1,188 @@
+﻿@import (reference) "../theme.less";
+
+.toolbar
+{
+	.flex-item(@shrink: 0);
+	.flex-container(row);
+	height: 40px;
+	padding: 2px;
+
+	> .ui-button
+	{
+		.flex-item();
+		height: 40px;
+		width: 48px;
+		margin: 0 1px;
+		min-width:48px;
+
+		> .ui-button-icon-primary
+		{
+			position:absolute;
+			top: 10px;
+			left: 14px;
+		}
+
+		> .ui-button-text
+		{
+			font: @font-toolButton;
+			text-align: center;
+			padding: 0;
+			margin: 16px 2px 0 -2px;
+			display: block;
+			white-space:nowrap;
+			text-overflow:clip;
+			overflow-x: hidden;
+			overflow-y: hidden;
+		}
+	}
+
+	> .separator
+	{
+		.flex-item();
+		margin: 0 1px;
+		width: 2px;
+		background-color: silver;
+	}
+
+	.ribbon
+	{
+		.flex-item();
+		.flex-container(column);
+		margin: 0 2px;
+
+		> .ribbon-bar
+		{
+			.flex-item();
+			height: 14px;
+
+			> .ui-button
+			{
+				height: 14px;
+				width: 48px;
+				position: relative;
+				top: -6px;
+				margin: 0 2px;
+				border-radius: 5px 5px 0 0;
+				min-width:48px;
+
+				&.ui-state-active
+				{
+					border-bottom-color: @widget-content-background;
+				}
+
+				&:not(.ui-state-active)
+				{
+					background-color: @widget-content-background;
+				}
+
+				> .ui-button-text
+				{
+					font: @font-toolButton;
+					text-align: center;
+					padding: 0;
+					margin: 2px;
+					display: block;
+					white-space:nowrap;
+					text-overflow:clip;
+					overflow-x: hidden;
+					overflow-y: hidden;
+
+				}
+			}
+		}
+
+		> .ribbon-section
+		{
+			.flex-item();
+			border: 1px solid @state-default-border;
+			border-radius: 2px;
+			padding: 1px;
+			overflow-y:auto;
+			max-height:26px;
+
+			> .ui-button
+			{
+				height: 22px;
+				width: 64px;
+				margin: 0 1px;
+				float: left;
+
+				> .ui-button-icon-primary
+				{
+					position:absolute;
+					top: 9px;
+					left: 0;
+				}
+
+				> .ui-button-text
+				{
+					font: @font-toolButton;
+					text-align: left;
+					padding: 0;
+					margin: 2px 2px 0 16px;
+					display: block;
+				}
+			}
+
+			> .separator
+			{
+				margin: 0 1px;
+				width: 2px;
+				height: 20px;
+				background-color: silver;
+				float: left;
+			}
+		}
+	}
+
+	> .onOffSwitch
+	{
+		text-align: center;
+		margin: 3px 2px;
+		color: @state-default-color;
+		font: @font-toolButton;
+		width: 48px;
+		height: 40px;
+
+		.onoffSwitch
+		{
+			margin: 0;
+		}
+
+		.label
+		{
+			margin: 0 0 4px 0;
+		}
+	}
+
+	> .menu
+	{
+		position: relative;
+		width: 9px;
+		height: 38px;
+		border: 1px solid @state-default-icon;
+		margin: 0 1px;
+
+		&:after
+		{
+			position: absolute;
+			width: 9px;
+			top: 1px;
+			left: 0px;
+			font: normal bold normal 14px/11px @fontFamily-title;
+			color: @state-default-color;
+			content: '● ● ●';
+		}
+
+		&:hover
+		{
+			border-color: @state-active-icon;
+
+			&:after
+			{
+				color: @state-active-color;
+			}
+		}
+	}
+}
+

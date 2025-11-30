@@ -1,0 +1,101 @@
+﻿@import (reference) "../../../theme.less";
+
+.colorGroup
+{
+	border: 1px solid @widget-content-border;
+	padding: 2px 0;
+	margin: 0;
+
+	> .color
+	{
+		&:before
+		{
+			content: " ";
+			width: 12px;
+			height: 12px;
+			display: block;
+			border: 1px solid black;
+		}
+
+		&:checked:after
+		{
+			content: " ";
+			width: 18px;
+			height: 18px;
+			display: block;
+			position: relative;
+			top: -17px;
+			left: -3px;
+			border: 1px solid black;
+		}
+
+		&[value="-"]:before
+		{
+			background-image: -webkit-gradient( linear, left top, right top, color-stop(0, #f22), color-stop(0.5, #2f2), color-stop(1, #22f) );
+			background-image: gradient( linear, left top, right top, color-stop(0, #f22), color-stop(0.5, #2f2), color-stop(1, #22f) );
+		}
+
+		&[value="0"]:before
+		{
+			background-color: rgb(204,   0,   0);
+		}
+
+		&[value="1"]:before
+		{
+			background-color: rgb(251, 148,  11);
+		}
+
+		&[value="2"]:before
+		{
+			background-color: rgb(255, 255,   0);
+		}
+
+		&[value="3"]:before
+		{
+			background-color: rgb(  0, 204,   0);
+		}
+
+		&[value="4"]:before
+		{
+			background-color: rgb( 60, 192, 198);
+		}
+
+		&[value="5"]:before
+		{
+			background-color: rgb(  0,   0, 255);
+		}
+
+		&[value="6"]:before
+		{
+			background-color: rgb(118,  44, 167);
+		}
+
+		&[value="7"]:before
+		{
+			background-color: rgb(255, 155, 191);
+		}
+
+		&[value="8"]:before
+		{
+			background-color: rgb(255, 255, 255);
+		}
+
+		&[value="9"]:before
+		{
+			background-color: rgb(153, 153, 153);
+		}
+
+		&[value="10"]:before
+		{
+			background-color: rgb(  0,   0,   0);
+		}
+
+		&[value="11"]:before
+		{
+			background-color: rgb(124,  84,  24);
+		}
+	}
+}
+
+
+

@@ -1,0 +1,58 @@
+﻿@import (reference) "../../../../../theme.less";
+
+.pane
+{
+	&.imageUploadPane
+	{
+		.tile
+		{
+			margin: 0 0 4px 0;
+
+			> .details
+			{
+				.flex-container(row);
+
+				.paragraph
+				{
+					border: 1px solid @widget-content-border;
+				}
+
+				> .image
+				{
+					.flex-item();
+					width: 200px;
+				}
+
+				> .form
+				{
+					.flex-item();
+
+					> .duplicate
+					{
+						font-size: larger;
+						font-weight: bold;
+						color: #cd0a0a;
+						margin-top: 92px;
+					}
+				}
+
+				> .control
+				{
+					.flex-item();
+					.flex-container(column);
+					margin: 0 0 16px 12px;
+
+					.close
+					{
+						.flex-item(@grow: 1; @shrink: 0);
+					}
+
+					.upload
+					{
+						.flex-item(@grow: 0; @align-self: flex-end);
+					}
+				}
+			}
+		}
+	}
+}

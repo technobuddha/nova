@@ -1,0 +1,50 @@
+﻿@import (reference) "../../theme.less";
+
+.checkInDialog
+{
+	.validation
+	{
+		.flex-container(row);
+		padding: 5px;
+		margin-bottom: 10px;
+		width: 464px;
+
+		div:nth-child(1)
+		{
+			.flex-item(@shrink: 0);
+			margin-right: 6px;
+		}
+
+		div:nth-child(2)
+		{
+			.flex-item(@grow: 0);
+
+			>ul
+			{
+				list-style-type:disc;
+				padding-left:20px;
+				margin: 12px 0 0 0;
+				max-height: 90px;
+				width: 426px;
+				overflow-y: auto;
+
+				>li
+				{
+					margin-bottom: 3px;
+				}
+			}
+
+			>p
+			{
+				margin: 0 0 4px 0;
+			}
+		}
+	}
+
+	.ui-icon
+	{
+		margin-right:1px;
+		display: inline-block;
+		width: 16px;
+	}
+}

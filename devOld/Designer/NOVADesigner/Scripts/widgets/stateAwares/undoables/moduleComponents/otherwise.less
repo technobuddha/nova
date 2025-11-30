@@ -1,0 +1,54 @@
+﻿@import (reference) "../../../../theme.less";
+
+.componentAssembly
+{
+	.moduleComponent[type=otherwise]
+	{
+		> .border
+		{
+			> .content
+			{
+				.flex-container(column);
+
+				> [name=condition],
+				> [name=contents]
+				{
+					.flex-item();
+				}
+
+				> [name=condition]
+				{
+					margin: 4px 0 0 0;
+				}
+
+				> [name=contents]
+				{
+					.flex-container(row);
+
+					> .gutter
+					{
+						.flex-item(@shrink: 0);
+						width: 20px;
+					}
+
+					> .lane
+					{
+						.flex-item(@grow: 1);
+						text-align: center;
+					}
+				}
+			}
+		}
+	}
+
+	&.flowchart
+	{
+		.moduleComponent[type=otherwise]
+		{
+			background: @component-border-color;
+			margin: 0 auto;
+			padding: 1px;
+		}
+	}
+}
+

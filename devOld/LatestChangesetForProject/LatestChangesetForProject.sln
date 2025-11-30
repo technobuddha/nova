@@ -1,0 +1,46 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 14
+VisualStudioVersion = 14.0.25420.1
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LatestChangesetForProject", "LatestChangesetForProject\LatestChangesetForProject.csproj", "{DD020034-2596-4046-BDC0-19B474263A2D}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{ECB5CC78-BFD4-4FEA-8B6D-4299BCB5D2FC}"
+	ProjectSection(SolutionItems) = preProject
+		LatestChangesetForProject\Libs\EcmaScript.NET.dll = LatestChangesetForProject\Libs\EcmaScript.NET.dll
+		LatestChangesetForProject\Libs\Eliza.CloudX.MSBuildTasks.AssemblyInfoHelper.dll = LatestChangesetForProject\Libs\Eliza.CloudX.MSBuildTasks.AssemblyInfoHelper.dll
+		LatestChangesetForProject\Libs\Eliza.CloudX.MSBuildTasks.TF.dll = LatestChangesetForProject\Libs\Eliza.CloudX.MSBuildTasks.TF.dll
+		LatestChangesetForProject\Libs\EnterpriseLibrary.Logging.Extensions.dll = LatestChangesetForProject\Libs\EnterpriseLibrary.Logging.Extensions.dll
+		LatestChangesetForProject\Libs\FindLatestTeamProjectChangesetId.dll = LatestChangesetForProject\Libs\FindLatestTeamProjectChangesetId.dll
+		LatestChangesetForProject\Libs\MSBuild.Community.Tasks.dll = LatestChangesetForProject\Libs\MSBuild.Community.Tasks.dll
+		LatestChangesetForProject\Libs\Yahoo.Yui.Compressor.Build.MsBuild.dll = LatestChangesetForProject\Libs\Yahoo.Yui.Compressor.Build.MsBuild.dll
+		LatestChangesetForProject\Libs\Yahoo.Yui.Compressor.dll = LatestChangesetForProject\Libs\Yahoo.Yui.Compressor.dll
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+		SQA|Any CPU = SQA|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{DD020034-2596-4046-BDC0-19B474263A2D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DD020034-2596-4046-BDC0-19B474263A2D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DD020034-2596-4046-BDC0-19B474263A2D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DD020034-2596-4046-BDC0-19B474263A2D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DD020034-2596-4046-BDC0-19B474263A2D}.SQA|Any CPU.ActiveCfg = SQA|Any CPU
+		{DD020034-2596-4046-BDC0-19B474263A2D}.SQA|Any CPU.Build.0 = SQA|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 2
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = http://dantfs01:8080/tfs/engineering
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = LatestChangesetForProject\\LatestChangesetForProject.csproj
+		SccProjectName1 = LatestChangesetForProject
+		SccLocalPath1 = LatestChangesetForProject
+	EndGlobalSection
+EndGlobal

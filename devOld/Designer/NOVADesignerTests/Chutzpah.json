@@ -1,0 +1,61 @@
+﻿{
+	/* See https://chutzpah.codeplex.com/wikipage?title=Chutzpah.json%20Settings%20File */
+
+	"Compile": {
+		"Mode": "External",
+		"Extensions": [ ".ts" ],
+		"ExtensionsWithNoOutput": [ ".d.ts" ]
+	},
+
+	"Framework": "qunit",
+
+/*
+	"TestHarnessLocationMode": "Custom",
+
+	"TestHarnessDirectory": "C:\\Temp\\TestHarness\\",
+*/
+
+	"RootReferencePathMode": "SettingsFileDirectory",
+
+	/* https://chutzpah.codeplex.com/wikipage?title=Using%20the%20references%20setting&referringTitle=Chutzpah.json%20Settings%20File */
+	"References": [
+
+	// Avoid adding typescript definitions files to this test framework, unless they don't exist
+	// in the main app. Always point paths into the main app to use theirs. This ensures
+	// that tests use the same versions of definitions as the app.
+	// Look in _ThirdParty References.ts for already defined typescript definitions.
+	// If one is missing, add it there when in \ThirdParty.
+
+	// NOTES:
+	// Normally you just add references where you don't want to add the <reference path=> into your test file.
+	// In this case, we should only add shared files, such as in ThirdParty, and not the actual
+	// file whose contents are being tested.
+	// ThirdParty files themselves have their type script definition (*.d.ts) file in
+	// a different folder from the .js file. Chutzpah needs both.
+	// So you must add a reference to the actual .js file here, ensuring "IncludeInTestHarness": true
+	// In our app, we have moved all of those references into the _ThirdParty References.ts file.
+
+
+		/* qunit - Does not need a reference to its js file since Chutzpah handles it automatically */
+		{
+			"Path": "C:\\Engineering\\CloudX\\NOVA\\trunk\\Designer\\NOVADesigner\\Types\\qunit\\qunit.d.ts"
+		}
+	],
+
+
+	"Tests": [
+		{
+			"Path": "C:\\Engineering\\CloudX\\NOVA\\trunk\\Designer\\NOVADesignerTests\\Scripts\\",
+			"Includes": [ "*.ts" ],
+			"ExpandReferenceComments": true	/* Vital for _ThirdParty References.ts to work! */
+		},
+		{
+			"Path": "C:\\Engineering\\CloudX\\NOVA\\trunk\\Designer\\NOVADesignerTests\\Types\\",
+			"Excludes": [ "*.*" ]
+		},
+		{
+			"Path": "C:\\Engineering\\CloudX\\NOVA\\trunk\\Designer\\NOVADesignerTests\\Getting Started\\",
+			"Excludes": [ "*.*" ]
+		}
+	]
+}

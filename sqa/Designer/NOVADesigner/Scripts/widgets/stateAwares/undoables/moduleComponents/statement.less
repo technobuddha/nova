@@ -1,0 +1,102 @@
+@import (reference) "../../../../theme.less";
+
+.modulePane
+{
+	.componentAssembly
+	{
+		.moduleComponent[type=statement]
+		{
+			> .border
+			{
+				> .content
+				{
+					.flex-container(column);
+					min-height: 36px;
+
+					> [name=tags],
+					> [name=prompts]
+					{
+						.flex-item();
+						clear:left;
+					}
+					.diffResult[name=prompts] .list
+					{
+						list-style: none outside;
+						margin: 0;
+						padding: 0;
+						position: relative;
+					}
+				}
+			}
+		}
+
+		&.flowchart
+		{
+			.moduleComponent[type=statement]
+			{
+				border-radius: 16px;
+
+				>.border
+				{
+					background-color: @flowchart-statement-background;
+					position: relative;
+					padding: 6px;
+					border-radius: 16px;
+
+					&:after
+					{
+						width: 12px;
+						height: 12px;
+						border-width: 0 1px 1px 0;
+						border-style: solid;
+						border-color: #222222;
+						background-color: @flowchart-statement-background;
+						position: absolute;
+						content: " ";
+						.clip-path(polygon(0px 0px, 16px 0px, 16px 40px, 0px 12px, 12px 0px));
+						bottom: -7px;
+						right: 15px;
+						.transform(rotate(45deg));
+					}
+
+					.content
+					{
+						background-color: @flowchart-statement-background;
+					}
+				}
+
+				&.hover
+				{
+					>.border
+					{
+						&:after
+						{
+							border-color: #ff00dc;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	&:not([type=smsModule])
+	{
+		.componentAssembly
+		{
+			.moduleComponent[type=statement]
+			{
+				> .border
+				{
+					> .content
+					{
+						[name=statementLabel]
+						{
+							display: none;
+						}
+					}
+				}
+			}
+		}
+	}
+}
+

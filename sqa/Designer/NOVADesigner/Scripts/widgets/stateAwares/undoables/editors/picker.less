@@ -1,0 +1,84 @@
+﻿@import (reference) "../../../../theme.less";
+
+.picker
+{
+	border: 1px solid @widget-content-border;
+	background-color: transparent;
+	color: @widget-content-color;
+	padding: 0 1px;
+
+	&[errorID]
+	{
+		border-color: @widget-content-error;
+	}
+}
+
+.componentAssembly
+{
+	.picker
+	{
+		border: 1px solid transparent;
+		padding: 0 1px;
+
+		&[errorID]
+		{
+			border-color: @widget-content-error;
+		}
+	}
+}
+
+.pickMenu
+{
+	position: absolute;
+	.flex-container(column);
+	margin: 0;
+	padding: 0;
+	background-color: white;
+	z-index: 102;
+
+	> ul
+	{
+		list-style-type: none;
+		max-height: 180px;
+		overflow-y: auto;
+		overflow-x: hidden;
+		margin: 0;
+		padding: 0;
+
+		> li
+		{
+			height: 14px;
+			margin: 0;
+			padding: 2px 24px 2px 4px;
+			white-space: nowrap;
+			cursor: pointer;
+			font: @font-menu;
+			.user-select(none);
+			min-width: 200px;
+			max-width: 400px;
+			text-overflow: ellipsis;
+			overflow: hidden;
+
+			//&:hover
+			//{
+			//	border: 1px solid black;
+			//}
+
+			&.unmatched
+			{
+				font: @font-menu-unmatched;
+			}
+
+			&.best
+			{
+				font-style: italic;
+			}
+
+			>.text-match
+			{
+				background-color: #BBBBBB;
+			}
+		}
+	}
+}
+

@@ -1,0 +1,32 @@
+﻿@import (reference) "../../../../../theme.less";
+.versionDifferences
+{
+	.field
+	{
+		&.freeFormString
+		{
+			.partAdded
+			{
+				background-color: @differences-text-added;
+			}
+			.partRemoved
+			{
+				background-color: @differences-text-deleted;
+				text-decoration:line-through;
+				color:#808080;
+			}
+			.info
+			{
+				width: 16px;
+				height: 15px;
+				content: " ";
+				display:inline-block;
+				padding-left:3px;
+				position: relative;
+				top:2px;
+				left:5px;
+			}
+		}
+	}
+
+}

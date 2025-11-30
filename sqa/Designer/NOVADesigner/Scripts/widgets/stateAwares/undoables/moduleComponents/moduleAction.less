@@ -1,0 +1,279 @@
+@import (reference) "../../../../theme.less";
+
+.modulePane
+{
+	.componentAssembly
+	{
+		.moduleComponent[type=moduleAction]
+		{
+			> .border
+			{
+				> .content
+				{
+					min-height: 36px;
+
+					> .details
+					{
+						.flex-container();
+
+						> [name=time],
+						> [name=actionValue],
+						> [name=operator],
+						> [name=actionDefinition],
+						> [name=callResult],
+						> [name=language],
+						> [name=andExitModule],
+						> [name=target]
+						{
+							.flex-item();
+							display: none;
+						}
+
+						> [name=time],
+						> [name=actionValue],
+						> [name=actionDefinition],
+						> [name=operator],
+						> [name=language],
+						> [name=target]
+						{
+							.understate();
+						}
+
+						> [name=operator]
+						{
+							margin: 2px 2px 0 0 !important;
+						}
+
+						> [name=actionType],
+						> [name=callResult]
+						{
+							.understate(uppercase);
+						}
+
+						> [name=actionValue]
+						{
+							margin: 0.75px 2px 0 0;
+							height: 13px;
+						}
+
+						> [name=actionType],
+						> [name=time],
+						> [name=actionDefinition],
+						> [name=callResult],
+						> [name=language]
+						{
+							margin: 2px 2px 0 0;
+						}
+
+						> [name=operator],
+						> [name=andExitModule]
+						{
+							margin: 3px 2px 0 0;
+						}
+
+						> [name=target]
+						{
+							margin: 2px 0 0 0;
+						}
+					}
+				}
+			}
+
+			&[actionType=Delay]
+			{
+				> .border
+				{
+					> .content
+					{
+						> .details
+						{
+							> [name=time]
+							{
+								display: block;
+							}
+						}
+					}
+				}
+			}
+
+			&[actionType=GetUsersByMrn],
+			&[actionType=GetUsersByPhone]
+			{
+				> .border
+				{
+					> .content
+					{
+						> .details
+						{
+							> [name=actionDefinition]
+							{
+								display: block;
+							}
+						}
+					}
+				}
+			}
+
+			&[actionType=SetCallResult]
+			{
+				> .border
+				{
+					> .content
+					{
+						> .details
+						{
+							> [name=callResult]
+							{
+								display: block;
+							}
+						}
+					}
+				}
+			}
+
+			&[actionType=SetLanguage]
+			{
+				> .border
+				{
+					> .content
+					{
+						> .details
+						{
+							> [name=language]
+							{
+								display: block;
+							}
+						}
+					}
+				}
+			}
+
+			&[actionType=SetDefinition]
+			{
+				> .border
+				{
+					> .content
+					{
+						> .details
+						{
+							> [name=actionDefinition],
+							> [name=operator],
+							> [name=actionValue]
+							{
+								display: block;
+							}
+						}
+					}
+				}
+			}
+
+			&[actionType=StarTransfer]
+			{
+				> .border
+				{
+					> .content
+					{
+						> .details
+						{
+							> [name=target]
+							{
+								display: block;
+							}
+						}
+					}
+				}
+			}
+
+			&[actionType=EndCall],
+			&[actionType=ExitModule],
+			&[actionType=ExitLoop]
+			{
+				> .border
+				{
+					> .content
+					{
+						> .details
+						{
+							> [name=actionType]
+							{
+								color: #DD8800;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		&.editor-open,
+		&.hover
+		{
+			&[type=moduleAction]
+			{
+				> .border
+				{
+					> .content
+					{
+						> .details
+						{
+							> [name=actionType]
+							{
+								color: #880000;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		&.flowchart
+		{
+			.moduleComponent[type=moduleAction]
+			{
+				border-radius: 20px;
+
+				> .border
+				{
+					border-radius: 20px;
+					padding: 4px;
+					background-color: @flowchart-action-background;
+
+					> .content
+					{
+						background-color: @flowchart-action-background;
+
+						> .details
+						{
+							justify-content: center;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	&:not([type=flowModule])
+	{
+		.componentAssembly
+		{
+			.moduleComponent[type=moduleAction]
+			{
+				&[actionType=SetLanguage]
+				{
+					> .border
+					{
+						> .content
+						{
+							> .details
+							{
+								> [name=andExitModule]
+								{
+									display: block;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

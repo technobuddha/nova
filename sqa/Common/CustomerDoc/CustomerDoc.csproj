@@ -1,0 +1,255 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{13996410-F43C-4F56-ACA1-919CD9C68134}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Eliza.Nova.Common.CustomerDoc</RootNamespace>
+    <AssemblyName>Eliza.Nova.Common.CustomerDoc</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Development|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Development\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Sandbox|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Sandbox\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Production|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Production\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug with Login|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Debug with Login\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'SQA|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\SQA\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AngleSharp, Version=0.9.9.0, Culture=neutral, PublicKeyToken=e83494dcdc6d31ea, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Packages\AngleSharp.0.9.9\lib\net45\AngleSharp.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="DocumentFormat.OpenXml">
+      <HintPath>..\..\Libs\DocumentFormat.OpenXml.dll</HintPath>
+    </Reference>
+    <Reference Include="Eliza.CloudX.CloudCoordinator.CloudCoordinatorClientLib">
+      <HintPath>..\..\Libs\Eliza.CloudX.CloudCoordinator.CloudCoordinatorClientLib.dll</HintPath>
+    </Reference>
+    <Reference Include="Eliza.CloudX.CloudCoordinator.CloudCoordinatorEditorClientLib">
+      <HintPath>..\..\Libs\Eliza.CloudX.CloudCoordinator.CloudCoordinatorEditorClientLib.dll</HintPath>
+    </Reference>
+    <Reference Include="Eliza.CloudX.CloudCoordinator.CloudCoordinatorObjectsLib">
+      <HintPath>..\..\Libs\Eliza.CloudX.CloudCoordinator.CloudCoordinatorObjectsLib.dll</HintPath>
+    </Reference>
+    <Reference Include="HtmlDiff, Version=1.3.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Packages\htmldiff.net.1.3\lib\net35\HtmlDiff.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Npgsql">
+      <HintPath>..\..\Packages\Npgsql.3.1.7\lib\net451\Npgsql.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="OpenXmlPowerTools">
+      <HintPath>..\..\Libs\OpenXmlPowerTools.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ConditionDisplayableValue.cs" />
+    <Compile Include="CustomerDocGenerator.cs" />
+    <Compile Include="CustomerDocParagraph.cs" />
+    <Compile Include="CustomerDocParagraphs.cs" />
+    <Compile Include="CustomerDocRun.cs" />
+    <Compile Include="CustomerDocRuns.cs" />
+    <Compile Include="CustomerDocSource.cs" />
+    <Compile Include="DateStringHelpers.cs" />
+    <Compile Include="DocumentComponents\CaseDocumentComponent.cs" />
+    <Compile Include="DocumentComponents\ConditionDocumentComponent.cs" />
+    <Compile Include="DocumentComponents\DocumentComponent.cs" />
+    <Compile Include="DocumentComponents\DocumentComponentFactory.cs" />
+    <Compile Include="DocumentComponents\DocumentComposite.cs" />
+    <Compile Include="DocumentComponents\GoToDocumentComponent.cs" />
+    <Compile Include="DocumentComponents\GoToNoteDocumentComponent.cs" />
+    <Compile Include="DocumentComponents\GreetingDocumentComponent.cs" />
+    <Compile Include="DocumentComponents\HoldDocumentComponent.cs" />
+    <Compile Include="DocumentComponents\InboundGreetingDocumentComponent.cs" />
+    <Compile Include="DocumentComponents\LoopBlockDocumentComponent.cs" />
+    <Compile Include="DocumentComponents\ModuleActionDocumentComponent.cs" />
+    <Compile Include="DocumentComponents\SelectConditionBlockDocumentComponent.cs" />
+    <Compile Include="DocumentComponents\OutboundGreetingDocumentComponent.cs" />
+    <Compile Include="DocumentComponents\ScriptSnippetDocumentComponent.cs" />
+    <Compile Include="DocumentComponents\NoteDocumentComponent.cs" />
+    <Compile Include="DocumentComponents\QuestionDocumentComponent.cs" />
+    <Compile Include="DocumentComponents\StatementDocumentComponent.cs" />
+    <Compile Include="DocumentComponents\TransferDocumentComponent.cs" />
+    <Compile Include="Docx\DocxStyleFactory.cs" />
+    <Compile Include="Docx\DocxCustomerDocumentFactory.cs" />
+    <Compile Include="EmailAppCustomerDocSource.cs" />
+    <Compile Include="FlowComponents\ModuleActionFlowComponent.cs" />
+    <Compile Include="Html\HtmlCustomerDocumentFactory.cs" />
+    <Compile Include="FlowComponents\ConditionFlowComponent.cs" />
+    <Compile Include="FlowComponents\FlowComponent.cs" />
+    <Compile Include="FlowComponents\FlowComponentFactory.cs" />
+    <Compile Include="FlowComponents\FlowComposite.cs" />
+    <Compile Include="FlowComponents\GoToFlowComponent.cs" />
+    <Compile Include="FlowComponents\GreetingFlowComponent.cs" />
+    <Compile Include="FlowComponents\InboundGreetingFlowComponent.cs" />
+    <Compile Include="FlowComponents\ModuleCaseFlowComponent.cs" />
+    <Compile Include="FlowComponents\OtherwiseFlowComponent.cs" />
+    <Compile Include="FlowComponents\OutboundGreetingFlowComponent.cs" />
+    <Compile Include="FlowComponents\WhenFlowComponent.cs" />
+    <Compile Include="ICustomerDocumentFactory.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Docx\DocxRunPropertiesInfo.cs" />
+    <Compile Include="SpeechAppCustomerDocSource.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Common\ApplicationContent\ApplicationContent.csproj">
+      <Project>{8de1500c-0bd2-4ab0-a15c-72f456236de7}</Project>
+      <Name>ApplicationContent</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\NovaDataAccess\NovaDataAccess.csproj">
+      <Project>{F6F9F094-1CEB-4F56-B071-4FBBC0F95F44}</Project>
+      <Name>NovaDataAccess</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <PropertyGroup>
+    <VersionFile>..\..\Designer\NOVADesigner\NovaVersion.xml</VersionFile>
+  </PropertyGroup>
+  <Import Project="$(VersionFile)" />
+  <UsingTask TaskName="RegexReplace" TaskFactory="CodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.v12.0.dll">
+    <ParameterGroup>
+      <Path ParameterType="System.String" Required="true" />
+      <Regex ParameterType="System.String" Required="true" />
+      <Replacement ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Reference Include="System.Core" />
+      <Using Namespace="System" />
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Text.RegularExpressions" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+            string content = File.ReadAllText(Path);
+            if (! System.Text.RegularExpressions.Regex.IsMatch(content, Regex)) {
+                Log.LogError("ERROR: file does not match pattern");
+            }
+            content = System.Text.RegularExpressions.Regex.Replace(content, Regex, Replacement);
+            File.WriteAllText(Path, content);
+            return !Log.HasLoggedErrors;
+]]></Code>
+    </Task>
+  </UsingTask>
+  <Target Name="BeforeCompile" Condition="Exists('$(BUILD_SOURCESDIRECTORY)\NovaVersion.txt')">
+    <Message Text="update assemblyinfo.cs with Nova version number" />
+    <PropertyGroup>
+      <VersionFromFile>$([System.IO.File]::ReadAllText("$(BUILD_SOURCESDIRECTORY)\NovaVersion.txt"))</VersionFromFile>
+    </PropertyGroup>
+    <PropertyGroup>
+      <VersionFromFileLength>$(VersionFromFile.Length)</VersionFromFileLength>
+    </PropertyGroup>
+    <PropertyGroup>
+      <NovaChangesetId>$(VersionFromFile.Substring(0, $([MSBuild]::Add($(VersionFromFileLength), -2))))</NovaChangesetId>
+    </PropertyGroup>
+    <PropertyGroup>
+      <NovaVersionNumber>$(MajorVersion).$(MinorVersion).$(NovaChangesetId)</NovaVersionNumber>
+    </PropertyGroup>
+    <Message Text="Nova Version is $(NovaVersionNumber) " />
+    <ItemGroup>
+      <FilesToUpdate Include="$(BUILD_REPOSITORY_LOCALPATH)\Common\CustomerDoc\Properties\AssemblyInfo.cs">
+        <Regex>(?&lt;=\[assembly:\s*Assembly?Version\(["'])(\d+\.){2,3}\d+(?=["']\)\])</Regex>
+        <Replacement>$(NovaVersionNumber)</Replacement>
+      </FilesToUpdate>
+      <FilesToUpdate Include="$(BUILD_REPOSITORY_LOCALPATH)\Common\CustomerDoc\Properties\AssemblyInfo.cs">
+        <Regex>(?&lt;=\[assembly:\s*AssemblyFileVersion\(["'])(\d+\.){2,3}\d+(?=["']\)\])</Regex>
+        <Replacement>$(NovaVersionNumber)</Replacement>
+      </FilesToUpdate>
+    </ItemGroup>
+    <Exec Command="attrib -r %(FilesToUpdate.Identity)" />
+    <Message Text="Updating version in %(FilesToUpdate.Identity)" />
+    <RegexReplace Path="%(FilesToUpdate.Identity)" Regex="%(Regex)" Replacement="%(Replacement)" />
+  </Target>
+</Project>

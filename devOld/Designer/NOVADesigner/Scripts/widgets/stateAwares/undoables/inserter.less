@@ -1,0 +1,141 @@
+﻿@import (reference) "../../../theme.less";
+
+.componentAssembly
+{
+	.inserter
+	{
+		.flex-item(@shrink: 0);
+		min-height: 7px;
+		min-width: 7px;
+		cursor: pointer;
+		z-index: 1;
+
+		> .content
+		{
+			display: none;
+		}
+
+		&.open
+		{
+			background: none;
+
+			> .content
+			{
+				.flex-container(column);
+
+				> .viewing,
+				> .viewing-animation
+				{
+					background: lighten(color(@eliza-menu-background), 4%);
+					margin: 1px;
+				}
+
+				> .viewing
+				{
+					.flex-item(@grow: 1);
+					overflow-y: auto;
+					overflow-x: auto;
+				}
+
+				> .inserterMenu
+				{
+					.flex-item(@shrink: 0);
+					.flex-container(@direction: row, @wrap: wrap);
+					background-color: @eliza-menu-background;
+					min-height: 18px;
+					margin: 0;
+					padding: 0;
+
+					> div
+					{
+						.flex-item();
+						margin: 0;
+						padding: 1px 4px 0 4px;
+						cursor: pointer;
+						width: 70px;									// Changing this value also requires a change to assemblyComponentInserter.ts
+						height: 15px;									// Changing this value also requires a change to assemblyComponentInserter.ts
+						font-size: 10px;
+						font-family: Tahmoa,Geneva,sans-serif;
+						.user-select(none);
+						// these prevent ckeditor in Dynamic Content from overriding fonts
+						 div, div span, div u
+						{
+							font-size: 10px;
+							font-family: Tahmoa,Geneva,sans-serif;
+							font-weight: bold;
+							color: @state-default-color;
+						}
+					}
+				}
+			}
+		}
+
+		&.readonly
+		{
+			visibility:hidden;
+			cursor: default;
+		}
+	}
+
+	&:not(.flowchart)
+	{
+		.inserter
+		{
+			&.open
+			{
+				> .viewing
+				{
+					> .moduleComponent,
+					> .inserter
+					{
+						margin: 0;
+						padding: 0;
+						border: none;
+					}
+				}
+			}
+		}
+	}
+
+	&.flowchart
+	{
+		.inserter
+		{
+			min-height: 20px;
+			margin: 0;
+			display: block;
+			opacity: 1.0;
+
+			&.open
+			{
+				text-align: center;
+			}
+
+			&.readonly
+			{
+				visibility: visible;
+			}
+		}
+	}
+}
+
+.modulePane:not([type=flowModule])
+{
+	.inserter
+	{
+		> .viewing
+		{
+			.moduleComponent[type=goto],
+			.moduleComponent[type=note]
+			{
+				> .content
+				{
+					&:before
+					{
+						left: -7px;
+					}
+				}
+			}
+		}
+	}
+}

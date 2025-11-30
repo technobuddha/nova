@@ -1,0 +1,18 @@
+﻿/*
+	Plugin	: Elizaimagelibrary
+*/
+img[error=true]
+{
+	border: 2px solid red !important;
+	padding: 2px;
+}
+
+
+/* unfortunately ::before is not supported on img tags:
+	http://stackoverflow.com/questions/5843035/does-before-not-work-on-img-elements
+*/
+img[error=true]::before
+{
+	background-image: url(../icons/error.png);
+	width: 15px;
+}

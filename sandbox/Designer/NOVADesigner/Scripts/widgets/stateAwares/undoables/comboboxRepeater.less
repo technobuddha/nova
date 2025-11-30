@@ -1,0 +1,38 @@
+﻿@import (reference) "../../../theme.less";
+
+.comboboxRepeater
+{
+	.flex-container(row);
+
+	.separator
+	{
+		.flex-item(@shrink: 0);
+		.user-select(none);
+		padding: 0 2px;
+		border: 1px solid transparent;
+		color: @widget-content-color;
+		background-color: transparent;
+	}
+
+	.combobox
+	{
+		.flex-item(@shrink: 0);
+	}
+
+	.combobox.caret:empty:after
+	{
+		background: transparent url(/Images/caret.gif) no-repeat;
+		background-size: 1px 17px;
+	}
+}
+
+.hover
+{
+	.comboboxRepeater
+	{
+		.separator
+		{
+			color: #DD8800;
+		}
+	}
+}

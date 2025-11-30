@@ -1,0 +1,40 @@
+﻿@import (reference) "theme.less";
+
+.htmlEditor
+{
+	table,
+	td,
+	th
+	{
+		border: 1px solid black;
+	}
+
+	td,
+	th
+	{
+		vertical-align: top;
+	}
+
+	table
+	{
+		border-collapse: collapse;
+	}
+
+	div.editable
+	{
+		border: solid 2px transparent;
+		padding-left: 15px;
+		padding-right: 15px;
+
+		&:hover
+		{
+			border-color: black;
+		}
+	}
+
+	#editable
+	{
+		padding: 10px;
+		float: left;
+	}
+}

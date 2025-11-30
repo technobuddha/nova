@@ -1,0 +1,31 @@
+<User xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.elizacorp.com"
+	  EUserId="123" 
+	  MemberNumber="345-000" 
+	  FirstName="Male" 
+	  LastName="Adult" 
+	  Gender="M" 
+	  DateOfBirth="01/01/1970" 
+	  GmtTimeshift="-5" 
+	  LineOfBusiness="DEV_TESTING" 
+	  Test="false" 
+	  ProgramEntityId="9988776655443322110" 
+	  ElizaBatchId="1234567890987654321" 
+	  MemberMatcherId="9876543210123456789" 
+	  Age="40">
+	<Customer Id="0" Name="Eliza" />
+	<Program Id="0" Name="DEVTEST" />
+	<Application Id="0" Name="DEVTEST" />
+	<Phone Number="1112223456" Type="Primary" />
+	<Address>
+		<StreetAddress1>1234 Some Street</StreetAddress1>
+		<StreetAddress2>Apartment 3G</StreetAddress2>
+		<City>Salem</City>
+		<State>MA</State>
+		<ZipCode>01970</ZipCode>
+		<Country>USA</Country>
+	</Address>
+	<InfoFields>
+		<Info FieldName="Language" Value="en" />
+		<Info FieldName="InfoField1" Value="abc" />
+	</InfoFields>
+</User>

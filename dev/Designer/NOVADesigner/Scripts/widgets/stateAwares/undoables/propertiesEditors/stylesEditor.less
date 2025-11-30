@@ -1,0 +1,54 @@
+﻿@import (reference) "../../../../theme.less";
+.stylesEditor
+{
+	.editorContainer
+	{
+		.scrollingRegion
+		{
+			.propertiesEditorGroup
+			{
+
+				.propertiesEditorPropertyHost
+				{
+
+					.previewContainer
+					{
+						width:20px;
+					}
+					.importantContainer
+					{
+						width:20px;
+						&>div
+						{
+							background-image: url('../../Images/Buttons/style is not important.png');
+							background-repeat:no-repeat;
+							background-position:left top;
+							width: 15px;
+							height:16px;
+
+							&.important
+							{
+								background-image: url('../../Images/Buttons/style is important.png');
+							}
+							&.inactive
+							{
+								visibility:hidden;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	.stylesPreview
+	{
+		.flex-item(@grow: 0, @shrink: 0);
+		margin-left: 10px;
+		border: 1px solid @state-active-border;
+		width: 300px;
+		.preview
+		{
+			margin: 0 2px;
+		}
+	}
+}

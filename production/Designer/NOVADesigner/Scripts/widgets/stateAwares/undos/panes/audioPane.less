@@ -1,0 +1,46 @@
+﻿@import (reference) "../../../../theme.less";
+
+.pane
+{
+	&.audioPane
+	{
+		a.download
+		{
+			border-radius: 6px;
+			text-decoration: none;
+			padding: 4px 34px;
+			margin: 0 4px;
+			font-weight: normal;
+			height: 16px;
+		}
+
+		form
+		{
+			.flex-container(row);
+			min-height: 34px;
+
+			> input[type=file]
+			{
+				display: none;
+			}
+
+			> .choose
+			{
+				position: relative;
+				width: 100%;
+				height: 28px;
+
+				>.ui-button
+				{
+					font: @font-button;
+					width: 128px;
+
+					>.ui-button-text
+					{
+						padding: 4px 4px;
+					}
+				}
+			}
+		}
+	}
+}

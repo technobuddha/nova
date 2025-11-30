@@ -1,0 +1,825 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{771050F0-88DB-4DE1-88D2-F0390B338290}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Eliza.Nova.Common.ApplicationContent</RootNamespace>
+    <AssemblyName>Eliza.Nova.Common.ApplicationContent</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'SQA|AnyCPU'">
+    <OutputPath>bin\SQA\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Development|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Development\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Production|AnyCPU'">
+    <OutputPath>bin\Production\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Sandbox|AnyCPU'">
+    <OutputPath>bin\Sandbox\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Newtonsoft.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Packages\Newtonsoft.Json.9.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.ServiceProcess" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\..\Common\ApplicationContent\Algorithms\ModuleComponentGraphTraversal.cs">
+      <Link>Algorithms\ModuleComponentGraphTraversal.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\DifferenceDetectors\Entity\ConditionExpressionEntityDifferenceDetector.cs">
+      <Link>EntityVersionComparison\DifferenceDetectors\Entity\ConditionExpressionEntityDifferenceDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\DifferenceDetectors\Entity\ConditionGroupEntityDifferenceDetector.cs">
+      <Link>EntityVersionComparison\DifferenceDetectors\Entity\ConditionGroupEntityDifferenceDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\DifferenceDetectors\Entity\LoopBlockEntityDifferenceDetector.cs">
+      <Link>EntityVersionComparison\DifferenceDetectors\Entity\LoopBlockEntityDifferenceDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\DifferenceDetectors\Entity\ModuleActionEntityDifferenceDetector.cs">
+      <Link>EntityVersionComparison\DifferenceDetectors\Entity\ModuleActionEntityDifferenceDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\DifferenceDetectors\Entity\QuestionEntityDifferenceDetector.cs">
+      <Link>EntityVersionComparison\DifferenceDetectors\Entity\QuestionEntityDifferenceDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\DifferenceDetectors\Entity\SelectConditionBlockEntityDifferenceDetector.cs">
+      <Link>EntityVersionComparison\DifferenceDetectors\Entity\SelectConditionBlockEntityDifferenceDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\DifferenceDetectors\Entity\TransferEntityDifferenceDetector.cs">
+      <Link>EntityVersionComparison\DifferenceDetectors\Entity\TransferEntityDifferenceDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\DifferenceDetectors\Value\DefinitionNameDifferenceDetector.cs">
+      <Link>EntityVersionComparison\DifferenceDetectors\Value\DefinitionNameDifferenceDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\DifferenceDetectors\Value\HtmlContentDifferenceDetector.cs">
+      <Link>EntityVersionComparison\DifferenceDetectors\Value\HtmlContentDifferenceDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\DifferenceDetectors\Value\TagsDifferenceDetector.cs">
+      <Link>EntityVersionComparison\DifferenceDetectors\Value\TagsDifferenceDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\DifferenceDetectors\Value\VoiceTalentsDifferenceDetector.cs">
+      <Link>EntityVersionComparison\DifferenceDetectors\Value\VoiceTalentsDifferenceDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\DifferenceResults\TypeCustomizableDifferenceResult.cs">
+      <Link>EntityVersionComparison\DifferenceResults\TypeCustomizableDifferenceResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\EntityManagement\CombineListOfStringValueReader.cs">
+      <Link>EntityVersionComparison\EntityManagement\CombineListOfStringValueReader.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\EntityManagement\ModuleActionTargetValueReader.cs">
+      <Link>EntityVersionComparison\EntityManagement\ModuleActionTargetValueReader.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\EntityManagement\NameFromModuleReferenceValueReader.cs">
+      <Link>EntityVersionComparison\EntityManagement\NameFromModuleReferenceValueReader.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\EntityManagement\PromptListValueReader.cs">
+      <Link>EntityVersionComparison\EntityManagement\PromptListValueReader.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\EntitySourceMakers\ApplicationEntitySourceMaker.cs">
+      <Link>EntityVersionComparison\EntitySourceMakers\ApplicationEntitySourceMaker.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\EntitySourceMakers\CompleteApplicationEntitySourceMaker.cs">
+      <Link>EntityVersionComparison\EntitySourceMakers\CompleteApplicationEntitySourceMaker.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\EntitySourceMakers\ComponentModuleEntitySourceMaker.cs">
+      <Link>EntityVersionComparison\EntitySourceMakers\ComponentModuleEntitySourceMaker.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\EntitySourceMakers\ConditionGroupEntitySourceMaker.cs">
+      <Link>EntityVersionComparison\EntitySourceMakers\ConditionGroupEntitySourceMaker.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\EntitySourceMakers\EntitySourceMakerFactory.cs">
+      <Link>EntityVersionComparison\EntitySourceMakers\EntitySourceMakerFactory.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\EntitySourceMakers\FlowModuleEntitySourceMaker.cs">
+      <Link>EntityVersionComparison\EntitySourceMakers\FlowModuleEntitySourceMaker.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\EntitySourceMakers\InboundModuleEntitySourceMaker.cs">
+      <Link>EntityVersionComparison\EntitySourceMakers\InboundModuleEntitySourceMaker.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\EntitySourceMakers\ListOfDefintionsEntitySourceMaker.cs">
+      <Link>EntityVersionComparison\EntitySourceMakers\ListOfDefintionsEntitySourceMaker.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\EntitySourceMakers\ModuleCaseEntitySourceMaker.cs">
+      <Link>EntityVersionComparison\EntitySourceMakers\ModuleCaseEntitySourceMaker.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\EntitySourceMakers\ModuleEntitySourceMaker.cs">
+      <Link>EntityVersionComparison\EntitySourceMakers\ModuleEntitySourceMaker.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\EntitySourceMakers\ModuleSelectEntitySourceMaker.cs">
+      <Link>EntityVersionComparison\EntitySourceMakers\ModuleSelectEntitySourceMaker.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\EntitySourceMakers\OutboundModuleEntitySourceMaker.cs">
+      <Link>EntityVersionComparison\EntitySourceMakers\OutboundModuleEntitySourceMaker.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\IncludeProperties\ConditionExpressionIncludesProperty.cs">
+      <Link>EntityVersionComparison\IncludeProperties\ConditionExpressionIncludesProperty.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\IncludeProperties\LoopBlockIncludesProperty.cs">
+      <Link>EntityVersionComparison\IncludeProperties\LoopBlockIncludesProperty.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\IncludeProperties\ModuleActionIncludeProperty.cs">
+      <Link>EntityVersionComparison\IncludeProperties\ModuleActionIncludeProperty.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\IncludeProperties\QuestionIncludesProperty.cs">
+      <Link>EntityVersionComparison\IncludeProperties\QuestionIncludesProperty.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\IncludeProperties\SelectConditionBlockIncludesProperty.cs">
+      <Link>EntityVersionComparison\IncludeProperties\SelectConditionBlockIncludesProperty.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\IncludeProperties\TransferIncludesProperty.cs">
+      <Link>EntityVersionComparison\IncludeProperties\TransferIncludesProperty.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\SimilarityDetectors\Entity\ConditionExpressionEntitySimilarityDetector.cs">
+      <Link>EntityVersionComparison\SimilarityDetectors\Entity\ConditionExpressionEntitySimilarityDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\SimilarityDetectors\Entity\LoopBlockEntitySimilarityDetector.cs">
+      <Link>EntityVersionComparison\SimilarityDetectors\Entity\LoopBlockEntitySimilarityDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\SimilarityDetectors\Entity\ModuleActionEntitySimilarityDetector.cs">
+      <Link>EntityVersionComparison\SimilarityDetectors\Entity\ModuleActionEntitySimilarityDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\SimilarityDetectors\Entity\QuestionEntitySimilarityDetector.cs">
+      <Link>EntityVersionComparison\SimilarityDetectors\Entity\QuestionEntitySimilarityDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\SimilarityDetectors\Entity\SelectConditionBlockEntitySimilarityDetector.cs">
+      <Link>EntityVersionComparison\SimilarityDetectors\SelectConditionBlockEntitySimilarityDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\SimilarityDetectors\Entity\TransferEntitySimilarityDetector.cs">
+      <Link>EntityVersionComparison\SimilarityDetectors\Entity\TransferEntitySimilarityDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\SimilarityDetectors\Value\DefinitionNameSimilarityDetector.cs">
+      <Link>EntityVersionComparison\SimilarityDetectors\Value\DefinitionNameSimilarityDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\SimilarityDetectors\Value\HtmlContentSimilarityDetector.cs">
+      <Link>EntityVersionComparison\SimilarityDetectors\Value\HtmlContentSimilarityDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\SimilarityDetectors\Value\TagsSimilarityDetector.cs">
+      <Link>EntityVersionComparison\SimilarityDetectors\Value\TagsSimilarityDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\EntityVersionComparison\SimilarityDetectors\Value\VoiceTalentsSimilarityDetector.cs">
+      <Link>EntityVersionComparison\SimilarityDetectors\Value\VoiceTalentsSimilarityDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Extensions\Char.cs">
+      <Link>Extensions\Char.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Extensions\CultureUtilities.cs">
+      <Link>Extensions\CultureUtilities.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Extensions\Double.cs">
+      <Link>Extensions\Double.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Extensions\Extensions.cs">
+      <Link>Extensions\Extensions.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Extensions\IDictionary.cs">
+      <Link>Extensions\IDictionary.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Extensions\IList.cs">
+      <Link>Extensions\IList.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Extensions\String.cs">
+      <Link>Extensions\String.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Extensions\Type.cs">
+      <Link>Extensions\Type.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Applications\Application.cs">
+      <Link>Objects\Applications\Application.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Applications\ApplicationPopulationType.cs">
+      <Link>Objects\Applications\ApplicationPopulationType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Applications\CompleteApplication.cs">
+      <Link>Objects\Applications\CompleteApplication.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Applications\EmailApplication.cs">
+      <Link>Objects\Applications\EmailApplication.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Applications\EmailLanguage.cs">
+      <Link>Objects\Applications\EmailLanguage.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Applications\FlowApplication.cs">
+      <Link>Objects\Applications\FlowApplication.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Applications\MutlimodalApplication.cs">
+      <Link>Objects\Applications\MutlimodalApplication.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Applications\Reports\RecordingListSummary.cs">
+      <Link>Objects\Applications\Reports\RecordingListSummary.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Applications\SmsApplication.cs">
+      <Link>Objects\Applications\SmsApplication.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Applications\SpeechApplication.cs">
+      <Link>Objects\Applications\SpeechApplication.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Applications\UPGRADEApplication.cs">
+      <Link>Objects\Applications\UPGRADEApplication.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Applications\UPGRADEEmailApplication.cs">
+      <Link>Objects\Applications\UPGRADEEmailApplication.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Applications\UPGRADEFlowApplication.cs">
+      <Link>Objects\Applications\UPGRADEFlowApplication.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Applications\UPGRADEMultimodalApplication.cs">
+      <Link>Objects\Applications\UPGRADEMultimodalApplication.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Applications\UPGRADESmsApplication.cs">
+      <Link>Objects\Applications\UPGRADESmsApplication.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Applications\UPGRADESpeechApplication.cs">
+      <Link>Objects\Applications\UPGRADESpeechApplication.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\AudioPrompts\AudioDuplicateCheck.cs">
+      <Link>Objects\AudioPrompts\AudioDuplicateCheck.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\AudioPrompts\AudioPrompt.cs">
+      <Link>Objects\AudioPrompts\AudioPrompt.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\AudioPrompts\DateRange.cs">
+      <Link>Objects\AudioPrompts\DateRange.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\AudioPrompts\SearchType.cs">
+      <Link>Objects\AudioPrompts\SearchType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\AudioPrompts\StorageDevice.cs">
+      <Link>Objects\AudioPrompts\StorageDevice.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\AudioPrompts\TimeRange.cs">
+      <Link>Objects\AudioPrompts\TimeRange.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Conditions\Condition.cs">
+      <Link>Objects\Conditions\Condition.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Conditions\ConditionConjunction.cs">
+      <Link>Objects\Conditions\ConditionConjunction.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Conditions\ConditionDateElements.cs">
+      <Link>Objects\Conditions\ConditionDateElements.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Conditions\ConditionDateExpression.cs">
+      <Link>Objects\Conditions\ConditionDateExpression.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Conditions\ConditionDateIntervalExpression.cs">
+      <Link>Objects\Conditions\ConditionDateIntervalExpression.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Conditions\ConditionDateRelationOperator.cs">
+      <Link>Objects\Conditions\ConditionDateRelationOperator.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Conditions\ConditionDateValueSource.cs">
+      <Link>Objects\Conditions\ConditionDateValueSource.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Conditions\ConditionEvaluationException.cs">
+      <Link>Objects\Conditions\ConditionEvaluationException.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Conditions\ConditionExpression.cs">
+      <Link>Objects\Conditions\ConditionExpression.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Conditions\ConditionGroup.cs">
+      <Link>Objects\Conditions\ConditionGroup.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Conditions\ConditionOperator.cs">
+      <Link>Objects\Conditions\ConditionOperator.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Definitions\Alternation.cs">
+      <Link>Objects\Definitions\Alternation.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Definitions\Constant.cs">
+      <Link>Objects\Definitions\Constant.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Definitions\Coordinator.cs">
+      <Link>Objects\Definitions\Coordinator.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Definitions\CouldNotResolveDefinitionException.cs">
+      <Link>Objects\Definitions\CouldNotResolveDefinitionException.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Definitions\DataType.cs">
+      <Link>Objects\Definitions\DataType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Definitions\Definition.cs">
+      <Link>Objects\Definitions\Definition.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Definitions\DefinitionList.cs">
+      <Link>Objects\Definitions\DefinitionList.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Definitions\DefinitionResolver.cs">
+      <Link>Objects\Definitions\DefinitionResolver.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Definitions\Formatting.cs">
+      <Link>Objects\Definitions\Formatting.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Definitions\IFinish.cs">
+      <Link>Objects\Definitions\IFinish.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Definitions\ISpeakable.cs">
+      <Link>Objects\Definitions\ISpeakable.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Definitions\Parameter.cs">
+      <Link>Objects\Definitions\Parameter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Definitions\Presentation.cs">
+      <Link>Objects\Definitions\Presentation.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Definitions\PromptBuilder.cs">
+      <Link>Objects\Definitions\PromptBuilder.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Definitions\RetrievableDefinition.cs">
+      <Link>Objects\Definitions\RetrievableDefinition.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Definitions\RetrieveFrom.cs">
+      <Link>Objects\Definitions\RetrieveFrom.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Definitions\Schedule.cs">
+      <Link>Objects\Definitions\Schedule.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Definitions\ScheduleRange.cs">
+      <Link>Objects\Definitions\ScheduleRange.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Definitions\SpokenAs.cs">
+      <Link>Objects\Definitions\SpokenAs.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Definitions\SynthesisType.cs">
+      <Link>Objects\Definitions\SynthesisType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Definitions\Synthesized.cs">
+      <Link>Objects\Definitions\Synthesized.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Definitions\UniqueDefinitionNames.cs">
+      <Link>Objects\Definitions\UniqueDefinitionNames.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Definitions\Variable.cs">
+      <Link>Objects\Definitions\Variable.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Directories\DirectoryLeaf.cs">
+      <Link>Objects\Directories\DirectoryLeaf.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Directories\DirectoryState.cs">
+      <Link>Objects\Directories\DirectoryState.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Directories\DirectoryType.cs">
+      <Link>Objects\Directories\DirectoryType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Functions\Function.cs">
+      <Link>Objects\Functions\Function.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Functions\ListValue.cs">
+      <Link>Objects\Functions\ListValue.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Functions\Operation.cs">
+      <Link>Objects\Functions\Operation.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Functions\Procedure.cs">
+      <Link>Objects\Functions\Procedure.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Functions\RunMachine.cs">
+      <Link>Objects\Functions\RunMachine.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Functions\Value.cs">
+      <Link>Objects\Functions\Value.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Genders\Gender.cs">
+      <Link>Objects\Genders\Gender.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Grammars\GrammarCompilation.cs">
+      <Link>Objects\Grammars\GrammarCompilation.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Grammars\GrammarDefinition.cs">
+      <Link>Objects\Grammars\GrammarDefinition.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Grammars\GrammarDefinitionType.cs">
+      <Link>Objects\Grammars\GrammarDefinitionType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Grammars\GrammarMatch.cs">
+      <Link>Objects\Grammars\GrammarMatch.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Grammars\GrammarRule.cs">
+      <Link>Objects\Grammars\GrammarRule.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Grammars\OutreachType.cs">
+      <Link>Objects\Grammars\OutreachType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Images\Image.cs">
+      <Link>Objects\Images\Image.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Images\ImageDuplicateCheck.cs">
+      <Link>Objects\Images\ImageDuplicateCheck.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Languages\Language.cs">
+      <Link>Objects\Languages\Language.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\ModuleComponents\ActionOperator.cs">
+      <Link>Objects\ModuleComponents\ActionOperator.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\ModuleComponents\CallResult.cs">
+      <Link>Objects\ModuleComponents\CallResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\ModuleComponents\ConditionBlock.cs">
+      <Link>Objects\ModuleComponents\ConditionBlock.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\ModuleComponents\GoTo.cs">
+      <Link>Objects\ModuleComponents\GoTo.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\ModuleComponents\LoopBlock.cs">
+      <Link>Objects\ModuleComponents\LoopBlock.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\ModuleComponents\LoopType.cs">
+      <Link>Objects\ModuleComponents\LoopType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\ModuleComponents\ModuleAction.cs">
+      <Link>Objects\ModuleComponents\ModuleAction.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\ModuleComponents\ModuleActionType.cs">
+      <Link>Objects\ModuleComponents\ModuleActionType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\ModuleComponents\ModuleCase.cs">
+      <Link>Objects\ModuleComponents\ModuleCase.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\ModuleComponents\ModuleComponent.cs">
+      <Link>Objects\ModuleComponents\ModuleComponent.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\ModuleComponents\ModuleSelect.cs">
+      <Link>Objects\ModuleComponents\ModuleSelect.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\ModuleComponents\Note.cs">
+      <Link>Objects\ModuleComponents\Note.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\ModuleComponents\Question.cs">
+      <Link>Objects\ModuleComponents\Question.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\ModuleComponents\QuestionType.cs">
+      <Link>Objects\ModuleComponents\QuestionType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\ModuleComponents\ScriptSnippet.cs">
+      <Link>Objects\ModuleComponents\ScriptSnippet.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\ModuleComponents\SelectConditionBlock.cs">
+      <Link>Objects\ModuleComponents\SelectConditionBlock.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\ModuleComponents\Statement.cs">
+      <Link>Objects\ModuleComponents\Statement.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\ModuleComponents\Transfer.cs">
+      <Link>Objects\ModuleComponents\Transfer.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\ModuleComponents\TransferType.cs">
+      <Link>Objects\ModuleComponents\TransferType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\ModuleComponents\VerificationType.cs">
+      <Link>Objects\ModuleComponents\VerificationType.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Modules\ComponentModule.cs">
+      <Link>Objects\Modules\ComponentModule.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Modules\EmailModule.cs">
+      <Link>Objects\Modules\EmailModule.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Modules\EmailModuleLanguage.cs">
+      <Link>Objects\Modules\EmailModuleLanguage.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Modules\FlowModule.cs">
+      <Link>Objects\Modules\FlowModule.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Modules\IModuleReference.cs">
+      <Link>Objects\Modules\IModuleReference.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Modules\IModuleResolver.cs">
+      <Link>Objects\Modules\IModuleResolver.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Modules\InboundModule.cs">
+      <Link>Objects\Modules\InboundModule.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Modules\Module.cs">
+      <Link>Objects\Modules\Module.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Modules\ModuleReference.cs">
+      <Link>Objects\Modules\ModuleReference.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Modules\ModuleSearchResults.cs">
+      <Link>Objects\Modules\ModuleSearchResults.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Modules\ModuleVersion.cs">
+      <Link>Objects\Modules\ModuleVersion.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Modules\OutboundModule.cs">
+      <Link>Objects\Modules\OutboundModule.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Modules\SmsModule.cs">
+      <Link>Objects\Modules\SmsModule.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Modules\SpeechModule.cs">
+      <Link>Objects\Modules\SpeechModule.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Modules\UPGRADEComponentModule.cs">
+      <Link>Objects\Modules\UPGRADEComponentModule.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Modules\UPGRADEEmailModule.cs">
+      <Link>Objects\Modules\UPGRADEEmailModule.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Modules\UPGRADEFlowModule.cs">
+      <Link>Objects\Modules\UPGRADEFlowModule.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Modules\UPGRADEInboundModule.cs">
+      <Link>Objects\Modules\UPGRADEInboundModule.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Modules\UPGRADEModule.cs">
+      <Link>Objects\Modules\UPGRADEModule.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Modules\UPGRADEOutboundModule.cs">
+      <Link>Objects\Modules\UPGRADEOutboundModule.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Modules\UPGRADESmsModule.cs">
+      <Link>Objects\Modules\UPGRADESmsModule.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Modules\UPGRADESpeechModule.cs">
+      <Link>Objects\Modules\UPGRADESpeechModule.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Modules\VoiceModule.cs">
+      <Link>Objects\Modules\VoiceModule.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\PostgreSQLClient.cs">
+      <Link>Objects\PostgreSQLClient.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Programs\MemberPathway.cs">
+      <Link>Objects\Programs\MemberPathway.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Programs\Modality.cs">
+      <Link>Objects\Programs\Modality.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Programs\Outreach.cs">
+      <Link>Objects\Programs\Outreach.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Programs\Program.cs">
+      <Link>Objects\Programs\Program.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Programs\Timing.cs">
+      <Link>Objects\Programs\Timing.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Prompts\BindingResults.cs">
+      <Link>Objects\Prompts\BindingResults.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Prompts\DefinitionFragment.cs">
+      <Link>Objects\Prompts\DefinitionFragment.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Prompts\DynamicPrompt.cs">
+      <Link>Objects\Prompts\DynamicPrompt.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Prompts\Fragment.cs">
+      <Link>Objects\Prompts\Fragment.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Prompts\LineBreak.cs">
+      <Link>Objects\Prompts\LineBreak.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Prompts\MarkedLineBreak.cs">
+      <Link>Objects\Prompts\MarkedLineBreak.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Prompts\MarkedNonSpokenPrompt.cs">
+      <Link>Objects\Prompts\MarkedNonSpokenPrompt.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Prompts\MarkedPrompt.cs">
+      <Link>Objects\Prompts\MarkedPrompt.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Prompts\MarkedPromptBindable.cs">
+      <Link>Objects\Prompts\MarkedPromptBindable.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Prompts\MarkedPromptComposite.cs">
+      <Link>Objects\Prompts\MarkedPromptComposite.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Prompts\MarkedSpokenPrompt.cs">
+      <Link>Objects\Prompts\MarkedSpokenPrompt.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Prompts\MarkedStaticPrompt.cs">
+      <Link>Objects\Prompts\MarkedStaticPrompt.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Prompts\MarkedVariablePrompt.cs">
+      <Link>Objects\Prompts\MarkedVariablePrompt.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Prompts\Prompt.cs">
+      <Link>Objects\Prompts\Prompt.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Prompts\PromptBinding.cs">
+      <Link>Objects\Prompts\PromptBinding.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Prompts\PromptList.cs">
+      <Link>Objects\Prompts\PromptList.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Prompts\PromptMarker.cs">
+      <Link>Objects\Prompts\PromptMarker.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Prompts\StaticPrompt.cs">
+      <Link>Objects\Prompts\StaticPrompt.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Prompts\TextFragment.cs">
+      <Link>Objects\Prompts\TextFragment.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Prompts\UnmarkedPrompt.cs">
+      <Link>Objects\Prompts\UnmarkedPrompt.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\ReleaseStates\ReleaseState.cs">
+      <Link>Objects\ReleaseStates\ReleaseState.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\ReviewNotes\ReviewNote.cs">
+      <Link>Objects\ReviewNotes\ReviewNote.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Search\AudioDuplicateCheckResult.cs">
+      <Link>Objects\Search\AudioDuplicateCheckResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Search\AudioSearchResult.cs">
+      <Link>Objects\Search\AudioSearchResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Search\ImageDuplicateCheckResult.cs">
+      <Link>Objects\Search\ImageDuplicateCheckResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Search\ImageSearchResult.cs">
+      <Link>Objects\Search\ImageSearchResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Search\SearchResult.cs">
+      <Link>Objects\Search\SearchResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Versioning\AppCheckout.cs">
+      <Link>Objects\Versioning\AppCheckout.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Versioning\AppVersion.cs">
+      <Link>Objects\Versioning\AppVersion.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Versioning\CheckOutResult.cs">
+      <Link>Objects\Versioning\CheckOutResult.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\Versioning\IVersioningAPI.cs">
+      <Link>Objects\Versioning\IVersioningAPI.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Objects\VoiceTalents\VoiceTalent.cs">
+      <Link>Objects\VoiceTalents\VoiceTalent.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Serialization\BasicSerializer.cs">
+      <Link>Serialization\BasicSerializer.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Serialization\BidirectionalDictionary.cs">
+      <Link>Serialization\BidirectionalDictionary.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Serialization\ElizaEnumConverter.cs">
+      <Link>Serialization\ElizaEnumConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Serialization\ElizaSerializationBinder.cs">
+      <Link>Serialization\ElizaSerializationBinder.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Serialization\EnumUtility.cs">
+      <Link>Serialization\EnumUtility.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Serialization\EnumValue.cs">
+      <Link>Serialization\EnumValue.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Serialization\IsoDateTimeWithNullConverter.cs">
+      <Link>Serialization\IsoDateTimeWithNullConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Serialization\KnownTypes.cs">
+      <Link>Serialization\KnownTypes.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Common\ApplicationContent\Serialization\ModuleReferenceConverter.cs">
+      <Link>Serialization\ModuleReferenceConverter.cs</Link>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Objects\TestSessions\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\EntityVersionComparison\EntityVersionComparison.csproj">
+      <Project>{b5968b5a-535f-491e-a4f7-0f9d59f510e4}</Project>
+      <Name>EntityVersionComparison</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <PropertyGroup>
+    <VersionFile>..\..\Designer\NOVADesigner\NovaVersion.xml</VersionFile>
+  </PropertyGroup>
+  <Import Project="$(VersionFile)" />
+  <UsingTask TaskName="RegexReplace" TaskFactory="CodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.v12.0.dll">
+    <ParameterGroup>
+      <Path ParameterType="System.String" Required="true" />
+      <Regex ParameterType="System.String" Required="true" />
+      <Replacement ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Reference Include="System.Core" />
+      <Using Namespace="System" />
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Text.RegularExpressions" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+            string content = File.ReadAllText(Path);
+            if (! System.Text.RegularExpressions.Regex.IsMatch(content, Regex)) {
+                Log.LogError("ERROR: file does not match pattern");
+            }
+            content = System.Text.RegularExpressions.Regex.Replace(content, Regex, Replacement);
+            File.WriteAllText(Path, content);
+            return !Log.HasLoggedErrors;
+]]></Code>
+    </Task>
+  </UsingTask>
+  <Target Name="BeforeCompile" Condition="Exists('$(BUILD_SOURCESDIRECTORY)\NovaVersion.txt')">
+    <Message Text="update assemblyinfo.cs with Nova version number" />
+    <PropertyGroup>
+      <VersionFromFile>$([System.IO.File]::ReadAllText("$(BUILD_SOURCESDIRECTORY)\NovaVersion.txt"))</VersionFromFile>
+    </PropertyGroup>
+    <PropertyGroup>
+      <VersionFromFileLength>$(VersionFromFile.Length)</VersionFromFileLength>
+    </PropertyGroup>
+    <PropertyGroup>
+      <NovaChangesetId>$(VersionFromFile.Substring(0, $([MSBuild]::Add($(VersionFromFileLength), -2))))</NovaChangesetId>
+    </PropertyGroup>
+    <PropertyGroup>
+      <NovaVersionNumber>$(MajorVersion).$(MinorVersion).$(NovaChangesetId)</NovaVersionNumber>
+    </PropertyGroup>
+    <Message Text="Nova Version is $(NovaVersionNumber) " />
+    <ItemGroup>
+      <FilesToUpdate Include="$(BUILD_REPOSITORY_LOCALPATH)\PlatformIntegration461\ApplicationContent\Properties\AssemblyInfo.cs">
+        <Regex>(?&lt;=\[assembly:\s*Assembly?Version\(["'])(\d+\.){2,3}\d+(?=["']\)\])</Regex>
+        <Replacement>$(NovaVersionNumber)</Replacement>
+      </FilesToUpdate>
+      <FilesToUpdate Include="$(BUILD_REPOSITORY_LOCALPATH)\PlatformIntegration461\ApplicationContent\Properties\AssemblyInfo.cs">
+        <Regex>(?&lt;=\[assembly:\s*AssemblyFileVersion\(["'])(\d+\.){2,3}\d+(?=["']\)\])</Regex>
+        <Replacement>$(NovaVersionNumber)</Replacement>
+      </FilesToUpdate>
+    </ItemGroup>
+    <Exec Command="attrib -r %(FilesToUpdate.Identity)" />
+    <Message Text="Updating version in %(FilesToUpdate.Identity)" />
+    <RegexReplace Path="%(FilesToUpdate.Identity)" Regex="%(Regex)" Replacement="%(Replacement)" />
+  </Target>
+</Project>

@@ -1,0 +1,166 @@
+﻿@import (reference) "mixins.less";
+
+@definition-color-alternation:		#11ba11;
+@definition-color-variable:			#1111ba;	//#11baba;
+@definition-color-constant:			#11ba11;	//#ba11ba;
+@definition-color-parameter:		#1111ba;
+@definition-color-promptBuilder:	#1111ba;	//#a416e6;
+@definition-color-schedule:			#1111ba;	//#e942fc;
+@definition-color-synthesized:		#8700ff;
+@definition-color-linebreak:		#469BDD;
+@definition-color-definitionList:	#1111ba;	//#41eb41;
+
+@marked-background:					#eeeeee;
+@marked-border:						#eeeeee;
+@marked-border-bound:				green;
+@marked-border-partially:			yellow;
+@marked-border-unbound:				red;
+@marked-border-spoken:				#888888;
+
+@label-color:						#1111ba;	//#0000ff;
+@label-after:						":";
+
+@fontFamily-title:					Arial,Helvetica,sans-serif;
+@fontFamily-sheet:					"Trebuchet MS",Helvetica,sans-serif;
+@fontFamily-editor:					Tahmoa,Geneva,sans-serif;
+@fontFamily-menu:					Verdana, Geneva, sans-serif;
+@fontFamily-note-tag:				"Arial Narrow",Arial,sans-serif;
+
+@font-titleBar-title:				normal	normal	bold	16px		@fontFamily-title;
+@font-sheet-title:					normal	normal	bold	14px		@fontFamily-title;
+@font-sheet-title-minimized:		normal	normal	bold	12px		@fontFamily-title;
+@font-statusBar:					normal	normal	bold	12px		@fontFamily-title;
+@font-grammars-list:				normal	normal	bold	12px		@fontFamily-title;
+@font-toolButton:					normal	normal	normal	 9px/10px	@fontFamily-title;
+@font-title:						normal	normal	bold	14px		@fontFamily-title;
+@font-tabs:							normal	normal	normal	11px		@fontFamily-title;
+@font-editor:						normal	normal	normal	12px		@fontFamily-editor;
+@font-button:						normal	normal	normal	12px		@fontFamily-title;
+
+@font-menu:							normal	normal	bold	12px		@fontFamily-menu;
+@font-menu-unmatched:				normal	normal	normal	12px		@fontFamily-menu;
+
+@dirty-color:							#DCD509;
+@stripe-background:						#dfeffc;
+@stripe-border:							#dfeffc;
+
+@menu-background:						#73d742;
+@strip-background:						#d7be42;
+
+@error-background:						@state-error-color + rgba(0, 0, 0, 0.2);
+
+@widget-content-border:					#a6c9e2;
+@widget-content-background:				#fcfdfd;
+@widget-content-color:					#222222;
+@widget-content-color-disabled:			#cccccc;
+@widget-content-error:					#cd0a0a;
+@widget-content-icon:					#469bdd;
+
+@widget-header-border:					#4297d7;
+@widget-header-background:				#5c9ccc;
+@widget-header-color:					#ffffff;
+@widget-header-icon:					#d8e7f3;
+
+@state-default-border:					#c5dbec;
+@state-default-background:				#dfeffc;
+@state-default-color:					#2e6e9e;
+@state-default-icon:					#6da8d5;
+
+@state-focus-border:					#79b7e7;
+@state-focus-background:				#d0e5f5;
+@state-focus-color:						#1d5987;
+@state-focus-icon:						#217bc0;
+
+@state-hover-border:					#79b7e7;
+@state-hover-background:				#d0e5f5;
+@state-hover-color:						#1d5987;
+@state-hover-icon:						#217bc0;
+
+@state-active-border:					#79b7e9;
+@state-active-background:				#f5f8f9;
+@state-active-color:					#e17009;
+@state-active-icon:						#2e83ff;
+
+@state-highlight-border:				#fad42e;
+@state-highlight-background:			#fbec88;
+@state-highlight-color:					#363636;
+@state-highlight-icon:					#2e83ff;
+
+@state-error-border:					#cd0a0a;
+@state-error-background:				#fef1ec;
+@state-error-color:						#cd0a0a;
+@state-error-icon:						#cd0a0a;
+
+@eliza-menu-border:						#cbf8b8;
+@eliza-menu-background:					#e8fcdf;
+@eliza-menu-color:						#575e53;
+
+@eliza-widget-strip-border:				#f8edb8;
+@eliza-strip-background:				#fcf7df;
+@eliza-strip-color:						#5e5c53;
+
+
+@priority-primary-font-weight:			bold;
+@priority-secondary-opacity:			.35;
+@priority-secondary-background-image:	none;
+
+@state-disabled-opacity:				.35;
+
+@widget-overlay-background:				#aaaaaa;
+@widget-overlay-opacity:				.3;
+
+@widget-shadow-background:				#aaaaaa;
+@widget-shadow-opacity:					.3;
+
+
+@note-normal-background:				#FFFFCE;
+@note-internal-background:				#CCFFFF;
+@note-todo-background:					#FFCCCC;
+@note-goto-background:					#FFFFCE;//#CCCCFF;
+
+@note-tag-background:					#C8C8C8;
+@note-tag-color:						#FFFFFF;
+
+@component-border-color:				#666666;
+
+@flowchart-action-background:			#ffdd88;
+@flowchart-goto-background:				#9BD3E3;
+@flowchart-question-background:			#ccffee;
+@flowchart-statement-background:		#cceeff;
+@flowchart-transfer-background:			#EECCFF;
+
+@flowchart-block-background-1:			#F7F7F7;
+@flowchart-block-background-2:			#EFEFEF;
+@flowchart-block-background-3:			#E7E7E7;
+@flowchart-block-background-4:			#DFDFDF;
+@flowchart-block-background-5:			#D7D7D7;
+@flowchart-block-background-6:			#CFCFCF;
+@flowchart-block-background-7:			#C7C7C7;
+@flowchart-block-background-8:			#BFBFBF;
+
+
+@preview-statement-background:			@flowchart-statement-background;
+@preview-statement-border:				#aaccdd;
+@preview-question-background:			@flowchart-question-background;
+@preview-question-border:				#aaddcc;
+@preview-pardonMe-background:			#77ddaa;
+@preview-pardonMe-border:				#55bb99;
+@preview-reply-background:				#DDDDDD;
+@preview-reply-background:				#BBBBBB;
+@preview-action-background:				#ffdd88;
+@preview-action-border:					#dd8866;
+@preview-message-background:			#aa44ff;
+@preview-message-border:				#8822dd;
+
+//@menu-background:						#73d742;
+//@strip-background:						#d7be42;
+
+@differences-tree-addition:				#1fdd2c;
+@differences-tree-deletion:				#b83333;
+@differences-tree-move:					#0020fe;
+@differences-entity-empty:				#efefef;
+@differences-entity-changed:			#ff8500;
+@differences-text-changed:				#ffb27c;
+@differences-text-added:				#bcffa0;
+@differences-text-deleted:				#ffcece;
+@differences-field-empty:				@differences-entity-empty;

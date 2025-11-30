@@ -1,0 +1,34 @@
+﻿using Eliza.Nova.Common.ApplicationContent.Objects.Definitions;
+using Newtonsoft.Json;
+
+namespace Eliza.Nova.Common.ApplicationContent.Objects.Prompts
+{
+	[JsonObject(MemberSerialization.OptIn)]
+	public abstract class Fragment
+	{
+		#region Properties
+		[JsonIgnore]
+		public		abstract string			PromptText			{ get; }
+		#endregion
+		#region Methods
+		public abstract string Display(DefinitionResolver resolver);
+		/// <summary>
+		/// Builds a list of all Definition Names found in this Fragment
+		/// </summary>
+		/// <param name="foundNames">Add all definitions found here. It will exclude duplicates automatically
+		/// and allows adding null or blank names.</param>
+		/// <param name="source">The object that hosts this PromptList and is identified as the source for
+		/// UniqueDefinitionNames.Filter</param>
+		public virtual void ScanDefinitions(UniqueDefinitionNames foundNames, object source)
+		{
+
+		}
+		#endregion
+		#region IEquatable
+		public bool Equals(Fragment other)
+		{
+			return this.GetType() == other.GetType();
+		}
+		#endregion
+	}
+}

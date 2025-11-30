@@ -1,0 +1,12 @@
+﻿@import (reference) "../../../theme.less";
+
+.editor
+{
+	text-transform: none;
+	.user-select(text);
+
+	&.readonly
+	{
+		.user-select(none);
+	}
+}

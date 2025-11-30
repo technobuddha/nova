@@ -1,0 +1,131 @@
+@import "../../../../theme.less";
+
+.componentAssembly
+{
+	.moduleComponent[type=transfer]
+	{
+		> .border
+		{
+			> .content
+			{
+				position: relative;
+				.flex-container(column);
+
+				> [name=transferLabel],
+				> [name=transferType],
+				> [name=transferNumber],
+				> [name=intro],
+				> [name=music],
+				> [name=whisper],
+				> [name=ivrNavigation],
+				> [name=presence],
+				> [name=postAccept]
+				{
+					.flex-item();
+				}
+
+				> [name=transferType],
+				> [name=transferNumber],
+				> [name=liveAgentApplication],
+				> [name=intro],
+				> [name=music],
+				> [name=whisper],
+				> [name=ivrNavigation],
+				> [name=presence],
+				> [name=postAccept]
+				{
+					.understate();
+					margin-left: 15px;
+				}
+
+				> [name=transferType]
+				{
+					font-style: italic;
+				}
+			}
+		}
+
+		&[transferType=TRANSFER]
+		{
+			> .border
+			{
+				> .content
+				{
+					> [name=liveAgentApplication],
+					> [name=whisper],
+					> [name=presence],
+					> [name=postAccept]
+					{
+						display: none;
+					}
+				}
+			}
+		}
+
+		&[transferType=TRANSFER_WHISPER]
+		{
+			> .border
+			{
+				> .content
+				{
+					> [name=liveAgentApplication],
+					> [name=presence],
+					> [name=postAccept]
+					{
+						display: none;
+					}
+				}
+			}
+		}
+
+		&[transferType=TRANSFER_INTERACTIVE]
+		{
+			> .border
+			{
+				> .content
+				{
+					> [name=liveAgentApplication]
+					{
+						display: none;
+					}
+				}
+			}
+		}
+
+		&[transferType=TRANSFER_LIVEAGENT]
+		{
+			> .border
+			{
+				> .content
+				{
+					> [name=whisper]
+					{
+						display: none;
+					}
+				}
+			}
+		}
+	}
+
+	&.flowchart
+	{
+		.moduleComponent[type=transfer]
+		{
+			border-top-right-radius: 16px;
+			border-bottom-left-radius: 16px;
+
+			> .border
+			{
+				background-color: @flowchart-transfer-background;
+				border-top-right-radius: 16px;
+				border-bottom-left-radius: 16px;
+				padding: 4px;
+
+				> .content
+				{
+					background-color: @flowchart-transfer-background;
+				}
+			}
+		}
+	}
+}

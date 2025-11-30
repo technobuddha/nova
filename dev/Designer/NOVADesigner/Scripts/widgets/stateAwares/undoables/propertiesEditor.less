@@ -1,0 +1,305 @@
+﻿@import (reference) "../../../theme.less";
+.propertiesEditor
+{
+	.flex-container(row);
+
+	.editorContainer
+	{
+		display: flex;
+		flex-direction:column;
+		width: 500px;
+		border: 1px solid @state-active-border;
+		.scrollingRegion
+		{
+			.flex-item(@grow: 1, @shrink: 1);
+
+			overflow-y: auto;
+			max-height: 520px;
+			min-height: 300px;
+			.propertiesEditorGroup
+			{
+
+				.propertiesEditorPropertyHost
+				{
+					.errorContainer
+					{
+						padding: 0;
+						margin:0;
+						width: 16px;
+						visibility:hidden;
+						vertical-align: top;
+						&.error
+						{
+							visibility:visible;
+						}
+
+						img
+						{
+							width:16px;
+						}
+					}
+					.propertyNameContainer
+					{
+						width: 160px;
+						min-width:80px;
+						vertical-align: top;
+						.propertyname
+						{
+					
+						}
+						a.propertyname
+						{
+							text-decoration:none;
+							color: @widget-content-color;
+						}
+
+						a.propertyname:hover
+						{
+							color: @widget-content-color;
+							text-decoration:underline;
+						}
+						a.propertyname:visited
+						{
+							color: @widget-content-color;
+						}
+
+					}
+					.propertyValueContainer
+					{
+						vertical-align: top;
+				
+					}
+					.previewContainer
+					{
+						width:20px;
+					}
+					.importantContainer
+					{
+						&>div
+						{
+							background-image: url('../../../../Images/Buttons/style is not important.png');
+							background-repeat:no-repeat;
+							background-position:left top;
+							width: 15px;
+							height:16px;
+
+							&.important
+							{
+								background-image: url('../../../../Images/Buttons/style is important.png');
+
+							}
+							&.inactive
+							{
+								visibility:hidden;
+							}
+						}
+					}
+
+				}
+
+				&>.header
+				{
+					display: flex;
+					flex-direction: row;
+					padding:4px 2px 2px 4px;
+					font: @font-editor;
+					border: @widget-header-border;
+					background-color: @widget-header-background;
+					color: @widget-header-color;
+					margin-bottom:2px;
+					height: 16px;
+					font-weight: bold;
+					.title
+					{
+						.flex-item(@grow: 0, @shrink: 0);
+					}
+					.collapsedInfo
+					{
+						.flex-item(@grow: 1, @shrink: 1);
+						overflow-x:hidden;
+						text-overflow: ellipsis;
+						white-space:nowrap;
+						font-size: smaller;
+						font-weight:normal;
+						margin:0 10px;
+						padding-top:2px;
+						color: @widget-content-color;
+					}
+					.toggle
+					{
+						.flex-item(@grow: 0, @shrink: 0);
+						background: url(../../../../Images/Icons/16/EEEEEE/expand.png) no-repeat;
+						width: 16px;
+						height: 16px;
+						cursor: default;
+						padding: 0 10px;
+						&:hover
+						{
+							background: url(../../../../Images/Icons/16/CCCCCC/expand.png) no-repeat;			
+						}
+						&.expanded
+						{
+							background: url(../../../../Images/Icons/16/EEEEEE/collapse.png) no-repeat;
+							&:hover
+							{
+								background: url(../../../../Images/Icons/16/CCCCCC/collapse.png) no-repeat;			
+							}
+						}
+					}
+					.clear
+					{
+						.flex-item(@grow: 0, @shrink: 0);
+						background: url(../../../../Images/Icons/16/EEEEEE/rubber.png) no-repeat;
+						width: 16px;
+						height: 16px;
+						cursor: default;
+						padding: 0 10px;
+						&:hover
+						{
+							background: url(../../../../Images/Icons/16/CCCCCC/rubber.png) no-repeat;
+								
+						}
+					}
+
+					&.closed
+					{
+						.toggle
+						{
+					
+						}
+					}
+				}
+				&>.tableContainer
+				{
+					overflow-y:auto;
+					.propertiesEditorPropertyHosts
+					{
+						width: 100%;
+					}
+				}
+				&.AdvancedGroup
+				{
+					display: none;
+				}
+			}
+
+			.paragraph
+			{
+				border: 1px solid @widget-content-border;
+				&[errorID]
+				{
+					border-color: red;
+				}
+			}
+			.propertiesEditorPropertyHost
+			{
+				&.AdvancedProperty
+				{
+					display:none;
+				}
+			}
+		}
+		.commandHeader
+		{
+			.flex-item(@grow: 0, @shrink: 0);
+			>.toolbar
+			{
+				height: 22px;
+				>.ui-button
+				{
+					height: 22px;
+					width: 80px;
+					margin: 0 1px;
+					float: left;
+					>.ui-button-text
+					{
+						margin:2px 2px 0 24px;
+						text-align:left;
+					}
+					>.ui-button-icon-primary 
+					{
+						position: absolute;
+						top: 9px;
+						left: 4px;
+					}
+				}
+			}
+		}
+		.documentation
+		{
+			.flex-item(@grow: 0, @shrink: 0);
+			margin: 5px 2px 2px 2px;
+			padding: 3px;
+			font-size:10px;
+			/*height: 63px;*/
+			min-height: 20px;
+			max-height: 63px;
+			border: 3px groove @widget-content-border;
+			overflow-y:auto;
+			.propertyName
+			{
+				font-weight: bold;
+				float:left;
+			}
+			.more
+			{
+				float:right;
+				a
+				{
+					text-decoration:underline;
+					color: @state-default-color;
+				}
+
+				a:hover
+				{
+					color: @state-hover-color;
+				}
+				a:visited
+				{
+					color: @state-default-color;
+				}
+
+			}
+			.content
+			{
+				clear:both;
+				padding-top:5px;
+				em
+				{
+					font-weight:normal;
+					font-family:Consolas;
+					font-style:normal;
+					background-color: #EEEEEE;
+				}
+			}
+		}
+	}
+	.Advanced
+	{
+		.AdvancedProperty
+		{
+			display: table-row !important;
+		}
+		.AdvancedGroup
+		{
+			display: block !important;		
+		}
+	}
+
+	.protection
+	{
+		position: absolute;
+		top: 0;
+		left: 0;
+		background: #000000 url(/Images/Icons/64/DFEFFC/hourglass.png) center center no-repeat;
+		opacity: .1;
+		width: 100%;
+		height: 100%;
+		z-index: 10;
+	}
+
+}
+.pane.propertiesEditorPane
+{
+	height:100%;
+}

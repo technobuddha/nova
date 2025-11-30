@@ -1,0 +1,22 @@
+﻿@import (reference) "theme.less";
+@import (reference) "ui.less";
+
+/* Theme for Versions that are displayed in the application window, sheets, and displays
+*/
+
+@version-theme-primary-color:					#fBfBfB;
+@version-theme-primary-border-color:			#BBBBBB;
+@version-theme-header-background:				@version-theme-primary-border-color url("../Images/Background/ui-bg_gloss-wave_85_dkbluegreen_500x100.png") 50% 50% repeat-x;
+@version-theme-header-border:					1px solid @version-theme-primary-border-color;
+@version-theme-header-color:					@version-theme-primary-color;
+
+// Currently this class does not cover styles within the assembly sheets
+.VersionTheme
+{
+	&>.ui-widget-header
+	{
+		border: @version-theme-header-border;
+		background: @version-theme-header-background;
+		color: @version-theme-header-color;
+	}
+}

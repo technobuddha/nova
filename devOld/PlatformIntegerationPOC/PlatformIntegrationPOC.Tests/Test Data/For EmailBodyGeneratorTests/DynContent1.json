@@ -1,0 +1,534 @@
+{
+	"$type": "CompleteApplication",
+	"Application": {
+		"$type": "EmailApplication",
+		"Modules": [
+			{
+				"$type": "ModuleReference<EmailModule>",
+				"Reference": 1388671,
+				"Name": "Email Module",
+				"Type": "emailModule",
+				"Order": 0
+			}
+		],
+		"LanguageData": {
+			"en": {
+				"$type": "EmailLanguage",
+				"Rules": {
+					"$type": "ConditionExpression",
+					"ConditionVariable": "User Country",
+					"ConditionOperator": "IS",
+					"ConditionValues": [ "USA" ]
+				},
+				"FromField": {
+					"$type": "PromptList",
+					"IsMarked": false,
+					"List": [
+						{
+							"$type": "StaticPrompt",
+							"Text": "p@b.com"
+						}
+					],
+					"Grammar": null
+				},
+				"SubjectLine": {
+					"$type": "PromptList",
+					"IsMarked": false,
+					"List": [
+						{
+							"$type": "StaticPrompt",
+							"Text": "subject"
+						}
+					],
+					"Grammar": null
+				}
+			},
+			"sp": {
+				"$type": "EmailLanguage",
+				"Rules": {
+					"$type": "ConditionExpression",
+					"ConditionVariable": "User Country",
+					"ConditionOperator": "IS",
+					"ConditionValues": [ "Spain", "Mexico" ]
+				},
+				"FromField": {
+					"$type": "PromptList",
+					"IsMarked": false,
+					"List": [
+						{
+							"$type": "StaticPrompt",
+							"Text": "d@b.com"
+						}
+					],
+					"Grammar": null
+				},
+				"SubjectLine": {
+					"$type": "PromptList",
+					"IsMarked": false,
+					"List": [
+						{
+							"$type": "StaticPrompt",
+							"Text": "subject in Espanol"
+						}
+					],
+					"Grammar": null
+				}
+			}
+		},
+		"Flow": {
+			"$type": "ModuleReference<FlowModule>",
+			"Reference": 1388670,
+			"Name": "[Flow Module]",
+			"Type": "flowModule",
+			"Order": 0
+		},
+		"Name": "DynContent plugin",
+		"ApplicationId": 2891,
+		"ProgramId": 194,
+		"Description": "",
+		"Created": "2016-12-19T18:54:25.1086583Z",
+		"CreatedUser": "Peter Blum",
+		"LastModified": "2016-12-19T18:57:43.4014856Z",
+		"LastModifiedUser": "Peter Blum",
+		"PopulationType": "Adult",
+		"Definitions": {
+			"user euserid": {
+				"$type": "Parameter",
+				"SpokenAs": "AlphaDigits",
+				"Size": 15,
+				"SpokenAsCustomPath": null,
+				"Length": 15,
+				"RetrieveFrom": "User",
+				"InternalValue": "",
+				"ID": "cadc5847-9759-49d6-9b67-c552d2f90956",
+				"Name": "User EUserId",
+				"ReadOnly": true
+			},
+			"user membernumber": {
+				"$type": "Parameter",
+				"SpokenAs": "AlphaDigits",
+				"Size": 15,
+				"SpokenAsCustomPath": null,
+				"Length": 15,
+				"RetrieveFrom": "User",
+				"InternalValue": "",
+				"ID": "d03c8cef-5cdc-4137-9a31-9806b24db63d",
+				"Name": "User MemberNumber",
+				"ReadOnly": true
+			},
+			"user firstname": {
+				"$type": "Parameter",
+				"SpokenAs": "FirstName",
+				"Size": 30,
+				"SpokenAsCustomPath": null,
+				"Length": 30,
+				"RetrieveFrom": "User",
+				"InternalValue": "",
+				"ID": "224741af-2bbd-4cb3-8ecc-200f0e8b7948",
+				"Name": "User FirstName",
+				"ReadOnly": true
+			},
+			"user lastname": {
+				"$type": "Parameter",
+				"SpokenAs": "LastName",
+				"Size": 30,
+				"SpokenAsCustomPath": null,
+				"Length": 30,
+				"RetrieveFrom": "User",
+				"InternalValue": "",
+				"ID": "917918ab-6bb3-4b06-8e68-2c501928ca6d",
+				"Name": "User LastName",
+				"ReadOnly": true
+			},
+			"user dateofbirth": {
+				"$type": "Parameter",
+				"SpokenAs": "Date",
+				"Size": 10,
+				"SpokenAsCustomPath": null,
+				"Length": 10,
+				"RetrieveFrom": "User",
+				"InternalValue": "",
+				"ID": "6a65f916-eca6-4b86-901b-fd5e5f7fe255",
+				"Name": "User DateOfBirth",
+				"ReadOnly": true
+			},
+			"user age": {
+				"$type": "Parameter",
+				"SpokenAs": "Number",
+				"Size": 3,
+				"SpokenAsCustomPath": null,
+				"Length": 3,
+				"RetrieveFrom": "User",
+				"InternalValue": "",
+				"ID": "fd260822-3d9b-4484-a8d0-513147a43886",
+				"Name": "User Age",
+				"ReadOnly": true
+			},
+			"user phonenumber": {
+				"$type": "Parameter",
+				"SpokenAs": "Phone",
+				"Size": 14,
+				"SpokenAsCustomPath": null,
+				"Length": 14,
+				"RetrieveFrom": "User",
+				"InternalValue": "",
+				"ID": "182515dc-cc86-43be-a9ee-8c399e50ead0",
+				"Name": "User PhoneNumber",
+				"ReadOnly": true
+			},
+			"user streetaddress1": {
+				"$type": "Parameter",
+				"SpokenAs": "Address",
+				"Size": 40,
+				"SpokenAsCustomPath": null,
+				"Length": 40,
+				"RetrieveFrom": "User",
+				"InternalValue": "",
+				"ID": "afcd4a16-3fae-4ead-bf4d-a1ecd17ed925",
+				"Name": "User StreetAddress1",
+				"ReadOnly": true
+			},
+			"user streetaddress2": {
+				"$type": "Parameter",
+				"SpokenAs": "Address",
+				"Size": 40,
+				"SpokenAsCustomPath": null,
+				"Length": 40,
+				"RetrieveFrom": "User",
+				"InternalValue": "",
+				"ID": "72018e4f-18e4-4c55-b980-9b19acf83790",
+				"Name": "User StreetAddress2",
+				"ReadOnly": true
+			},
+			"user city": {
+				"$type": "Parameter",
+				"SpokenAs": "Address",
+				"Size": 25,
+				"SpokenAsCustomPath": null,
+				"Length": 25,
+				"RetrieveFrom": "User",
+				"InternalValue": "",
+				"ID": "aacb6821-84ab-4326-9d6b-131945ac286d",
+				"Name": "User City",
+				"ReadOnly": true
+			},
+			"user state": {
+				"$type": "Parameter",
+				"SpokenAs": "Address",
+				"Size": 2,
+				"SpokenAsCustomPath": null,
+				"Length": 2,
+				"RetrieveFrom": "User",
+				"InternalValue": "",
+				"ID": "bbdca3ad-f40f-4a77-ada4-69faa80ac809",
+				"Name": "User State",
+				"ReadOnly": true
+			},
+			"user zipcode": {
+				"$type": "Parameter",
+				"SpokenAs": "Digits",
+				"Size": 5,
+				"SpokenAsCustomPath": null,
+				"Length": 5,
+				"RetrieveFrom": "User",
+				"InternalValue": "",
+				"ID": "dff683c7-fcc1-454e-aebf-0406d2c0918a",
+				"Name": "User ZipCode",
+				"ReadOnly": true
+			},
+			"user country": {
+				"$type": "Parameter",
+				"SpokenAs": "Address",
+				"Size": 2,
+				"SpokenAsCustomPath": null,
+				"Length": 2,
+				"RetrieveFrom": "User",
+				"InternalValue": "",
+				"ID": "15c0328c-e741-4bf4-bd57-bdc320e39cf8",
+				"Name": "User Country",
+				"ReadOnly": true
+			},
+			"user timeshift": {
+				"$type": "Parameter",
+				"SpokenAs": "Number",
+				"Size": 4,
+				"SpokenAsCustomPath": null,
+				"Length": 4,
+				"RetrieveFrom": "User",
+				"InternalValue": "",
+				"ID": "4aac5795-e6e0-4cf4-ba07-e6dae8547f4e",
+				"Name": "User TimeShift",
+				"ReadOnly": true
+			},
+			"user gmttimeshift": {
+				"$type": "Parameter",
+				"SpokenAs": "Number",
+				"Size": 4,
+				"SpokenAsCustomPath": null,
+				"Length": 4,
+				"RetrieveFrom": "User",
+				"InternalValue": "",
+				"ID": "934f0bf7-6d86-4a39-8eb9-731fa347e5f9",
+				"Name": "User GmtTimeshift",
+				"ReadOnly": true
+			},
+			"user lineofbusiness": {
+				"$type": "Variable",
+				"ValueOptions": [ ],
+				"Language": null,
+				"Length": 0,
+				"RetrieveFrom": "User",
+				"InternalValue": "",
+				"ID": "ddb22782-f74c-4e25-b1ea-4f9876510d36",
+				"Name": "User LineOfBusiness",
+				"ReadOnly": false
+			},
+			"user phonetype": {
+				"$type": "Variable",
+				"ValueOptions": [ "Mobile", "Landline" ],
+				"Language": null,
+				"Length": 8,
+				"RetrieveFrom": "User",
+				"InternalValue": "",
+				"ID": "65a47253-21bb-4a60-9fc7-9f24a4cb48d3",
+				"Name": "User PhoneType",
+				"ReadOnly": true
+			},
+			"user gender": {
+				"$type": "Variable",
+				"ValueOptions": [ "M", "F" ],
+				"Language": null,
+				"Length": 1,
+				"RetrieveFrom": "User",
+				"InternalValue": "",
+				"ID": "922e7bbd-d6aa-473b-ae2f-1dae91e6cba7",
+				"Name": "User Gender",
+				"ReadOnly": true
+			},
+			"user isproxy": {
+				"$type": "Variable",
+				"ValueOptions": [ "FALSE", "TRUE" ],
+				"Language": null,
+				"Length": 5,
+				"RetrieveFrom": "User",
+				"InternalValue": "",
+				"ID": "87ac9bb9-3253-4f1b-99ad-ef741df0ad74",
+				"Name": "User IsProxy",
+				"ReadOnly": true
+			},
+			"user isidentified": {
+				"$type": "Variable",
+				"ValueOptions": [ "TRUE", "FALSE" ],
+				"Language": null,
+				"Length": 5,
+				"RetrieveFrom": "User",
+				"InternalValue": "",
+				"ID": "b15c0b99-bd3d-4d88-901d-71bbb6f42d7f",
+				"Name": "User IsIdentified",
+				"ReadOnly": true
+			},
+			"system date": {
+				"$type": "Parameter",
+				"SpokenAs": "Date",
+				"Size": 19,
+				"SpokenAsCustomPath": null,
+				"Length": 19,
+				"RetrieveFrom": "System",
+				"InternalValue": "",
+				"ID": "d0f40ece-0aa9-4664-907e-ec1df971bc88",
+				"Name": "System Date",
+				"ReadOnly": false
+			},
+			"system timeofday": {
+				"$type": "Variable",
+				"ValueOptions": [ "AM", "PM" ],
+				"Language": null,
+				"Length": 2,
+				"RetrieveFrom": "System",
+				"InternalValue": "",
+				"ID": "756547c3-9c5e-47c6-a026-63cdc4fe17c0",
+				"Name": "System TimeOfDay",
+				"ReadOnly": false
+			},
+			"gender": {
+				"$type": "Alternation",
+				"VariableName": "User Gender",
+				"Mappings": {
+					"M": "Male",
+					"F": "Female"
+				},
+				"Length": 6,
+				"ID": "be42f97c-43db-4daf-b2e3-a197d20b9f24",
+				"Name": "Gender",
+				"ReadOnly": false
+			},
+			"greeting": {
+				"$type": "Alternation",
+				"VariableName": "User LineOfBusiness",
+				"Mappings": { },
+				"Length": 0,
+				"ID": "e005212e-6dfa-440f-9f80-04d3786d1b76",
+				"Name": "Greeting",
+				"ReadOnly": false
+			},
+			"he/she": {
+				"$type": "Alternation",
+				"VariableName": "User Gender",
+				"Mappings": {
+					"M": "he",
+					"F": "she"
+				},
+				"Length": 3,
+				"ID": "141a6ff4-b473-4776-9e9f-99a325cadec0",
+				"Name": "he/she",
+				"ReadOnly": false
+			},
+			"him/her": {
+				"$type": "Alternation",
+				"VariableName": "User Gender",
+				"Mappings": {
+					"M": "him",
+					"F": "her"
+				},
+				"Length": 3,
+				"ID": "fa9af1c3-c004-49ca-8533-5090495d5efc",
+				"Name": "him/her",
+				"ReadOnly": false
+			},
+			"his/hers": {
+				"$type": "Alternation",
+				"VariableName": "User Gender",
+				"Mappings": {
+					"M": "his",
+					"F": "hers"
+				},
+				"Length": 4,
+				"ID": "1e8adf98-f210-4d0e-9347-155a59f270fe",
+				"Name": "his/hers",
+				"ReadOnly": false
+			},
+			"his/her": {
+				"$type": "Alternation",
+				"VariableName": "User Gender",
+				"Mappings": {
+					"M": "his",
+					"F": "her"
+				},
+				"Length": 3,
+				"ID": "67fec537-6796-4bdc-a6e1-e029cdd92b5e",
+				"Name": "his/her",
+				"ReadOnly": false
+			},
+			"he's/she's": {
+				"$type": "Alternation",
+				"VariableName": "User Gender",
+				"Mappings": {
+					"M": "he's",
+					"F": "she's"
+				},
+				"Length": 5,
+				"ID": "426110a1-8678-450e-a370-a148a4310582",
+				"Name": "he's/she's",
+				"ReadOnly": false
+			},
+			"timeofday": {
+				"$type": "Alternation",
+				"VariableName": "System TimeOfDay",
+				"Mappings": {
+					"AM": "day",
+					"PM": "evening"
+				},
+				"Length": 7,
+				"ID": "9464844e-7009-47e7-8109-32ba69cba635",
+				"Name": "TimeOfDay",
+				"ReadOnly": false
+			},
+			"day/evening": {
+				"$type": "Alternation",
+				"VariableName": "System TimeOfDay",
+				"Mappings": {
+					"AM": "day",
+					"PM": "evening"
+				},
+				"Length": 7,
+				"ID": "8f0d39f2-6881-40cc-bb2b-0c26bf10845a",
+				"Name": "day/evening",
+				"ReadOnly": false
+			}
+		},
+		"Languages": [ "en", "sp" ],
+		"DefaultLanguage": "en",
+		"Labels": { },
+		"IsRandom": false,
+		"ReleaseStateId": 0
+	},
+	"Modules": {
+		"1388670": {
+			"$type": "FlowModule",
+			"Components": [ ],
+			"Name": "[Flow Module]",
+			"ModuleId": 1388670,
+			"ApplicationId": 2891,
+			"ModuleTags": { },
+			"IsTemplate": false,
+			"BasedOnTemplate": null,
+			"BasedOnCopy": null,
+			"IsRandom": false,
+			"Created": "2016-12-19T18:54:25.1086583Z",
+			"CreatedUser": "Peter Blum",
+			"LastModified": "2016-12-19T18:54:25.1086583Z",
+			"LastModifiedUser": "Peter Blum"
+		},
+		"1388671": {
+			"$type": "EmailModule",
+			"HtmlContent": {
+				"en": "<div>Before Dynamic Content</div>\n\n<div>\n<div class=\"elizadyncontent align-left\" style=\"width: 100%;\">\n<div class=\"elizadyncontent_boxes\">\n<div class=\"elizadyncontent_box\">\n<div class=\"elizadyncontent-title\">Less than 40</div>\n\n<div class=\"elizadyncontent-content\" id=\"row--0\">\n<p>Content Less Than 40</p>\n</div>\n\n<div class=\"elizadyncontent_rules\">{ \"$type\": \"ConditionExpression\", \"ConditionVariable\": \"User Age\", \"ConditionOperator\": \"LESSTHAN\", \"ConditionValues\": [ \"40\" ] }</div>\n</div>\n\n<div class=\"elizadyncontent_box\">\n<div class=\"elizadyncontent-title\">Less than 50</div>\n\n<div class=\"elizadyncontent-content\" id=\"row--1\">\n<p>Content less than 50</p>\n</div>\n\n<div class=\"elizadyncontent_rules\">{ \"$type\": \"ConditionExpression\", \"ConditionVariable\": \"User Age\", \"ConditionOperator\": \"LESSTHAN\", \"ConditionValues\": [ \"50\" ] }</div>\n</div>\n\n<div class=\"elizadyncontent_box active\">\n<div class=\"elizadyncontent-title\">Otherwise</div>\n\n<div class=\"elizadyncontent-content\" id=\"row--2\">\n<p>Content Otherwise</p>\n</div>\n\n<div class=\"elizadyncontent_rules\">\"otherwise_rule\"</div>\n</div>\n</div>\n</div>\n\n<p>&nbsp;</p>\n</div>\n\n<div>&nbsp;</div>\n\n<div>After Dynamic Content</div>\n",
+				"sp": "<div>Content</div>"
+			},
+			"LanguageData": {
+				"en": {
+					"$type": "EmailModuleLanguage",
+					"FromField": {
+						"$type": "PromptList",
+						"IsMarked": false,
+						"List": [ ],
+						"Grammar": null
+					},
+					"SubjectLine": {
+						"$type": "PromptList",
+						"IsMarked": false,
+						"List": [ ],
+						"Grammar": null
+					}
+				},
+				"sp": {
+					"$type": "EmailModuleLanguage",
+					"FromField": {
+						"$type": "PromptList",
+						"IsMarked": false,
+						"List": [ ],
+						"Grammar": null
+					},
+					"SubjectLine": {
+						"$type": "PromptList",
+						"IsMarked": false,
+						"List": [ ],
+						"Grammar": null
+					}
+				}
+			},
+			"Name": "Email Module",
+			"ModuleId": 1388671,
+			"ApplicationId": 2891,
+			"ModuleTags": { },
+			"IsTemplate": false,
+			"BasedOnTemplate": null,
+			"BasedOnCopy": null,
+			"IsRandom": false,
+			"Created": "2016-12-19T18:57:43.4014856Z",
+			"CreatedUser": "Peter Blum",
+			"LastModified": "2016-12-19T18:57:43.4014856Z",
+			"LastModifiedUser": "Peter Blum"
+		}
+	}
+}

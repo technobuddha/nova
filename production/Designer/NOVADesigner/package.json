@@ -1,0 +1,13 @@
+{
+	"jshintConfig":
+	{
+		"asi": true,
+		"esnext": true,
+		"-W033": true,
+
+		"options":
+		{
+			"-W033": true
+		}
+	}
+}

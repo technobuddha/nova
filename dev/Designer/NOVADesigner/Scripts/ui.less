@@ -1,0 +1,766 @@
+﻿@import (reference) "theme.less";
+
+body,
+html
+{
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+}
+
+/* this matches Chrome's built in style applied. It is here to document and help in overridding for themes */
+:focus
+{
+	outline: -webkit-focus-ring-color auto 5px;
+	outline-color: -webkit-focus-ring-color;
+	outline-style: auto;
+	outline-width: 5px;
+}
+
+.unexpected-error
+{
+	font: @font-editor;
+
+	.error
+	{
+		border: 1px solid @state-default-border;
+
+		>.message
+		{
+			.flex-container(row);
+
+			>div:nth-child(1)
+			{
+				.flex-item(@grow: 1);
+
+				font-weight: bold;
+				margin: 8px 2px 8px 2px;
+			}
+
+			>div:nth-child(2)
+			{
+				.flex-item();
+
+				>textarea
+				{
+					display: none;
+				}
+
+				>.ui-button
+				{
+					height: 20px;
+					width: 24px;
+					margin: 4px 2px 2px 2px;
+				}
+			}
+		}
+
+		>details
+		{
+			>table
+			{
+				margin: 4px 0 0 0;
+				width: 100%;
+
+				&,th,td
+				{
+					border: 1px solid black;
+					border-contract: contract;
+				}
+
+				th,td
+				{
+					padding: 4px;
+					text-align: left;
+				}
+
+				th:nth-child(1),
+				td:nth-child(1)
+				{
+					width: 32%;
+				}
+
+				td:nth-child(2),
+				th:nth-child(2),
+				td:nth-child(3),
+				th:nth-child(3)
+				{
+					width: 8%;
+					text-align: right;
+				}
+
+				th:nth-child(4),
+				td:nth-child(4)
+				{
+					width: 52%;
+				}
+			}
+		}
+	}
+}
+
+[placeholder]:empty:after
+{
+	content: attr(placeholder); color: silver;
+}
+
+table.stripe
+{
+	border-color: @stripe-border;
+
+	> tbody
+	{
+		border-color: @stripe-border;
+
+		> tr
+		{
+			background-color: @widget-content-background;
+			border-color: @widget-content-border;
+
+			> td
+			{
+				border-color: @widget-content-border;
+			}
+
+			&:not(.marginal):nth-child(odd)
+			{
+				background-color: @stripe-background;
+				border-color: @stripe-border;
+
+				> td
+				{
+					border-color: @stripe-border;
+				}
+			}
+		}
+	}
+}
+
+.eliza-widget-menu
+{
+	border: 1px solid @menu-background;
+	background: @eliza-menu-color url("../Images/Background/ui-bg_gloss-wave_85_e8fcdf_500x100.png") 50% 50% repeat-x;
+	color: #333333;
+}
+
+.eliza-widget-strip
+{
+	border: 1px solid @strip-background;
+	background: @eliza-strip-color url("../Images/Background/ui-bg_gloss-wave_85_fcf7df_500x100.png") 50% 50% repeat-x;
+	color: #333333;
+}
+
+.ui-state-active-text,
+.ui-widget-content .ui-state-active-text,
+.ui-widget-header .ui-state-active-text
+{
+	font-weight: bold;
+	color: @state-active-color;
+}
+
+.ui-state-active-text a,
+.ui-state-active-text a:link,
+.ui-state-active-text a:visited
+{
+	color: @state-active-color;
+	text-decoration: none;
+}
+
+.ui-state-active-text .ui-icon, .ui-state-active-text.ui-icon
+{
+	background-image: url("/ThirdParty/jquery-ui-1.11.4.custom/images/ui-icons_f9bd01_256x240.png");
+}
+
+.icons(@images)
+{
+	&.eliza-icon-menu
+	{
+		background-image: url("@{images}/menu.png");
+
+	}
+	&.eliza-icon-rename
+	{
+		background-image: url("@{images}/rename.png");
+	}
+
+	&.eliza-icon-checkbox-on
+	{
+		background-image: url("@{images}/checkbox-on.png");
+	}
+
+	&.eliza-icon-checkbox-off
+	{
+		background-image: url("@{images}/checkbox-off.png");
+	}
+
+	&.eliza-icon-minimize
+	{
+		background-image: url("@{images}/minimize.png");
+	}
+
+	&.eliza-icon-maximize
+	{
+		background-image: url("@{images}/maximize.png");
+	}
+
+	&.eliza-icon-properties
+	{
+		background-image: url("@{images}/properties.png");
+	}
+
+	&.eliza-icon-flow
+	{
+		background-image: url("@{images}/flow.png");
+	}
+
+	&.eliza-icon-output
+	{
+		background-image: url("@{images}/output.png");
+	}
+
+	&.eliza-icon-genders
+	{
+		background-image: url("@{images}/genders.png");
+	}
+
+	&.eliza-icon-languages
+	{
+		background-image: url("@{images}/languages.png");
+	}
+
+	&.eliza-icon-voice-talents
+	{
+		background-image: url("@{images}/voice-talents.png");
+	}
+
+	&.eliza-icon-upload
+	{
+		background-image: url("@{images}/upload.png");
+	}
+
+	&.eliza-icon-search
+	{
+		background-image: url("@{images}/search.png");
+	}
+
+	&.eliza-icon-close
+	{
+		background-image: url("@{images}/close.png");
+	}
+
+	&.eliza-icon-modules
+	{
+		background-image: url("@{images}/modules.png");
+	}
+
+	&.eliza-icon-folder-full
+	{
+		background-image: url("@{images}/folder-full.png");
+	}
+
+	&.eliza-icon-folder-empty
+	{
+		background-image: url("@{images}/folder-empty.png");
+	}
+
+	&.eliza-icon-customer
+	{
+		background-image: url("@{images}/customer.png");
+	}
+
+	&.eliza-icon-program
+	{
+		background-image: url("@{images}/program.png");
+	}
+
+	&.eliza-icon-application
+	{
+		background-image: url("@{images}/application.png");
+	}
+
+	&.eliza-icon-new
+	{
+		background-image: url("@{images}/new.png");
+	}
+
+	&.eliza-icon-inbound
+	{
+		background-image: url("@{images}/inbound.png");
+	}
+
+	&.eliza-icon-outbound
+	{
+		background-image: url("@{images}/outbound.png");
+	}
+
+	&.eliza-icon-return-home
+	{
+		background-image: url("@{images}/return-home.png");
+	}
+
+	&.eliza-icon-split-vertical
+	{
+		background-image: url("@{images}/split-vertical.png");
+	}
+
+	&.eliza-icon-split-horizontal
+	{
+		background-image: url("@{images}/split-horizontal.png");
+	}
+
+	&.eliza-icon-window
+	{
+		background-image: url("@{images}/window.png");
+	}
+
+	&.eliza-icon-overflow
+	{
+		background-image: url("@{images}/overflow.png");
+	}
+
+	&.eliza-icon-view
+	{
+		background-image: url("@{images}/view.png");
+	}
+
+	&.eliza-icon-library
+	{
+		background-image: url("@{images}/library.png");
+	}
+
+	&.eliza-icon-grammars
+	{
+		background-image: url("@{images}/grammars.png");
+	}
+
+	&.eliza-icon-definitions
+	{
+		background-image: url("@{images}/definitions.png");
+	}
+
+	&.eliza-icon-versions
+	{
+		background-image: url("@{images}/versions.png");
+	}
+
+	&.eliza-icon-filter
+	{
+		background-image: url("@{images}/filter.png");
+	}
+
+	&.eliza-icon-values
+	{
+		background-image: url("@{images}/values.png");
+	}
+
+	&.eliza-icon-puzzle
+	{
+		background-image: url("@{images}/puzzle.png");
+	}
+
+	&.eliza-icon-profile
+	{
+		background-image: url("@{images}/profile.png");
+	}
+
+	&.eliza-icon-pane-single
+	{
+		background-image: url("@{images}/pane-single.png");
+	}
+
+	&.eliza-icon-pane-double
+	{
+		background-image: url("@{images}/pane-double.png");
+	}
+
+	&.eliza-icon-open
+	{
+		background-image: url("@{images}/open.png");
+	}
+
+	&.eliza-icon-closed
+	{
+		background-image: url("@{images}/closed.png");
+	}
+
+	&.eliza-icon-hold
+	{
+		background-image: url("@{images}/hold.png");
+	}
+
+	&.eliza-icon-question
+	{
+		background-image: url("@{images}/question.png");
+	}
+
+	&.eliza-icon-recorded
+	{
+		background-image: url("@{images}/recorded.png");
+	}
+
+	&.eliza-icon-save
+	{
+		background-image: url("@{images}/save.png");
+	}
+
+	&.eliza-icon-save-all
+	{
+		background-image: url("@{images}/save-all.png");
+	}
+
+	&.eliza-icon-warning
+	{
+		background-image: url("@{images}/warning.png");
+	}
+
+	&.eliza-icon-undefined
+	{
+		background-image: url("@{images}/undefined.png");
+	}
+
+	&.eliza-icon-find
+	{
+		background-image: url("@{images}/find.png");
+	}
+
+	&.eliza-icon-replace
+	{
+		background-image: url("@{images}/replace.png");
+	}
+
+	&.eliza-icon-replace-all
+	{
+		background-image: url("@{images}/replace-all.png");
+	}
+
+	&.eliza-icon-module
+	{
+		background-image: url("@{images}/module.png");
+	}
+
+	&.eliza-icon-error
+	{
+		background-image: url("@{images}/error.png");
+	}
+
+	&.eliza-icon-user
+	{
+		background-image: url("@{images}/user.png");
+	}
+
+	&.eliza-icon-compare
+	{
+		background-image: url("@{images}/compare.png");
+	}
+
+	&.eliza-icon-text
+	{
+		background-image: url("@{images}/text.png");
+	}
+
+	&.eliza-icon-script
+	{
+		background-image: url("@{images}/script.png");
+	}
+
+	&.eliza-icon-refresh
+	{
+		background-image: url("@{images}/refresh.png");
+	}
+
+	&.eliza-icon-link
+	{
+		background-image: url("@{images}/link.png");
+	}
+
+	&.eliza-icon-system
+	{
+		background-image: url("@{images}/system.png");
+	}
+
+	&.eliza-icon-internal
+	{
+		background-image: url("@{images}/internal.png");
+	}
+
+	&.eliza-icon-alternation
+	{
+		background-image: url("@{images}/alternation.png");
+	}
+
+	&.eliza-icon-schedule
+	{
+		background-image: url("@{images}/schedule.png");
+	}
+
+	&.eliza-icon-constant
+	{
+		background-image: url("@{images}/constant.png");
+	}
+
+	&.eliza-icon-synthesized
+	{
+		background-image: url("@{images}/synthesized.png");
+	}
+
+	&.eliza-icon-storage
+	{
+		background-image: url("@{images}/storage.png");
+	}
+
+	&.eliza-icon-search-simple
+	{
+		background-image: url("@{images}/search-simple.png");
+	}
+
+	&.eliza-icon-search-complex
+	{
+		background-image: url("@{images}/search-complex.png");
+	}
+
+	&.eliza-icon-download
+	{
+		background-image: url("@{images}/download.png");
+	}
+
+	&.eliza-icon-test
+	{
+		background-image: url("@{images}/test.png");
+	}
+
+	&.eliza-icon-build
+	{
+		background-image: url("@{images}/build.png");
+	}
+
+	&.eliza-icon-builder
+	{
+		background-image: url("@{images}/magic.png");
+	}
+
+	&.eliza-icon-review-resolve
+	{
+		background-image: url("@{images}/review-resolve.png");
+	}
+
+	&.eliza-icon-review-edit
+	{
+		background-image: url("@{images}/review-edit.png");
+	}
+
+	&.eliza-icon-review-view
+	{
+		background-image: url("@{images}/review-view.png");
+	}
+
+	&.eliza-icon-list
+	{
+		background-image: url("@{images}/list.png");
+	}
+
+	&.eliza-icon-format
+	{
+		background-image: url("@{images}/format.png");
+	}
+
+	&.eliza-icon-function
+	{
+		background-image: url("@{images}/function.png");
+	}
+
+	&.eliza-icon-recording
+	{
+		background-image: url("@{images}/recording.png");
+	}
+
+	&.eliza-icon-email
+	{
+		background-image: url("@{images}/close-envelope.png");
+	}
+
+	&.eliza-icon-rubber
+	{
+		background-image: url("@{images}/rubber.png");
+	}
+	&.eliza-icon-collapse
+	{
+		background-image: url("@{images}/collapse.png");
+
+	}
+	&.eliza-icon-expand
+	{
+		background-image: url("@{images}/expand.png");
+
+	}
+}
+
+
+.ui-icon
+{
+	.user-select(none);
+
+	&.eliza-icon-menu,
+	&.eliza-icon-rename,
+	&.eliza-icon-checkbox-on,
+	&.eliza-icon-checkbox-off,
+	&.eliza-icon-minimize,
+	&.eliza-icon-maximize,
+	&.eliza-icon-properties,
+	&.eliza-icon-flow,
+	&.eliza-icon-output,
+	&.eliza-icon-genders,
+	&.eliza-icon-languages,
+	&.eliza-icon-voice-talents,
+	&.eliza-icon-upload,
+	&.eliza-icon-search,
+	&.eliza-icon-close,
+	&.eliza-icon-modules,
+	&.eliza-icon-folder-full,
+	&.eliza-icon-folder-empty,
+	&.eliza-icon-customer,
+	&.eliza-icon-program,
+	&.eliza-icon-application,
+	&.eliza-icon-new,
+	&.eliza-icon-inbound,
+	&.eliza-icon-outbound,
+	&.eliza-icon-return-home,
+	&.eliza-icon-split-vertical,
+	&.eliza-icon-split-horizontal,
+	&.eliza-icon-window,
+	&.eliza-icon-view,
+	&.eliza-icon-library,
+	&.eliza-icon-grammars,
+	&.eliza-icon-definitions,
+	&.eliza-icon-versions,
+	&.eliza-icon-filter,
+	&.eliza-icon-values,
+	&.eliza-icon-puzzle,
+	&.eliza-icon-profile,
+	&.eliza-icon-pane-single,
+	&.eliza-icon-pane-double,
+	&.eliza-icon-open,
+	&.eliza-icon-closed,
+	&.eliza-icon-hold,
+	&.eliza-icon-question,
+	&.eliza-icon-recorded,
+	&.eliza-icon-save,
+	&.eliza-icon-save-all,
+	&.eliza-icon-warning,
+	&.eliza-icon-undefined,
+	&.eliza-icon-module,
+	&.eliza-icon-error,
+	&.eliza-icon-user,
+	&.eliza-icon-compare,
+	&.eliza-icon-text,
+	&.eliza-icon-script,
+	&.eliza-icon-refresh,
+	&.eliza-icon-link,
+	&.eliza-icon-system,
+	&.eliza-icon-internal,
+	&.eliza-icon-alternation,
+	&.eliza-icon-schedule,
+	&.eliza-icon-constant,
+	&.eliza-icon-synthesized,
+	&.eliza-icon-storage,
+	&.eliza-icon-search-simple,
+	&.eliza-icon-search-complex,
+	&.eliza-icon-download,
+	&.eliza-icon-test,
+	&.eliza-icon-build,
+	&.eliza-icon-builder,
+	&.eliza-icon-review-resolve,
+	&.eliza-icon-review-edit,
+	&.eliza-icon-review-view,
+	&.eliza-icon-list,
+	&.eliza-icon-format,
+	&.eliza-icon-function,
+	&.eliza-icon-recording,
+	&.eliza-icon-eliza-icon-email
+	{
+		background-position: 0 0;
+	}
+
+	&, .ui-widget-content &
+	{
+		.icons(~"../Images/Icons/16/469BDD");
+	}
+
+	.ui-widget-header &
+	{
+		.icons(~"../Images/Icons/16/D8E7F3");
+	}
+
+	.ui-state-default &, &.ui-state-default
+	{
+		.icons(~"../Images/Icons/16/6DA8D5");
+	}
+
+	.ui-state-hover &, &.ui-state-hover,
+	.ui-state-focus &, &.ui-state-focus
+	{
+		.icons(~"../Images/Icons/16/217BC0");
+	}
+
+	.ui-state-active &, &.ui-state-active,
+	.ui-state-active-text &, &.ui-state-active-text
+	{
+		.icons(~"../Images/Icons/16/F9BD01");
+	}
+
+	.ui-state-highlight &, &.ui-state-highlight
+	{
+		.icons(~"../Images/Icons/16/2E83FF");
+	}
+
+	.ui-state-error &, &.ui-state-error,
+	.ui-state-error-text &, &.ui-sate-error-text
+	{
+		.icons(~"../Images/Icons/16/CD0A0A");
+	}
+
+	.ui-state-valid &, &.ui-state-valid
+	{
+		.icons(~"../Images/Icons/16/88EF5B");
+	}
+}
+
+input[errorID],
+textarea[errorID],
+select[errorID]
+{
+	border-color: red;
+}
+
+.settings
+{
+	.group
+	{
+		width: 280px;
+		vertical-align:top;
+		.line
+		{
+			height: 18px;
+			padding-top:5px;
+			.flex-container(row);
+			.settingLabel
+			{
+				.flex-item();
+				width: 200px;
+				padding-left:3px;
+			}
+			.settingValue
+			{
+				.flex-item();
+				width: 80px;
+
+				&.center
+				{
+					text-align:center;
+				}
+			}
+		}
+	}	
+}
+

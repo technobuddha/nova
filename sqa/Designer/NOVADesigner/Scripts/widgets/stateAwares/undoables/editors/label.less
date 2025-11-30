@@ -1,0 +1,19 @@
+﻿@import (reference) "../../../../theme.less";
+
+.label-editor
+{
+	.understate(bold);
+	color: @label-color;
+	text-transform: uppercase;
+	border: 1px solid transparent;
+
+	&:after
+	{
+		content: "@{label-after}";
+	}
+
+	&[errorID]
+	{
+		border-color: @state-error-border;
+	}
+}

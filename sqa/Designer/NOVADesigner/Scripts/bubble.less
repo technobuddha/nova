@@ -1,0 +1,88 @@
+@import (reference) "theme.less";
+
+.bubble
+{
+	margin: 0 0 12px 0;
+	padding: 8px;
+	background-color: @state-highlight-background;
+	border: 4px solid @state-highlight-border;
+	border-radius: 10px;
+	font: normal normal normal 10px @fontFamily-title;
+	color: @state-highlight-color;
+	.user-select(none);
+	z-index: 888;
+	position: absolute;
+
+	&:after
+	{
+		width: 12px;
+		height: 12px;
+		border-width: 0 4px 4px 0;
+		border-style: solid;
+		border-color: @state-highlight-border;
+		background-color: @state-highlight-background;
+		position: absolute;
+		content: " ";
+		.clip-path(polygon(0px 0px, 16px 0px, 16px 40px, 0px 12px, 12px 0px));
+	}
+
+	&.top:after
+	{
+		top: -11px;
+		.transform(rotate(225deg));
+	}
+
+	&.bottom:after
+	{
+		bottom: -11px;
+		.transform(rotate(45deg));
+	}
+
+	&.left:after
+	{
+		left: 6px;
+	}
+
+	&.right:after
+	{
+		right: 6px;
+	}
+
+	&.user,
+	&.user:after
+	{
+		background-color: #88EF5B;
+		border-color: #57E717;
+	}
+
+	&.error,
+	&.error:after
+	{
+		background-color: @state-error-background;
+		border-color: @state-error-border;
+		color: @state-error-color;
+	}
+
+	&.question,
+	&.question:after
+	{
+		font-weight: bold;
+		color: #ffffff;
+		background-color: #A684FB;
+		border-color: #6F39F9;
+	}
+
+	>.close
+	{
+		margin: -10px -4px 0 0;
+		text-align: right;
+		font-size: 14px;
+		float: right;
+	}
+
+	p
+	{
+		margin: 0;
+	}
+}
+

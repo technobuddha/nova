@@ -1,0 +1,61 @@
+﻿@import (reference) "../theme.less";
+
+.pager
+{
+	.flex-item(@shrink: 0);
+	height: 18px;
+	padding: 2px 0 0 0;
+	text-align: center;
+	white-space:nowrap;
+
+	> .ui-button
+	{
+		height: 16px;
+		width: 16px;
+		margin: 0 1px 2px 1px;
+		border:none;
+		background:none;
+		&.ui-state-focus
+		{
+			.ui-button-icon-primary
+			{
+				background-image: url(../../ThirdParty/jquery-ui-1.11.4.custom/images/ui-icons_6da8d5_256x240.png);
+			}
+		}
+		&.ui-state-hover
+		{
+			.ui-button-icon-primary
+			{
+				background-image: url(../../ThirdParty/jquery-ui-1.11.4.custom/images/ui-icons_217bc0_256x240.png);
+			}
+		}
+
+		&.first
+		{
+
+		}
+		&.prev
+		{
+
+		}
+		&.next
+		{
+
+		}
+		&.last
+		{
+
+		}
+	}
+
+	.pageInfo
+	{
+		font: bold 12px @fontFamily-title;
+		margin: 0 5px 0 5px;
+		white-space:nowrap;
+	}
+	.noPages
+	{
+		
+	}
+}

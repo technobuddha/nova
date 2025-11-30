@@ -1,0 +1,112 @@
+﻿/* HTMLPreview uses an <iframe> to show the body of the email. 
+	That content does not have access to any css in the Nova app.
+	This file contains any formatting to reflect errors inside of that content.
+	HTMLPreview adds a <link> to this file.
+	This file should not be loaded by Nova app itself.
+*/
+
+body
+{
+	font-size:12px;
+}
+
+.definitionError
+{
+	border: 1px solid red;
+	padding:2px;
+	color: red;
+}
+.elizadefinition.error
+{
+	display:inline-block;
+	padding: 2px;
+	border: 1px solid red;
+
+}
+.elizadefinition.error:before
+{
+	width:16px;
+	height: 16px;
+	display:inline-block;
+	content: " ";
+	padding-right: 2px;
+	padding-top: 1px;
+	background-repeat: no-repeat;
+	vertical-align: text-bottom;
+	background-image: url(../Images/Icons/16/CD0A0A/definitions.png);
+}
+
+.elizacondition.error
+{
+	display:inline-block;
+	padding: 2px;
+	border: 1px solid red;
+}
+.elizacondition.error:before
+{
+	height: 16px;
+	display:inline-block;
+	content: "CONDITION";
+	padding-right: 2px;
+	padding-top: 1px;
+	color: #e17009;
+}
+.elizacondition.error .errorMessage
+{
+	color: red;
+}
+.elizacondition.error .conditionRule
+{
+	color: #666666;
+}
+a.error {
+	display: inline-block;
+	padding: 2px;
+	border: 1px solid red;
+	text-decoration:none;
+}
+a.error:before
+{
+	height: 16px;
+	display:inline-block;
+	content: "LINK";
+	padding-right: 2px;
+	padding-top: 1px;
+	color: #e17009;
+}
+a.error .errorMessage
+{
+	color: red;
+}
+a.error .urlFound
+{
+	color: #666666;
+}
+
+.previewError
+{
+	text-align:center;
+	vertical-align:middle;
+	color: red;
+}
+
+.enclosure
+{
+	color: blue;
+}
+.tagname
+{
+	color: brown;
+}
+.attributename
+{
+	color: red;
+}
+.attributevalue
+{
+	color: blue;
+}
+.nestingtext
+{
+	background-color:#F8F8F8;
+}

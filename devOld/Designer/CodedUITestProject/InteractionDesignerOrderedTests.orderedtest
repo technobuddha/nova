@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<OrderedTest name="interactiondesignerorderedtests" storage="c:\engineering\cloudx\interactiondesignerui\codeduitestproject\interactiondesignerorderedtests.orderedtest" id="f11b6cde-0b32-43be-b017-5d637b0871dd" continueAfterFailure="true" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <TestLinks>
+    <TestLink id="02d1da1a-bb79-1526-e258-c58dace66ccd" name="CreateNewAutomationTestFolderTest" storage="bin\release\codeduitestproject.dll" type="Microsoft.VisualStudio.TestTools.TestTypes.Unit.UnitTestElement, Microsoft.VisualStudio.QualityTools.Tips.UnitTest.ObjectModel, Version=12.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+    <TestLink id="c8a04ed8-b7da-70e0-ed15-496056de5d24" name="CreateNewSpeechApplicationTest" storage="bin\release\codeduitestproject.dll" type="Microsoft.VisualStudio.TestTools.TestTypes.Unit.UnitTestElement, Microsoft.VisualStudio.QualityTools.Tips.UnitTest.ObjectModel, Version=12.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+    <TestLink id="5c21fe2b-488f-2d93-10a9-fc9e99a7b803" name="CreateNewSMSApplicationTest" storage="bin\release\codeduitestproject.dll" type="Microsoft.VisualStudio.TestTools.TestTypes.Unit.UnitTestElement, Microsoft.VisualStudio.QualityTools.Tips.UnitTest.ObjectModel, Version=12.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  </TestLinks>
+</OrderedTest>

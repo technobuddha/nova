@@ -1,0 +1,65 @@
+﻿@import (reference) "../theme.less";
+
+.statusBar
+{
+	.flex-container(row);
+	position: absolute;
+	font: @font-statusBar;
+
+	> .section
+	{
+		.flex-item(@grow: 1);
+		height: 14px;
+		border-top: #CCCCCC solid 2px;
+		border-right: #CCCCCC solid 2px;
+		padding: 2px;
+		background-color: #EEEEEE;
+
+		&.errorMessage
+		{
+			color: red;
+		}
+
+		&.dispatchIndicator
+		{
+			flex-grow: 0;
+			width: 50px;
+
+			> img
+			{
+				display: none;
+			}
+
+			&.priority0,
+			&.priority1
+			{
+				> img
+				{
+					display: block;
+				}
+			}
+		}
+
+		&.clipboard
+		{
+			flex-grow: 0;
+			width:  20px;
+
+			&>span.ui-icon
+			{
+				margin: -2px auto 0 auto;
+			}
+		}
+
+		&.version
+		{
+			flex-grow: 0;
+			flex-shrink: 0;
+			width: 100px;
+
+			font-weight: normal;
+			text-align: center;
+		}
+	}
+}
+

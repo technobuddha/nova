@@ -1,0 +1,59 @@
+@import (reference) "../../../../theme.less";
+
+.moduleComponent
+{
+	&[type=scriptSnippet]
+	{
+		> .border
+		{
+			> .content
+			{
+				.flex-container(row);
+				min-height: 36px;
+
+				> .ui-icon,
+				> [name=description]
+				{
+					.flex-item();
+				}
+
+				> .ui-icon
+				{
+					width: 16px;
+					height: 16px;
+					margin-right: 4px;
+				}
+			}
+		}
+	}
+}
+
+.scriptSnippetEditor
+{
+	.container
+	{
+		font: 10pt Consolas,'Courier New',monospace;
+
+		> .comment
+		{
+			color: #008000;
+		}
+
+		> .function
+		{
+			> span:nth-child(1)
+			{
+				color: #0000FF;
+				margin: 0 6px 0 0;
+			}
+		}
+
+		> [name=scriptContent]
+		{
+			resize: none;
+			margin: 5px 0 2px 20px;
+			width:	740px;
+			height: 376px;
+		}
+	}
+}

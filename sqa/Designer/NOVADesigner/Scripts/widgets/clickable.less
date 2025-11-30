@@ -1,0 +1,19 @@
+﻿@import (reference) "../theme.less";
+
+.clickable
+{
+	cursor: pointer;
+	border: 1px solid transparent;
+	border-radius: 8px;
+
+	&:hover
+	{
+		border-color: @state-active-color;
+	}
+	.readonly &,.readonly &:hover
+	{
+		border-color: transparent !important;
+		outline-style:none;
+		cursor: default;
+	}
+}

@@ -1,0 +1,184 @@
+@import (reference) "../../../theme.less";
+
+.componentAssembly
+{
+	.moduleComponent
+	{
+		.flex-item();
+		position: relative;
+		background-color: @widget-content-background;
+		padding: 1px;
+		font: normal normal normal 12px @fontFamily-editor;
+		.user-select(none);
+		text-align: left;
+
+		> .border
+		{
+			height: 100%;
+
+			> .content
+			{
+				position: relative;
+				background-color: @widget-content-background;
+				width: 100%;
+				height: 100%;
+			}
+		}
+
+		.filter
+		{
+			background-color: #CCCCCC;
+			border: 1px solid #AAAAAA;
+			padding: 0 0 2px 6px;
+			margin: 2px;
+			width: 26px;
+			font: normal normal normal 8px @fontFamily-editor;
+			color: #FFFFFF;
+			cursor: pointer;
+			display: none;
+		}
+
+		p
+		{
+			margin: 0;
+			padding: 0;
+		}
+
+		.block,
+		.description
+		{
+			margin: 1px 4px 1px 0px;
+		}
+
+		.action
+		{
+			.understate(uppercase);
+		}
+
+		.description
+		{
+			.understate();
+			display: none;
+		}
+
+		&.editor-open,
+		&.hover
+		{
+			.action,
+			.description
+			{
+				display: inline;
+				color: #DD8800;
+			}
+		}
+
+		&.filtered
+		{
+			> :not(.filter)
+			{
+				display: none;
+			}
+
+			> .filter
+			{
+				display: block;
+			}
+		}
+
+		&[errorID]
+		{
+			background-color: rgba(255, 0, 0, 0.25);
+			border-color: rgba(255, 0, 0, 0.25);
+		}
+	}
+
+	&:not(.flowchart)
+	{
+		.moduleComponent
+		{
+			width: calc(~"100% - 4px");
+
+			&.hover
+			{
+				background-color: @component-border-color;
+			}
+		}
+	}
+
+	&.flowchart
+	{
+		.moduleComponent
+		{
+			background-color:@component-border-color;
+			padding: 1px;
+			margin: 0 auto;
+			display: inline-block;
+
+			> .border
+			{
+				>.content
+				{
+					min-width: 200px;
+				}
+			}
+
+			&.hover
+			{
+				background-color: #ff00dc;
+			}
+		}
+
+		.block > .border > .content
+		{
+			background-color: @flowchart-block-background-1;
+
+			.block > .border > .content
+			{
+				background-color: @flowchart-block-background-2;
+
+				.block > .border > .content
+				{
+					background-color: @flowchart-block-background-3;
+
+					.block > .border > .content
+					{
+						background-color: @flowchart-block-background-4;
+
+						.block > .border > .content
+						{
+							background-color: @flowchart-block-background-5;
+
+							.block > .border > .content
+							{
+								background-color: @flowchart-block-background-6;
+
+								.block > .border > .content
+								{
+									background-color: d@flowchart-block-background-7;
+
+									.block > .border > .content
+									{
+										background-color: @flowchart-block-background-8;
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+.moduleComponent
+{
+	.paragraph,
+	.promptList,
+	.inputEditor,
+	.semantics,
+	.list li
+	{
+		background-color: transparent;
+		border: 1px solid transparent;
+	}
+}

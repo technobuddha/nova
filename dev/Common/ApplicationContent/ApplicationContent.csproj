@@ -1,0 +1,419 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{8DE1500C-0BD2-4AB0-A15C-72F456236DE7}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Eliza.Nova.Common.ApplicationContent</RootNamespace>
+    <AssemblyName>Eliza.Nova.Common.ApplicationContent</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>TRACE;DEBUG</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>
+    </DocumentationFile>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Upgrading|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Upgrading\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;UPGRADING</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Development|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Development\</OutputPath>
+    <DefineConstants>TRACE;DEBUG</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Sandbox|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Sandbox\</OutputPath>
+    <DefineConstants>TRACE;DEBUG</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Production|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Production\</OutputPath>
+    <DefineConstants>TRACE;DEBUG</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug with Login|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Debug with Login\</OutputPath>
+    <DefineConstants>TRACE;DEBUG</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'SQA|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\SQA\</OutputPath>
+    <DefineConstants>TRACE;DEBUG</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Newtonsoft.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Packages\Newtonsoft.Json.9.0.1\lib\net40\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.ServiceProcess" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.XML" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Algorithms\ModuleComponentGraphTraversal.cs" />
+    <Compile Include="EntityVersionComparison\DifferenceDetectors\Entity\SelectConditionBlockEntityDifferenceDetector.cs" />
+    <Compile Include="EntityVersionComparison\DifferenceDetectors\Entity\ConditionExpressionEntityDifferenceDetector.cs" />
+    <Compile Include="EntityVersionComparison\DifferenceDetectors\Entity\ConditionGroupEntityDifferenceDetector.cs" />
+    <Compile Include="EntityVersionComparison\DifferenceDetectors\Entity\LoopBlockEntityDifferenceDetector.cs" />
+    <Compile Include="EntityVersionComparison\DifferenceDetectors\Entity\ModuleActionEntityDifferenceDetector.cs" />
+    <Compile Include="EntityVersionComparison\DifferenceDetectors\Entity\QuestionEntityDifferenceDetector.cs" />
+    <Compile Include="EntityVersionComparison\DifferenceDetectors\Entity\TransferEntityDifferenceDetector.cs" />
+    <Compile Include="EntityVersionComparison\DifferenceDetectors\Value\DefinitionNameDifferenceDetector.cs" />
+    <Compile Include="EntityVersionComparison\DifferenceDetectors\Value\HtmlContentDifferenceDetector.cs" />
+    <Compile Include="EntityVersionComparison\DifferenceDetectors\Value\TagsDifferenceDetector.cs" />
+    <Compile Include="EntityVersionComparison\DifferenceDetectors\Value\VoiceTalentsDifferenceDetector.cs" />
+    <Compile Include="EntityVersionComparison\DifferenceResults\TypeCustomizableDifferenceResult.cs" />
+    <Compile Include="EntityVersionComparison\EntityManagement\CombineListOfPromptListReader.cs" />
+    <Compile Include="EntityVersionComparison\EntityManagement\CombineListOfStringValueReader.cs" />
+    <Compile Include="EntityVersionComparison\EntityManagement\ModuleActionTargetValueReader.cs" />
+    <Compile Include="EntityVersionComparison\EntityManagement\NameFromModuleReferenceValueReader.cs" />
+    <Compile Include="EntityVersionComparison\EntityManagement\PromptListValueReader.cs" />
+    <Compile Include="EntityVersionComparison\EntitySourceMakers\ApplicationEntitySourceMaker.cs" />
+    <Compile Include="EntityVersionComparison\EntitySourceMakers\CompleteApplicationEntitySourceMaker.cs" />
+    <Compile Include="EntityVersionComparison\EntitySourceMakers\ComponentModuleEntitySourceMaker.cs" />
+    <Compile Include="EntityVersionComparison\EntitySourceMakers\ConditionGroupEntitySourceMaker.cs" />
+    <Compile Include="EntityVersionComparison\EntitySourceMakers\EntitySourceMakerFactory.cs" />
+    <Compile Include="EntityVersionComparison\EntitySourceMakers\FlowModuleEntitySourceMaker.cs" />
+    <Compile Include="EntityVersionComparison\EntitySourceMakers\InboundModuleEntitySourceMaker.cs" />
+    <Compile Include="EntityVersionComparison\EntitySourceMakers\ListOfDefintionsEntitySourceMaker.cs" />
+    <Compile Include="EntityVersionComparison\EntitySourceMakers\ModuleSelectEntitySourceMaker.cs" />
+    <Compile Include="EntityVersionComparison\EntitySourceMakers\ModuleCaseEntitySourceMaker.cs" />
+    <Compile Include="EntityVersionComparison\EntitySourceMakers\ModuleEntitySourceMaker.cs" />
+    <Compile Include="EntityVersionComparison\EntitySourceMakers\OutboundModuleEntitySourceMaker.cs" />
+    <Compile Include="EntityVersionComparison\IncludeProperties\SelectConditionBlockIncludesProperty.cs" />
+    <Compile Include="EntityVersionComparison\IncludeProperties\ConditionExpressionIncludesProperty.cs" />
+    <Compile Include="EntityVersionComparison\IncludeProperties\LoopBlockIncludesProperty.cs" />
+    <Compile Include="EntityVersionComparison\IncludeProperties\ModuleActionIncludeProperty.cs" />
+    <Compile Include="EntityVersionComparison\IncludeProperties\QuestionIncludesProperty.cs" />
+    <Compile Include="EntityVersionComparison\IncludeProperties\TransferIncludesProperty.cs" />
+    <Compile Include="EntityVersionComparison\SimilarityDetectors\Entity\SelectConditionBlockEntitySimilarityDetector.cs" />
+    <Compile Include="EntityVersionComparison\SimilarityDetectors\Entity\ConditionExpressionEntitySimilarityDetector.cs" />
+    <Compile Include="EntityVersionComparison\SimilarityDetectors\Entity\LoopBlockEntitySimilarityDetector.cs" />
+    <Compile Include="EntityVersionComparison\SimilarityDetectors\Entity\ModuleActionEntitySimilarityDetector.cs" />
+    <Compile Include="EntityVersionComparison\SimilarityDetectors\Entity\QuestionEntitySimilarityDetector.cs" />
+    <Compile Include="EntityVersionComparison\SimilarityDetectors\Entity\TransferEntitySimilarityDetector.cs" />
+    <Compile Include="EntityVersionComparison\SimilarityDetectors\Value\DefinitionNameSimilarityDetector.cs" />
+    <Compile Include="EntityVersionComparison\SimilarityDetectors\Value\HtmlContentSimilarityDetector.cs" />
+    <Compile Include="EntityVersionComparison\SimilarityDetectors\Value\TagsSimilarityDetector.cs" />
+    <Compile Include="EntityVersionComparison\SimilarityDetectors\Value\VoiceTalentsSimilarityDetector.cs" />
+    <Compile Include="Extensions\Byte.cs" />
+    <Compile Include="Extensions\Char.cs" />
+    <Compile Include="Extensions\Double.cs" />
+    <Compile Include="Extensions\IDictionary.cs" />
+    <Compile Include="Extensions\IList.cs" />
+    <Compile Include="Extensions\Stream.cs" />
+    <Compile Include="Extensions\String.cs" />
+    <Compile Include="Extensions\Type.cs" />
+    <Compile Include="Objects\Applications\Application.cs" />
+    <Compile Include="Objects\Applications\CompleteApplication.cs" />
+    <Compile Include="Objects\Applications\EmailApplication.cs" />
+    <Compile Include="Objects\Applications\EmailLanguage.cs" />
+    <Compile Include="Objects\Applications\MutlimodalApplication.cs" />
+    <Compile Include="Objects\Applications\Reports\RecordingListSummary.cs" />
+    <Compile Include="Objects\Applications\UPGRADEApplication.cs" />
+    <Compile Include="Objects\Applications\UPGRADEEmailApplication.cs" />
+    <Compile Include="Objects\Applications\UPGRADEFlowApplication.cs" />
+    <Compile Include="Objects\Applications\UPGRADESmsApplication.cs" />
+    <Compile Include="Objects\Applications\UPGRADESpeechApplication.cs" />
+    <Compile Include="Objects\AudioPrompts\AudioDuplicateCheck.cs" />
+    <Compile Include="Objects\Conditions\ConditionDateRelationOperator.cs" />
+    <Compile Include="Objects\Conditions\ConditionDateIntervalExpression.cs" />
+    <Compile Include="Objects\Conditions\ConditionDateValueSource.cs" />
+    <Compile Include="Objects\Conditions\ConditionDateExpression.cs" />
+    <Compile Include="Objects\Conditions\ConditionExpression.cs" />
+    <Compile Include="Objects\Conditions\ConditionGroup.cs" />
+    <Compile Include="Objects\Conditions\ConditionConjunction.cs" />
+    <Compile Include="Objects\Conditions\ConditionDateElements.cs" />
+    <Compile Include="Objects\Conditions\ConditionEvaluationException.cs" />
+    <Compile Include="Objects\Definitions\CouldNotResolveDefinitionException.cs" />
+    <Compile Include="Objects\Definitions\DataType.cs" />
+    <Compile Include="Objects\Definitions\DefinitionResolver.cs" />
+    <Compile Include="Objects\Definitions\Formatting.cs" />
+    <Compile Include="Objects\Definitions\IFinish.cs" />
+    <Compile Include="Objects\Definitions\ISpeakable.cs" />
+    <Compile Include="Objects\Definitions\Presentation.cs" />
+    <Compile Include="Objects\Definitions\Coordinator.cs" />
+    <Compile Include="Objects\Definitions\DefinitionList.cs" />
+    <Compile Include="Objects\Definitions\PromptBuilder.cs" />
+    <Compile Include="Objects\Definitions\ScheduleRange.cs" />
+    <Compile Include="Objects\Definitions\RetrievableDefinition.cs" />
+    <Compile Include="Objects\Definitions\RetrieveFrom.cs" />
+    <Compile Include="Objects\Definitions\Schedule.cs" />
+    <Compile Include="Objects\Definitions\SpokenAs.cs" />
+    <Compile Include="Objects\Definitions\SynthesisType.cs" />
+    <Compile Include="Objects\Definitions\Synthesized.cs" />
+    <Compile Include="Objects\Definitions\Variable.cs" />
+    <Compile Include="Objects\Definitions\Constant.cs" />
+    <Compile Include="Extensions\Extensions.cs" />
+    <Compile Include="Objects\Functions\Procedure.cs" />
+    <Compile Include="Objects\Functions\ListValue.cs" />
+    <Compile Include="Objects\Functions\Operation.cs" />
+    <Compile Include="Objects\Functions\RunMachine.cs" />
+    <Compile Include="Objects\Functions\Value.cs" />
+    <Compile Include="Objects\Grammars\GrammarCompilation.cs" />
+    <Compile Include="Objects\Directories\DirectoryLeaf.cs" />
+    <Compile Include="Objects\Directories\DirectoryState.cs" />
+    <Compile Include="Objects\Directories\DirectoryType.cs" />
+    <Compile Include="Objects\Grammars\GrammarRule.cs" />
+    <Compile Include="Objects\Grammars\OutreachType.cs" />
+    <Compile Include="Objects\Images\ImageDuplicateCheck.cs" />
+    <Compile Include="Objects\Images\Image.cs" />
+    <Compile Include="Objects\ModuleComponents\CallResult.cs" />
+    <Compile Include="Objects\ModuleComponents\LoopType.cs" />
+    <Compile Include="Objects\ModuleComponents\ActionOperator.cs" />
+    <Compile Include="Objects\ModuleComponents\ModuleActionType.cs" />
+    <Compile Include="Objects\ModuleComponents\ModuleCase.cs" />
+    <Compile Include="Objects\ModuleComponents\QuestionType.cs" />
+    <Compile Include="Objects\Definitions\UniqueDefinitionNames.cs" />
+    <Compile Include="Objects\Functions\Function.cs" />
+    <Compile Include="Objects\ModuleComponents\ModuleSelect.cs" />
+    <Compile Include="Objects\ModuleComponents\SelectConditionBlock.cs" />
+    <Compile Include="Objects\Prompts\PromptMarker.cs" />
+    <Compile Include="Objects\ReleaseStates\ReleaseState.cs" />
+    <Compile Include="Objects\ReviewNotes\ReviewNote.cs" />
+    <Compile Include="Objects\ModuleComponents\ScriptSnippet.cs" />
+    <Compile Include="Objects\ModuleComponents\TransferType.cs" />
+    <Compile Include="Objects\ModuleComponents\VerificationType.cs" />
+    <Compile Include="Objects\Modules\ComponentModule.cs" />
+    <Compile Include="Objects\Modules\EmailModuleLanguage.cs" />
+    <Compile Include="Objects\Modules\IModuleResolver.cs" />
+    <Compile Include="Objects\Modules\IModuleReference.cs" />
+    <Compile Include="Objects\Modules\ModuleSearchResults.cs" />
+    <Compile Include="Objects\Modules\UPGRADEComponentModule.cs" />
+    <Compile Include="Objects\Modules\UPGRADEEmailModule.cs" />
+    <Compile Include="Objects\Modules\UPGRADEFlowModule.cs" />
+    <Compile Include="Objects\Modules\UPGRADEInboundModule.cs" />
+    <Compile Include="Objects\Modules\UPGRADEModule.cs" />
+    <Compile Include="Objects\Modules\UPGRADEOutboundModule.cs" />
+    <Compile Include="Objects\Modules\UPGRADESmsModule.cs" />
+    <Compile Include="Objects\Modules\UPGRADESpeechModule.cs" />
+    <Compile Include="Objects\Applications\UPGRADEMultimodalApplication.cs" />
+    <Compile Include="Objects\Modules\VoiceModule.cs" />
+    <Compile Include="Objects\Prompts\MarkedNonSpokenPrompt.cs" />
+    <Compile Include="Objects\Search\AudioSearchResult.cs" />
+    <Compile Include="Objects\Search\AudioDuplicateCheckResult.cs" />
+    <Compile Include="Objects\Search\ImageDuplicateCheckResult.cs" />
+    <Compile Include="Objects\Search\ImageSearchResult.cs" />
+    <Compile Include="Objects\Versioning\AppVersion.cs" />
+    <Compile Include="Objects\Versioning\AppCheckout.cs" />
+    <Compile Include="Objects\Versioning\CheckOutResult.cs" />
+    <Compile Include="Objects\Versioning\IVersioningAPI.cs" />
+    <Compile Include="Objects\Modules\EmailModule.cs" />
+    <Compile Include="Objects\Modules\FlowModule.cs" />
+    <Compile Include="Objects\Definitions\Alternation.cs" />
+    <Compile Include="Objects\Definitions\Definition.cs" />
+    <Compile Include="Objects\Definitions\Parameter.cs" />
+    <Compile Include="Objects\Modules\Module.cs" />
+    <Compile Include="Objects\ModuleComponents\GoTo.cs" />
+    <Compile Include="Objects\ModuleComponents\ModuleComponent.cs" />
+    <Compile Include="Objects\Genders\Gender.cs" />
+    <Compile Include="Objects\Grammars\GrammarDefinition.cs" />
+    <Compile Include="Objects\Grammars\GrammarMatch.cs" />
+    <Compile Include="Objects\Grammars\GrammarDefinitionType.cs" />
+    <Compile Include="Objects\Languages\Language.cs" />
+    <Compile Include="Objects\AudioPrompts\DateRange.cs" />
+    <Compile Include="Objects\AudioPrompts\AudioPrompt.cs" />
+    <Compile Include="Objects\Modules\ModuleReference.cs" />
+    <Compile Include="Objects\Programs\MemberPathway.cs" />
+    <Compile Include="Objects\Programs\Modality.cs" />
+    <Compile Include="Objects\Programs\Outreach.cs" />
+    <Compile Include="Objects\Programs\Program.cs" />
+    <Compile Include="Objects\Programs\Timing.cs" />
+    <Compile Include="Objects\Prompts\BindingResults.cs" />
+    <Compile Include="Objects\Prompts\MarkedPromptBindable.cs" />
+    <Compile Include="Objects\Prompts\DefinitionFragment.cs" />
+    <Compile Include="Objects\Prompts\Fragment.cs" />
+    <Compile Include="Objects\Prompts\LineBreak.cs" />
+    <Compile Include="Objects\Prompts\MarkedLineBreak.cs" />
+    <Compile Include="Objects\Prompts\MarkedPrompt.cs" />
+    <Compile Include="Objects\Prompts\MarkedPromptComposite.cs" />
+    <Compile Include="Objects\Prompts\MarkedStaticPrompt.cs" />
+    <Compile Include="Objects\Prompts\Prompt.cs" />
+    <Compile Include="Objects\Search\SearchResult.cs" />
+    <Compile Include="Objects\AudioPrompts\SearchType.cs" />
+    <Compile Include="Objects\AudioPrompts\StorageDevice.cs" />
+    <Compile Include="Objects\AudioPrompts\TimeRange.cs" />
+    <Compile Include="Objects\Prompts\MarkedSpokenPrompt.cs" />
+    <Compile Include="Objects\Prompts\PromptList.cs" />
+    <Compile Include="Objects\Prompts\TextFragment.cs" />
+    <Compile Include="Objects\Prompts\UnmarkedPrompt.cs" />
+    <Compile Include="Objects\VoiceTalents\VoiceTalent.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Objects\Applications\FlowApplication.cs" />
+    <Compile Include="Objects\ModuleComponents\ModuleAction.cs" />
+    <Compile Include="Objects\Applications\ApplicationPopulationType.cs" />
+    <Compile Include="Serialization\BidirectionalDictionary.cs" />
+    <Compile Include="Serialization\ElizaContractResolver.cs" />
+    <Compile Include="Serialization\ElizaEnumConverter.cs" />
+    <Compile Include="Serialization\EnumUtility.cs" />
+    <Compile Include="Serialization\EnumValue.cs" />
+    <Compile Include="Serialization\IsoDateTimeWithNullConverter.cs" />
+    <Compile Include="Serialization\BasicSerializer.cs" />
+    <Compile Include="Objects\Applications\SmsApplication.cs" />
+    <Compile Include="Objects\Modules\SmsModule.cs" />
+    <Compile Include="Objects\Prompts\MarkedVariablePrompt.cs" />
+    <Compile Include="Objects\Prompts\PromptBinding.cs" />
+    <Compile Include="Objects\Conditions\Condition.cs" />
+    <Compile Include="Objects\ModuleComponents\ConditionBlock.cs" />
+    <Compile Include="Objects\Conditions\ConditionOperator.cs" />
+    <Compile Include="Objects\Prompts\DynamicPrompt.cs" />
+    <Compile Include="Objects\Modules\InboundModule.cs" />
+    <Compile Include="Objects\ModuleComponents\LoopBlock.cs" />
+    <Compile Include="Objects\Modules\SpeechModule.cs" />
+    <Compile Include="Objects\Modules\ModuleVersion.cs" />
+    <Compile Include="Objects\ModuleComponents\Note.cs" />
+    <Compile Include="Objects\Modules\OutboundModule.cs" />
+    <Compile Include="Objects\ModuleComponents\Question.cs" />
+    <Compile Include="Objects\Applications\SpeechApplication.cs" />
+    <Compile Include="Objects\ModuleComponents\Statement.cs" />
+    <Compile Include="Objects\Prompts\StaticPrompt.cs" />
+    <Compile Include="Objects\ModuleComponents\Transfer.cs" />
+    <Compile Include="Serialization\ElizaSerializationBinder.cs" />
+    <Compile Include="Serialization\KnownTypes.cs" />
+    <Compile Include="Serialization\ModuleReferenceConverter.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{82A7F48D-3B50-4B1E-B82E-3ADA8210C358}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Objects\TestSessions\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\EntityVersionComparison\EntityVersionComparison.csproj">
+      <Project>{74b5788b-7f8c-463f-a667-2a1d455b36c4}</Project>
+      <Name>EntityVersionComparison</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <PropertyGroup>
+    <VersionFile>..\..\Designer\NOVADesigner\NovaVersion.xml</VersionFile>
+  </PropertyGroup>
+  <Import Project="$(VersionFile)" />
+  <UsingTask TaskName="RegexReplace" TaskFactory="CodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.v12.0.dll">
+    <ParameterGroup>
+      <Path ParameterType="System.String" Required="true" />
+      <Regex ParameterType="System.String" Required="true" />
+      <Replacement ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Reference Include="System.Core" />
+      <Using Namespace="System" />
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Text.RegularExpressions" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+            string content = File.ReadAllText(Path);
+            if (! System.Text.RegularExpressions.Regex.IsMatch(content, Regex)) {
+                Log.LogError("ERROR: file does not match pattern");
+            }
+            content = System.Text.RegularExpressions.Regex.Replace(content, Regex, Replacement);
+            File.WriteAllText(Path, content);
+            return !Log.HasLoggedErrors;
+]]></Code>
+    </Task>
+  </UsingTask>
+  <Target Name="BeforeCompile" Condition="Exists('$(BUILD_SOURCESDIRECTORY)\NovaVersion.txt')">
+    <Message Text="update assemblyinfo.cs with Nova version number" />
+    <PropertyGroup>
+      <VersionFromFile>$([System.IO.File]::ReadAllText("$(BUILD_SOURCESDIRECTORY)\NovaVersion.txt"))</VersionFromFile>
+    </PropertyGroup>
+    <PropertyGroup>
+      <VersionFromFileLength>$(VersionFromFile.Length)</VersionFromFileLength>
+    </PropertyGroup>
+    <PropertyGroup>
+      <NovaChangesetId>$(VersionFromFile.Substring(0, $([MSBuild]::Add($(VersionFromFileLength), -2))))</NovaChangesetId>
+    </PropertyGroup>
+    <PropertyGroup>
+      <NovaVersionNumber>$(MajorVersion).$(MinorVersion).$(NovaChangesetId)</NovaVersionNumber>
+    </PropertyGroup>
+    <Message Text="Nova Version is $(NovaVersionNumber) " />
+    <ItemGroup>
+      <FilesToUpdate Include="$(BUILD_REPOSITORY_LOCALPATH)\Common\ApplicationContent\Properties\AssemblyInfo.cs">
+        <Regex>(?&lt;=\[assembly:\s*Assembly?Version\(["'])(\d+\.){2,3}\d+(?=["']\)\])</Regex>
+        <Replacement>$(NovaVersionNumber)</Replacement>
+      </FilesToUpdate>
+      <FilesToUpdate Include="$(BUILD_REPOSITORY_LOCALPATH)\Common\ApplicationContent\Properties\AssemblyInfo.cs">
+        <Regex>(?&lt;=\[assembly:\s*AssemblyFileVersion\(["'])(\d+\.){2,3}\d+(?=["']\)\])</Regex>
+        <Replacement>$(NovaVersionNumber)</Replacement>
+      </FilesToUpdate>
+    </ItemGroup>
+    <Exec Command="attrib -r %(FilesToUpdate.Identity)" />
+    <Message Text="Updating version in %(FilesToUpdate.Identity)" />
+    <RegexReplace Path="%(FilesToUpdate.Identity)" Regex="%(Regex)" Replacement="%(Replacement)" />
+  </Target>
+</Project>

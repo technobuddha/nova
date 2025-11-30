@@ -1,0 +1,30 @@
+﻿Quick start to creating unit tests
+----------------------------------------
+IMPORTANT: You MUST run your tests using the Debug Tests command, not the Run Tests command!
+
+
+1. Install the Chutzpah Test Adapter for Test Explorer into Visual Studio. 
+(Menu: Tools; Extensions and Updates)
+
+This provides access to your tests within the Test Explorer.
+
+2. Copy the "CopyMe starter UnitTest.ts" file and give it a name of "[Name]Tests.ts", 
+where Name is the class or source file name being tested.
+Ensure that folders in this test project mimic folders in the main app.
+
+3. Edit that file. There are hints throughout that file.
+Each time you save, the Test Explorer is updated.
+
+>>> See Test Building Guidelines.txt for directions.
+
+4. Debug (not "Run") selected or all tests in Text Explorer.
+Hint: Test Explorer has a toolbutton where you can select tests by project. Use it
+to narrow into this test project.
+
+Chutzpah is doing the work here, including generating the Test Harness file needed by qunit.
+It will open the browser and provide it with the HTML for qunit to show its own test runner.
+From there, you can see and explore the rests of tests.
+
+The Visual Studio test runner will NOT reflect the results.
+
+

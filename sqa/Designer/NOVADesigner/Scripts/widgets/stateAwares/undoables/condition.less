@@ -1,0 +1,424 @@
+﻿@import (reference) "../../../theme.less";
+
+.condition
+{
+	.conditionExpression
+	{
+		.flex-item();
+		.flex-container(row);
+
+		> .command
+		{
+			.flex-item();
+			min-width: 8px;
+		}
+
+		> [name=if]
+		{
+			.flex-item();
+			margin: 3px 2px 0 0;
+
+			&:before
+			{
+				content: "IF";
+			}
+		}
+
+		> [name=conditionDefinition]
+		{
+			.flex-item();
+			.understate();
+			margin: 2px 2px 0 0;
+		}
+
+		> [name=conditionOperator], > [name=conditionDateElements]
+		{
+			.flex-item();
+			.understate();
+			margin: 2px 2px 0 0;
+		}
+
+		.valuesContainer
+		{
+			.flex-item();
+			[name=conditionDateValueSource]
+			{
+				margin-top:0;
+			}
+			[name=conditionValues]
+			{
+				display: inline-block !important;
+			}
+		}
+		.dateIntervalContainer
+		{
+			.flex-item();
+			padding-right: 3px;
+			[name=conditionNumberOfDays],[name=conditionRelationOperator]
+			{
+				display: inline-block;
+			}
+		}
+
+		[name=conditionValues]
+		{
+			.flex-item();
+			.understate();
+			margin: 3px 0 0 0;
+			vertical-align:top;
+		}
+
+		[name=conditionDateValueSource]
+		{
+			display:none;	// shown when in 'dateExpression'
+			margin-left:5px;
+			margin-right:4px;
+
+			.ui-button
+			{
+				font-weight: normal;
+				font-size: 7px;
+				.ui-button-text
+				{
+					padding: 1px 1px 1px 1px;
+					color:#999999;
+					&:hover
+					{
+						color: #222222;
+					}
+				}
+				&.ui-state-active .ui-button-text
+				{
+					color: #666666;
+				}
+				&.ui-button-text-only
+				{
+					display: inline-block;
+				}
+			}
+
+			.ui-corner-all,.ui-corner-bottom,.ui-corner-left,.ui-corner-bl,.ui-corner-top,.ui-corner-right
+			{
+				border-radius: 2px;
+				border-color: #DDDDDD;
+			}
+
+			.ui-icon.ui-icon-pencil
+			{
+				background-image: url("/ThirdParty/jquery-ui-1.11.4.custom/images/ui-icons_ltgrey_256x240.png");
+			}
+
+			.ui-icon.eliza-icon-definitions
+			{
+				background-image: url("/Images/Icons/16/CCCCCC/definitions.png");
+			}
+
+			.ui-state-hover
+			{
+				.ui-icon.ui-icon-pencil
+				{
+					background-image: url("/ThirdParty/jquery-ui-1.11.4.custom/images/ui-icons_dkgrey_256x240.png");
+				}
+				.ui-icon.eliza-icon-definitions
+				{
+					background-image: url("/Images/Icons/16/9B9B9B/definitions.png");
+
+				}
+			}
+
+			.ui-state-active
+			{
+				.ui-icon.ui-icon-pencil
+				{
+					background-image: url("/ThirdParty/jquery-ui-1.11.4.custom/images/ui-icons_6da8d5_256x240.png");
+				}
+				.ui-icon.eliza-icon-definitions
+				{
+					background-image: url("/Images/Icons/16/6DA8D5/definitions.png");
+
+				}
+				&.ui-state-hover
+				{
+					.ui-icon.ui-icon-pencil
+					{
+						background-image: url("/ThirdParty/jquery-ui-1.11.4.custom/images/ui-icons_217bc0_256x240.png");
+					}
+					.ui-icon.eliza-icon-definitions
+					{
+						background-image: url("/Images/Icons/16/217BC0/definitions.png");
+
+					}
+				}
+
+
+			}
+
+		}
+		[name=conditionIntervalDateElements]
+		{
+			margin-left:7px;
+			margin-top:2px;
+			width: auto;
+			// picker overrode these from .indicator
+			border: 1px solid rgba(0, 0, 240, 0.20);
+			color: rgba(0, 0, 240, 0.3);
+			background-color: @widget-content-background;
+			border-radius: 3px;
+			padding: 1px 2px 1px 2px;
+			&:hover,&:focus
+			{
+				border: 1px solid rgba(0, 0, 240, 0.40);
+				color: rgba(0, 0, 240, 0.6);
+			}
+		}
+	}
+
+	.conditionGroup
+	{
+		.flex-item();
+		.flex-container(row);
+
+		> .command
+		{
+			.flex-item();
+			min-width: 8px;
+		}
+
+		> .contents
+		{
+			.flex-item();
+			.flex-container(column);
+
+			> .conditionConjunction
+			{
+				.flex-item();
+				.flex-container(row);
+
+				> [name=if],
+				> [name=ofTheFollowing]
+				{
+					.flex-item();
+					.understate();
+					margin: 3px 2px 0 0;
+				}
+
+				> [name=if]
+				{
+					&:before
+					{
+						content: "IF";
+					}
+				}
+
+				> [name=conditionConjunction]
+				{
+					.flex-item();
+					.understate(bold);
+					margin: 2px 2px 0 0;
+				}
+			}
+
+			> .parenthesis
+			{
+				.flex-item();
+				border-left: 1px solid gray;
+				border-radius: 8px;
+
+				> .addCondition
+				{
+					.flex-item();
+					height: 15px;
+					width: 418px;
+					margin: 0 0 0 1px;
+					overflow: hidden;
+					list-style: none;
+					cursor: pointer;
+					background: transparent url(/Images/Plus/plus-condition.png) no-repeat left top;
+
+					.addConditionMenu
+					{
+						position: relative;
+						top: 0;
+						left: 20px;
+						list-style-type: none;
+						margin: 0;
+						padding: 0;
+						display: flex;
+
+						li
+						{
+							margin: 0;
+							padding: 1px 4px 0 4px;
+							cursor: pointer;
+							min-width:40px;
+							width: 90px;
+							height: 13px;
+							font-size: 9px;
+							font-family: Tahmoa,Geneva,sans-serif;
+							.user-select(none);
+						}
+					}
+					&.noDateExpression
+					{
+						width: 220px !important;
+					}
+				}
+			}
+		}
+	}
+
+	&.readonly
+	{
+		.conditionButton
+		{
+			visibility: hidden;
+		}
+	}
+
+	.definition-color
+	{
+		.picker
+		{
+			color: inherit;
+		}
+	}
+}
+
+.moduleComponent
+{
+	&[type=conditionBlock]
+	{
+		> .border
+		{
+			> .content
+			{
+				> [name=condition]
+				{
+					.conditionButton
+					{
+						opacity: 0.1;
+					}
+				}
+			}
+		}
+	}
+
+	.dateExpression
+	{
+		[name=conditionDefinition],[name=conditionDateElements],[name=conditionOperator]
+		{
+			height:14px;	// because the conditionDateValueSource is 16 and we don't want the textboxes to stretch to that height
+		}
+		[name=conditionDateValueSource]
+		{
+			display:inline-block;
+			opacity:0.3;
+		}
+		[name=conditionValuesPrefix]
+		{
+			color: @widget-content-color;
+			margin-top:3px;
+			vertical-align:top;
+			display:inline-block;
+			font-size:smaller;
+//			margin-right:3px;
+		}
+	}
+
+	&.editor-open,
+	&.hover
+	{
+		&[type=conditionBlock]
+		{
+			> .border
+			{
+				> .content
+				{
+					> [name=condition]
+					{
+						.conditionButton
+						{
+							opacity: 1.0;
+						}
+
+						.listOfComboboxes
+						{
+							.separator
+							{
+								color: #DD8800;
+							}
+						}
+					}
+				}
+			}
+		}
+		.dateExpression
+		{
+			[name=conditionDateValueSource]
+			{
+				//display:inline-block;
+				opacity:1;
+			}
+			[name=conditionValuesPrefix]
+			{
+				color: #DD8800;
+			}
+		}
+
+	}
+
+	&[type=moduleCase]
+	{
+		> .border
+		{
+			> .content
+			{
+				> .branches
+				{
+					> .lane
+					{
+						> .moduleComponent[type=conditionBlock]
+						{
+							> .border
+							{
+								> .content
+								{
+									> .condition
+									{
+										> .conditionExpression
+										{
+											> [name=if]
+											{
+												&:before
+												{
+													content: "WHEN";
+												}
+											}
+										}
+
+										> .conditionGroup
+										{
+											> .contents
+											{
+												> .conditionConjunction
+												{
+													> [name=if]
+													{
+														&:before
+														{
+															content: "WHEN";
+														}
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

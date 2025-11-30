@@ -1,0 +1,146 @@
+﻿.flex-container(@direction: row; @wrap: nowrap; @justify-content: flex-start; @align-items: stretch; @align-content: stretch)
+{
+	display: flex;
+	.flex-direction(@direction);
+	.flex-wrap(@wrap);
+	justify-content: @justify-content;
+	align-items: @align-items;
+	.align-content(@align-content);
+}
+
+.flex-direction(@argument)
+{
+	-ms-flex-direction: @argument;
+	-webkit-flex-direction: @argument;
+	flex-direction: @argument;
+}
+
+.flex-wrap(@argument)
+{
+	-ms-flex-wrap: @argument;
+	-webkit-flex-wrap: @argument;
+	flex-wrap: @argument;
+}
+
+.align-content(@argument)
+{
+	-ms-align-content: @argument;
+	-webkit-align-content: @argument;
+	align-content: @argument;
+}
+
+.flex-item(@grow: 0; @shrink: 1; @order: 0; @align-self: stretch; @basis: auto)
+{
+	flex-grow: @grow;
+	flex-shrink: @shrink;
+	order: @order;
+	align-self: @align-self;
+	flex-basis: @basis;
+}
+
+.user-select(@argument: none)
+{
+	-webkit-user-select: @argument;
+	-moz-user-select: @argument;
+	-ms-user-select: @argument;
+	user-select: @argument;
+}
+
+.clip-path(@argument)
+{
+	-webkit-clip-path: @argument;
+	clip-path: @argument;
+}
+
+.transition(@argument)
+{
+	-moz-transition: @argument;
+	-webkit-transition: @argument;
+	-o-transition: @argument;
+	transition: @argument;
+}
+
+.animation-name(@argument)
+{
+	-moz-animation-name: @argument;
+	-webkit-animation-name: @argument;
+	-o-animation-name: @argument;
+	animation-name: @argument;
+}
+
+.animation-duration(@argument)
+{
+	-moz-animation-duration: @argument;
+	-webkit-animation-duration: @argument;
+	-o-animation-duration: @argument;
+	animation-duration: @argument;
+}
+
+.animation-delay(@argument)
+{
+	-moz-animation-delay: @argument;
+	-webkit-animation-delay: @argument;
+	-o-animation-delay: @argument;
+	animation-delay: @argument;
+}
+
+.animation-iteration-count(@argument)
+{
+	-moz-animation-iteration-count: @argument;
+	-webkit-animation-iteration-count: @argument;
+	-o-animation-iteration-count: @argument;
+	animation-iteration-count: @argument;
+}
+
+.box-sizing(@argument)
+{
+	-moz-box-sizing: @argument;
+	-webkit-box-sizing: @argument;
+	box-sizing: @argument;
+}
+
+.understate()
+{
+	font-size: smaller;//85%;
+}
+
+.understate(@argument) when (@argument = bold)
+{
+	font-weight: bold;
+	.understate();
+}
+
+.understate(@argument) when (@argument = uppercase)
+{
+	text-transform: uppercase;
+	.understate(bold);
+}
+
+.understate(@argument) when (@argument = label)
+{
+	color: #0000ff;
+	.understate(uppercase);
+}
+
+.transform(@string)
+{
+	-webkit-transform:	@string;
+	-moz-transform: 	@string;
+	-ms-transform: 		@string;
+	-o-transform: 		@string;
+	transform:			@string;
+}
+
+.text-overflow(@type)
+{
+	-ms-text-overflow: @type;
+	-o-text-overflow: @type;
+	text-overflow: @type;
+}
+
+.flex-direction(@direction)
+{
+	-ms-flex-direction: @direction;
+	-webkit-flex-direction: @direction;
+	flex-direction: @direction;
+}

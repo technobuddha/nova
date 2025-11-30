@@ -1,0 +1,44 @@
+﻿Chutzpah has a configuration file called chutzpah.json in the root directory of this test app.
+
+Details on that file: https://chutzpah.codeplex.com/wikipage?title=Chutzpah.json%20Settings%20File
+
+MODIFYING THE FILE
+Try not to modify the one in the root folder. If you want to customize it,
+create a folder with its own file and customize that one.
+Each Chutzpah.json file determines the settings for its folder and all children.
+Settings from parent Chutzpah.json files are ignored. So a complete copy must be made.
+
+When you place a Chutzpah file in a lower folder, always adjust all relative paths!
+
+USING REFERENCES
+Typically you will modify the References section. You need two references for ANY script
+that must be available to your test.
+* Path to the TypeScript definition file
+* Path to the javascript generated from the TypeScript
+
+If those files are side-by-side in a folder and share a common name (name.d.ts and name.js),
+Chutzpah will find the .js file automatically. All of the files under the \Scripts folder
+do that.
+
+Add this line to the top of your unit test TypeScript file for each TypeScript file
+you need in the \Scripts folder:
+/// <reference path="../../InteractionDesignerUI/Scripts/[subfolders]/yourfile.ts" />
+
+When you need a file from \ThirdParty, it has separated the files. The .js file is
+in \ThirdParty while the TypeScript definition file is in \Types.
+
+Update the Chutzpah.json's References section to include a new ThirdParty reference
+by including two Path entries, one for the Typescript definitions and the other for js.
+Ensure the path to the .js file is an absolute path.
+
+		/* jquery */
+		{
+			"Path": "../../InteractionDesignerUI/Types/jquery/jquery.d.ts"
+		},
+		{
+			"Path": "C:\\Engineering\\CloudX\\InteractionDesignerUI\\InteractionDesignerUI\\ThirdParty\\jquery-2.1.1\\jquery-2.1.1.js",
+			"IncludeInTestHarness": true
+		},
+
+Each entry you make to References will be exposed to ALL unit tests in the folder
+containing Chutzpah.json and below.

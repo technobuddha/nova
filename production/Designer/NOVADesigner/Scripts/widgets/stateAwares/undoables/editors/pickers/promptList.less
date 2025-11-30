@@ -1,0 +1,62 @@
+﻿@import (reference) "../../../../../theme.less";
+
+.promptList
+{
+	line-height: 1.6;
+
+	&:after
+	{
+		display: none;
+	}
+
+	> [type=dynamicPrompt].caret:empty:after
+	{
+		background: transparent url(/Images/caret.gif) no-repeat;
+		background-size: 1px 17px;
+	}
+}
+
+.editor
+{
+	&.promptList.readonly
+	{
+		.user-select(text);
+	}
+}
+
+.componentAssembly
+{
+	.promptList
+	{
+		&:after
+		{
+			display: none;
+		}
+	}
+
+	.moduleComponent
+	{
+		&.editor-open,
+		&.hover
+		{
+			.promptList
+			{
+				&:after
+				{
+					display: none;
+				}
+			}
+		}
+	}
+}
+
+.promptListMenu
+{
+	.flex-container(column);
+	background-color: #F2F2F2;
+	border-radius: 0 0 10px 10px;
+}
+
+
+
+

@@ -1,0 +1,38 @@
+﻿@import (reference) "../theme.less";
+
+.stylesPreview
+{
+	.header
+	{
+		.flex-container(row);
+		padding: 2px;
+		[name=tagNames]
+		{
+			.flex-item(@grow: 0, @shrink: 0);
+			margin-right: 5px;
+			min-width: 50px;
+		}
+		[name=blends]
+		{
+			.flex-item(@grow: 0, @shrink: 0);
+			min-width: 100px;
+		}
+		span
+		{
+			padding: 1px 2px 0 0;
+		}
+	}
+	.preview
+	{
+		/* border is there to show how margins impact from inner content
+		As a result, there is no padding allowed here.
+		*/
+		padding: 0;
+		margin: 0;
+		border: 1px solid black;
+		max-width: 300px;
+		min-width: 100px;
+		max-height: 500px;
+		overflow: auto;
+	}
+}

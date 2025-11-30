@@ -1,0 +1,121 @@
+﻿@import (reference) "../../theme.less";
+
+.sheet
+{
+	.flex-container(column);
+	position: absolute;
+	background: #ffffff;
+	z-index: 1;
+
+	>.header
+	{
+		.flex-item();
+		.flex-container(row);
+		height: 20px;
+		min-height: 20px;
+
+		> .icon
+		{
+			.flex-item();
+			margin: 2px 0 0 2px;
+		}
+
+		> .title
+		{
+			.flex-item();
+			font: @font-sheet-title;
+			padding: 2px 0 0 4px;
+			overflow: hidden;
+			.text-overflow(ellipsis);
+			white-space: nowrap;
+		}
+
+		> .controls
+		{
+			.flex-item(@grow: 1);
+			.flex-container(row, @justify-content: flex-end);
+			margin: -1px 4px 0 0;
+
+			> button
+			{
+				.flex-item();
+				border: none;
+				background: transparent;
+				padding: 0;
+				margin: 3px 2px;
+			}
+		}
+	}
+
+	>:not(.decoration)
+	{
+		.flex-item(@grow: 1);
+		margin: 0;
+		overflow-y: auto;
+	}
+
+	> .button-bar
+	{
+		.flex-item();
+		overflow-y: hidden;
+
+		.ui-button
+		{
+			width: calc(~"100% - 16px");
+			margin: 2px 8px 2px 8px;
+			text-align: left;
+
+			.ui-button-text
+			{
+				padding-left: 32px;
+				font: normal normal bold 12px @fontFamily-title;
+			}
+		}
+	}
+
+	&.minimized
+	{
+		width: 25px;
+		z-index: 2;
+
+		.header
+		{
+			display: block;
+			width: 25px;
+			height: 100px;
+			background: #5c9ccc;
+
+			.title
+			{
+				font: @font-sheet-title-minimized;
+				.transform(rotate(90deg) translate(40px, 30px));
+				width: 90px;
+				height: 15px;
+				margin: 0 0 0 -4px;
+				border-bottom: 4px #c5dbec solid;
+				overflow: hidden;
+
+				&:hover
+				{
+					border-bottom: 4px #79b7e7 solid;
+				}
+			}
+
+			.controls
+			{
+				display: none;
+			}
+		}
+	}
+
+	&.maximized
+	{
+		.controls
+		{
+			> .maximize
+			{
+				display: none;
+			}
+		}
+	}
+}

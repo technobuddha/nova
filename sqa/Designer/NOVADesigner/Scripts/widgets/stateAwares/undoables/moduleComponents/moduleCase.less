@@ -1,0 +1,84 @@
+@import (reference) "../../../../theme.less";
+
+.componentAssembly
+{
+	.moduleComponent[type=moduleCase]
+	{
+		> .border
+		{
+			> .content
+			{
+				.flex-container(column);
+
+				> [name=case]
+				> .branches
+				{
+					.flex-item();
+				}
+
+				> .branches
+				{
+					.flex-container(row);
+
+					> .gutter
+					{
+						.flex-item(@shrink: 0);
+						width: 20px;
+					}
+
+					> .lane
+					{
+						.flex-item(@grow: 1);
+					}
+				}
+			}
+		}
+	}
+
+	&:not(.flowchart)
+	{
+		.moduleComponent[type=moduleCase]
+		{
+			> .border
+			{
+				> .content
+				{
+					> .branches
+					{
+						> .lane
+						{
+							.flex-container(column);
+						}
+					}
+				}
+			}
+		}
+	}
+
+	&.flowchart
+	{
+		.moduleComponent[type=moduleCase]
+		{
+			> .border
+			{
+				> .content
+				{
+					padding: 2px 0 6px 0;
+
+					> .branches
+					{
+						> .gutter
+						{
+							display: none;
+						}
+
+						> .lane
+						{
+							.flex-container(row);
+						}
+					}
+				}
+			}
+		}
+	}
+}
